@@ -13,7 +13,7 @@
 
 - **29.11. 21:40 Figur-Test gedruckt (Toms Fotos):** Stützen auf dem Modell haben getragen (Kragen-Oberseite sauber, schwarzer Stift steht, kaum Fäden). **Bordeaux aus Kopf 2 versagt auch bei 205 °C:** am Modell nur gekräuselte Locken, Stift und Rippen fehlen; auf dem Wischturm baut es Lagen. → Kopf 2 (Höhe oder Förderung), nicht Temperatur. Gegenprobe gesliced: `2026-11-29_figurtest_kopf4_c5pro` (Bordeaux-Spule in Kopf 4, 205 °C, 59 min) – Tom muss dafür Weiß aus Kopf 4 nehmen. Offen: wie leicht ließen sich die Stützen lösen?
 
-- **29.11. 23:30 Gegenprobe Kopf 4 gedruckt:** Bordeaux-Rippen sauber → **Kopf 2 ist schuld** (Kaltzug/Düse, Kopf-Abstimmung). Bordeaux-Stift klumpig (schwarzer sauber) → Spule trocknen, 210–215 °C. Tom: bis Kopf 2 repariert ist, Bordeaux in Kopf 4 lassen?
+- **29.11. 23:30 Figur-Test nochmal mit Kopf 2 gedruckt, nachdem Tom die Düse gereinigt hatte:** Bordeaux-Rippen sauber → **Düse Kopf 2 war teilweise zu, Reinigen behebt es (am Gerät bestätigt).** Belegung bleibt 1 grau · 2 bordeaux · 3 schwarz · 4 weiß. Bordeaux-Stift klumpig (schwarzer sauber) → Spule trocknen, beim nächsten Mal 210–215 °C. Gegenprobe-Auftrag Kopf 4 nicht gedruckt.
 
 **Als Nächstes, in dieser Reihenfolge:**
 1. **Buddha-Foto auswerten** → bestätigte Werte eintragen (`wissen/c5pro.json`, `wissen/filamente.json` Herkunft „Gerät“, CLAUDE.md, `lager`-Stand „gedruckt“). Nur bei Fäden zwischen den Teilen: Rückzug auf Herstellerwert 1,0 mm / Fahrweg 1 mm umstellen (bisher 0,8 / 2).
