@@ -109,9 +109,9 @@ Alte `_kobrax`-Aufträge laufen nicht auf dem Creator 5 Pro – bei Bedarf aus d
 - Nach Änderung an index.html: lokal mit Playwright (390×844) prüfen, dann pushen.
 
 ## Meine Köpfe und Lager-Ordnung (seit 23.11.2026)
-- **Toms Köpfe, Stand 28.11.2026 (von ihm genannt): Kopf 1 grau · Kopf 2 bordeaux · Kopf 3 schwarz · Kopf 4 weiß – überall PLA, alle mit 0,25-mm-Düse.** Neue Aufträge ohne andere Ansage so belegen
+- **Toms Köpfe, Stand 29.11.2026 (von ihm genannt): Kopf 1 grau · Kopf 2 weiß · Kopf 3 schwarz · Kopf 4 bordeaux – überall PLA, alle mit 0,25-mm-Düse.** (Bordeaux nach Kopf 4 verlegt, weil Kopf 2 teilweise verstopft war; Kopf 2 gereinigt, mit Weiß noch ungeprüft.) Neue Aufträge ohne andere Ansage so belegen
   (Schwarz ist PLA, nicht mehr PETG). Die Belegung ändert sich mit jedem Spulenwechsel – bei mehrfarbigen Aufträgen kurz fragen, wenn der Stand älter als ein paar Tage ist, und hier nachtragen.
-  In die App kommt sie über einen Link, den Tom antippt: `https://tom444555.github.io/druckwerk/#koepfe=1:PLA:grau,2:PLA:bordeaux,3:PLA:schwarz,4:PLA:weiss` (fragt nach, schreibt „Mein Lager“ auf dem Gerät; `index.html → kpMerk`).
+  In die App kommt sie über einen Link, den Tom antippt: `https://tom444555.github.io/druckwerk/#koepfe=1:PLA:grau,2:PLA:weiss,3:PLA:schwarz,4:PLA:bordeaux` (fragt nach, schreibt „Mein Lager“ auf dem Gerät; `index.html → kpMerk`).
 - **Meine Köpfe = eine Wahrheit:** Spulen mit Kopf-Zuordnung aus Wissen → Material → Mein Lager (`druckwerk_spulen`; Kopf-Zeile antippen → Spule wählen, `wissen.js → kopfBlatt`).
   `koepfe.js`: Ampel im Teil (`#kAmpel`) und im Projekt (`#pAmpel`) – passt / anderes Material / andere Farbe / Kopf leer; Blatt „Köpfe für diesen Druck“ (je Druckfarbe Kopf + Material wählbar,
   Vorschlag: Farbe dorthin, wo sie bei Tom sitzt; zwei Farben auf einem Kopf gesperrt; Misch-Hinweise PLA+PETG, TPU, ABS/ASA). Werkstatt → Slicen belegt „Material je Kopf“ daraus vor.
