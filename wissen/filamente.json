@@ -62,7 +62,7 @@
    "flow": "18 (HS: 21)",
    "herkunft": {
     "duese": "Profil",
-    "bett": "Profil",
+    "bett": "Gerät",
     "kammer": "Wiki",
     "luefter": "Profil",
     "trocknen": "Richtwert",
@@ -73,7 +73,7 @@
     "fein"
    ],
    "wofuer": "Figuren, Deko, Reliefs, Gehäuse im Wohnraum, Prototypen. Matt verdeckt Schichtlinien am besten – gut für Schwarz und Weiß der Gitarren-Reihe.",
-   "achtung": "Wird ab etwa 55 °C weich (Richtwert): nichts fürs Auto oder die Fensterbank. Im Creator 5 Pro nie mit heißer Kammer drucken – über 45 °C kann es im Kopf erweichen und die Düse verstopfen. Teile, die im Drucker selbst sitzen (Halter, Clips), deshalb nicht aus PLA."
+   "achtung": "Wird ab etwa 55 °C weich (Richtwert): nichts fürs Auto oder die Fensterbank. Im Creator 5 Pro nie mit heißer Kammer drucken – über 45 °C kann es im Kopf erweichen und die Düse verstopfen. Teile, die im Drucker selbst sitzen (Halter, Clips), deshalb nicht aus PLA. Am Gerät bestätigt (29.11.2026): mit 0,25-mm-Düse 220 °C, Bett 55 °C auf strukturierter PEI – 41-h-Druck sauber, haftete gut."
   },
   {
    "id": "pla-silk",
