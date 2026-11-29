@@ -405,6 +405,11 @@
    "t": "Fluss-Kalibrierung vor dem Druck zeigt keine Wirkung",
    "u": "Die Kalibrierung am Gerät stimmt je Kopf auch den Druckvorschub (Pressure Advance) ab. Steht in der Druckdatei ein eigener Wert – bei unseren Dateien 0,1 aus dem Hersteller-Profil für die 0,25-mm-Düse –, überschreibt er das Ergebnis wieder (Befund eines Testers am Creator 5 mit Firmware 1.9.6).",
    "l": "Mit Flashforge-Filament passt der Profilwert. Bei Fremd-Filament als Versuch: Druckvorschub in der Datei abschalten und am Gerät die Fluss-Kalibrierung anhaken (bei vier Köpfen rund 15 Minuten länger). In Druckwerk noch nicht eingebaut, nichts davon gedruckt."
+  },
+  {
+   "t": "Faden-Nester unter Kinn, Ohrläppchen, Händen oder Knien einer Figur",
+   "u": "Vermutung (Buddha auf Lotus 150 mm, gedruckt 29.11.2026): Diese Stellen hängen frei über der eigenen Figur. Mit --detail gilt „Stützen nur ab Platte“ – dort steht keine Stütze, die Düse legt die ersten Bahnen in die Luft, sie hängen durch und werden zu Fäden-Knäueln. Zusätzlich feine Fäden in der Zone mit vielen Kopfwechseln (19–57 mm, 473 Wechsel) bei 220 °C.",
+   "l": "Figuren mit Überhängen über dem eigenen Körper ohne „Stützen nur ab Platte“ slicen (Stützen auch auf dem Modell, Kontaktabstand klein, Stütz-Kontaktschicht aus anderem Material möglich: --stuetz-kopf). Gegen feine Fäden: --temp <kopf>=210. Fertige Nester mit Pinzette/Heißluft entfernen. Am Gerät noch nicht gegengeprüft."
   }
  ],
  "firmware": [
