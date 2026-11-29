@@ -1,5 +1,88 @@
 [
  {
+  "kopfwechsel": 79,
+  "koepfe_benutzt": [
+   1,
+   2,
+   3
+  ],
+  "name": "figurtest",
+  "drucker": "c5pro",
+  "drucker_name": "Flashforge Creator 5 Pro",
+  "datum": "2026-11-29",
+  "ordner": "2026-11-29_figurtest_c5pro",
+  "gcode": "Figur_Test.gcode",
+  "zeit": "58m 25s",
+  "gramm": "1.96, 1.15, 1.75",
+  "meter": "0.66 m, 0.39 m, 0.59 m",
+  "duese": "220,205,220",
+  "bett": "55,55,55",
+  "schicht": "0.08",
+  "stufe": "Standard",
+  "infill": 15,
+  "duese_mm": "0.25",
+  "waende": null,
+  "stuetzen": "auto",
+  "brim": "auto",
+  "gemischt": false,
+  "zusammen": true,
+  "detail": true,
+  "slots": [
+   {
+    "slot": 1,
+    "material": "PLA",
+    "farbe": "grau"
+   },
+   {
+    "slot": 2,
+    "material": "PLA",
+    "farbe": "bordeaux"
+   },
+   {
+    "slot": 3,
+    "material": "PLA",
+    "farbe": "schwarz"
+   }
+  ],
+  "teile": [
+   {
+    "datei": "figurtest_grau.stl",
+    "slot": 1
+   },
+   {
+    "datei": "figurtest_bordeaux.stl",
+    "slot": 2
+   },
+   {
+    "datei": "figurtest_schwarz.stl",
+    "slot": 3
+   }
+  ],
+  "quelle": "",
+  "teile_app": [
+   {
+    "datei": "figurtest_grau.stl",
+    "slot": 1
+   },
+   {
+    "datei": "figurtest_bordeaux.stl",
+    "slot": 2
+   },
+   {
+    "datei": "figurtest_schwarz.stl",
+    "slot": 3
+   }
+  ],
+  "vorschau": "vorschau.png",
+  "bild_im_gcode": true,
+  "projekt": "Figur_Test.3mf",
+  "gruppe": "figurtest",
+  "gruppe_titel": "Figur-Test",
+  "nr": 1,
+  "titel": "Figur-Test",
+  "datei": "Figur_Test"
+ },
+ {
   "kopfwechsel": 264,
   "koepfe_benutzt": [
    2,

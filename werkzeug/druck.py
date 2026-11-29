@@ -246,6 +246,9 @@ def main():
     ap.add_argument("--detail", action="store_true",
                     help="Maximale Details (vor allem 0,25-mm-Düse): Arachne 70 %%/20 %%, resolution 0.012, eine Wand oben, Außenwand 30 / Kleinumfang 20 / Oberfläche 40 mm/s, "
                          "Außenwand-Beschleunigung 3000, 8 Deckschichten, Stützen nur ab Platte. Ersetzt die bisher von Hand angehängten --extra-Werte.")
+    ap.add_argument("--figur", action="store_true",
+                    help="Figuren und freie Formen: Stützen auch auf dem Modell (nicht nur ab Platte) – Kinn, Hände, Ohren usw. hängen über der eigenen Figur. "
+                         "Mit --detail für jede Figur nehmen (Lehre Buddha 150, 29.11.2026). Nicht für Gitarren/flache Reliefs (Stützen an feinen Oberseiten).")
     ap.add_argument("--stuetz-kopf", type=int, default=None,
                     help="Kopf (1–4) für die KONTAKTSCHICHT der Stützen aus anderem Material (z. B. PETG unter PLA): Abstand 0, 3 Kontaktlagen, "
                          "Muster verschränkt; der Stützkörper bleibt im Hauptmaterial (Flashforge-Wiki Creator 5). Bei PVA/BVOH auch den Körper: --stuetz-koerper")
@@ -477,12 +480,21 @@ def main():
             if k_ not in gesetzt_: prozess[k_] = v_
         if isinstance(maschine.get("retract_length_toolchange"), list):
             maschine["retract_length_toolchange"] = ["2"] * len(maschine["retract_length_toolchange"])
+        # Rückzug wie Flash Studio release_0817 (Nachrecherche 28.11.2026; Toms Ja 29.11.2026 nach den Fäden am Buddha 150): 1,0 mm ab 1 mm Fahrweg (vorher 0,8 / 2)
+        for k_, v_ in (("retraction_length", "1"), ("retraction_minimum_travel", "1")):
+            if isinstance(maschine.get(k_), list) and k_ not in gesetzt_:
+                maschine[k_] = [v_] * len(maschine[k_])
     if a.detail:                              # feinste Details – Werte aus den Gitarren-Miniaturen + Flash-Studio-Feinstufe (Außenwand-Beschleunigung 3000)
         prozess.update({"wall_generator": "arachne", "min_bead_width": "70%", "min_feature_size": "20%", "resolution": "0.012", "only_one_wall_top": "1",
                         "outer_wall_speed": "30", "small_perimeter_speed": "20", "top_surface_speed": "40", "outer_wall_acceleration": "3000",
-                        "top_shell_layers": "8", "support_on_build_plate_only": "1"})
+                        "top_shell_layers": "8", "support_on_build_plate_only": "0" if a.figur else "1"})
         hinweise.append("Detail-Paket: Arachne (70 %/20 %), Auflösung 0,012 (Herstellerwert), eine Wand oben, Außenwand 30 / Kleinumfang 20 / Oberfläche 40 mm/s, "
-                        "Außenwand-Beschleunigung 3000, 8 Deckschichten, Stützen nur ab Platte.")
+                        "Außenwand-Beschleunigung 3000, 8 Deckschichten, " + ("Stützen auch auf dem Modell (--figur)." if a.figur else "Stützen nur ab Platte."))
+    if a.figur:                               # Lehre Buddha 150 (29.11.2026): Kinn, Hände, Ohren hingen über der eigenen Figur ohne Stütze → Fadenknäuel
+        prozess["support_on_build_plate_only"] = "0"
+        if a.stuetzen == "aus":
+            a.stuetzen = "auto"; prozess["enable_support"] = "1"; prozess["support_type"] = "normal(auto)"
+        if not a.detail: hinweise.append("Figur: Stützen auch auf dem Modell (Überhänge über der eigenen Figur werden gestützt).")
     if a.stuetz_kopf:
         if not 1 <= a.stuetz_kopf <= slots:
             raise SystemExit(f"--stuetz-kopf {a.stuetz_kopf}: Kopf ist in diesem Auftrag nicht belegt (1–{slots})")

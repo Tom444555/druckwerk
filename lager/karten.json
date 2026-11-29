@@ -208,6 +208,17 @@
    "stand": "gerechnet",
    "herkunft": "",
    "schlagworte": []
+  },
+  "figurtest": {
+   "bereich": "drucker",
+   "stand": "gerechnet",
+   "herkunft": "",
+   "schlagworte": [
+    "Test",
+    "Stützen",
+    "Fäden",
+    "Kopf 2"
+   ]
   }
  }
 }
