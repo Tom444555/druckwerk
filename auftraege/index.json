@@ -1,5 +1,93 @@
 [
  {
+  "kopfwechsel": 80,
+  "koepfe_benutzt": [
+   1,
+   3,
+   4
+  ],
+  "name": "figurtest_kopf4",
+  "drucker": "c5pro",
+  "drucker_name": "Flashforge Creator 5 Pro",
+  "datum": "2026-11-29",
+  "ordner": "2026-11-29_figurtest_kopf4_c5pro",
+  "gcode": "Figur_Test_Bordeaux_Kopf4.gcode",
+  "zeit": "58m 59s",
+  "gramm": "1.96, 0.00, 1.78, 1.15",
+  "meter": "0.66 m, 0.00 m, 0.60 m, 0.39 m",
+  "duese": "220,220,220,205",
+  "bett": "55,55,55,55",
+  "schicht": "0.08",
+  "stufe": "Standard",
+  "infill": 15,
+  "duese_mm": "0.25",
+  "waende": null,
+  "stuetzen": "auto",
+  "brim": "auto",
+  "gemischt": false,
+  "zusammen": true,
+  "detail": true,
+  "slots": [
+   {
+    "slot": 1,
+    "material": "PLA",
+    "farbe": "grau"
+   },
+   {
+    "slot": 2,
+    "material": "PLA",
+    "farbe": "schwarz"
+   },
+   {
+    "slot": 3,
+    "material": "PLA",
+    "farbe": "bordeaux"
+   },
+   {
+    "slot": 4,
+    "material": "PLA",
+    "farbe": ""
+   }
+  ],
+  "teile": [
+   {
+    "datei": "figurtest_grau.stl",
+    "slot": 1
+   },
+   {
+    "datei": "figurtest_schwarz.stl",
+    "slot": 3
+   },
+   {
+    "datei": "figurtest_bordeaux.stl",
+    "slot": 4
+   }
+  ],
+  "quelle": "",
+  "teile_app": [
+   {
+    "datei": "figurtest_grau.stl",
+    "slot": 1
+   },
+   {
+    "datei": "figurtest_schwarz.stl",
+    "slot": 3
+   },
+   {
+    "datei": "figurtest_bordeaux.stl",
+    "slot": 4
+   }
+  ],
+  "vorschau": "vorschau.png",
+  "bild_im_gcode": true,
+  "projekt": "Figur_Test_Bordeaux_Kopf4.3mf",
+  "gruppe": "figurtest",
+  "gruppe_titel": "Figur-Test",
+  "nr": 2,
+  "titel": "Bordeaux in Kopf 4",
+  "datei": "Figur_Test_Bordeaux_Kopf4"
+ },
+ {
   "kopfwechsel": 79,
   "koepfe_benutzt": [
    1,

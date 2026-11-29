@@ -11,6 +11,8 @@
 
 - **29.11. 20:30 auf Toms „Stell alles so ein“:** `druck.py` c5pro jetzt Rückzug 1,0 mm ab 1 mm Fahrweg; neuer Schalter `--figur` (Stützen auch auf dem Modell). Prüfteil **Figur-Test** `auftraege/2026-11-29_figurtest_c5pro` (Projekt figurtest): Kopf 1 grau, 2 bordeaux bei 205 °C, 3 schwarz, 0,25/0,08 `--detail --figur`, 58 min, 81 Kopfwechsel, Stützen in der .gcode auf dem Sockel (z 2,4–8,7) nachgewiesen. Nicht gedruckt – Toms Foto offen (Kragen unten sauber? Fäden zwischen den Stiften? Rot glatt?). Ersetzt den einzelnen Rot-Test.
 
+- **29.11. 21:40 Figur-Test gedruckt (Toms Fotos):** Stützen auf dem Modell haben getragen (Kragen-Oberseite sauber, schwarzer Stift steht, kaum Fäden). **Bordeaux aus Kopf 2 versagt auch bei 205 °C:** am Modell nur gekräuselte Locken, Stift und Rippen fehlen; auf dem Wischturm baut es Lagen. → Kopf 2 (Höhe oder Förderung), nicht Temperatur. Gegenprobe gesliced: `2026-11-29_figurtest_kopf4_c5pro` (Bordeaux-Spule in Kopf 4, 205 °C, 59 min) – Tom muss dafür Weiß aus Kopf 4 nehmen. Offen: wie leicht ließen sich die Stützen lösen?
+
 **Als Nächstes, in dieser Reihenfolge:**
 1. **Buddha-Foto auswerten** → bestätigte Werte eintragen (`wissen/c5pro.json`, `wissen/filamente.json` Herkunft „Gerät“, CLAUDE.md, `lager`-Stand „gedruckt“). Nur bei Fäden zwischen den Teilen: Rückzug auf Herstellerwert 1,0 mm / Fahrweg 1 mm umstellen (bisher 0,8 / 2).
 2. **Rot-Test Kopf 2:** Tom fördert von Hand (Faden gerade und glatt?) und druckt `Anhaenger_Strat_Kopf2_205C.gcode` (29 min; hat er aus dem Chat vom 28.11.; neu erzeugen: `druck.py --drucker c5pro --name anhaenger_strat_rot205 --ausgabe /tmp/rot/aus --wie <Kopie von auftraege/2026-11-27_anhaenger_strat_c5pro> --teil …:PLA:1–4 --zusammen --temp 2=205 --extra resolution=0.012`).
