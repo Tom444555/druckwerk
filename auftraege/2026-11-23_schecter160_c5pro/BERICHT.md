@@ -2,8 +2,8 @@
 
 **Drucker:** Flashforge Creator 5 Pro  
 **Datei für USB:** `Schecter_160_komplett.gcode`  
-**Druckzeit (geschätzt):** 4h 45m 28s  
-**Filament:** 10.27, 2.48, 5.23, 0.53 g (3.44 m, 0.83 m, 1.75 m, 0.18 m)  
+**Druckzeit (geschätzt):** 5h 2m 21s  
+**Filament:** 10.26, 0.67, 5.28, 2.36 g (3.44 m, 0.22 m, 1.77 m, 0.79 m)  
 
 
 ## Spulen / Köpfe einlegen
@@ -11,9 +11,9 @@
 | Slot | Material | Farbe | Profil |
 |---|---|---|---|
 | 1 | PLA | grau | Flashforge PLA Basic @FF C5P |
-| 2 | PLA | weinrot | Flashforge PLA Basic @FF C5P |
+| 2 | PLA | weiss | Flashforge PLA Basic @FF C5P |
 | 3 | PLA | schwarz | Flashforge PLA Basic @FF C5P |
-| 4 | PLA | silber | Flashforge PLA Basic @FF C5P |
+| 4 | PLA | bordeaux | Flashforge PLA Basic @FF C5P |
 
 ## Einstellungen
 
@@ -25,19 +25,20 @@
 - Kopf 2: Hersteller-Filamentprofil für 0,25-mm-Düse (220 °C, höchstens 2.8 mm³/s).
 - Kopf 3: Hersteller-Filamentprofil für 0,25-mm-Düse (220 °C, höchstens 2.8 mm³/s).
 - Kopf 4: Hersteller-Filamentprofil für 0,25-mm-Düse (220 °C, höchstens 2.8 mm³/s).
-- Stützen: auto
+- Kopf 4: Düsentemperatur von Hand auf 215 °C gesetzt (--temp).
+- Stützen: aus
 - Brim: auto
-- Düsentemperatur: 220,220,220,220 °C, Bett: 55,55,55,55 °C
+- Düsentemperatur: 220,220,220,215 °C, Bett: 55,55,55,55 °C
 
 ## Teile
 
-- `gitarre_rundum_grau.stl` → Slot 1 (PLA)
-- `gitarre_rundum_rot.stl` → Slot 2 (PLA)
-- `gitarre_rundum_schwarz.stl` → Slot 3 (PLA)
-- `gitarre_rundum_weiss.stl` → Slot 4 (PLA)
-- `gitarre160_wirbel_platte.stl` → Slot 3 (PLA)
+- `schecter160_grau.stl` → Slot 1 (PLA)
+- `schecter160_weiss.stl` → Slot 2 (PLA)
+- `schecter160_schwarz.stl` → Slot 3 (PLA)
+- `schecter160_rot.stl` → Slot 4 (PLA)
+- `schecter160_wirbel_platte.stl` → Slot 3 (PLA)
 
-Kopfwechsel in der .gcode: 200, benutzte Köpfe: 1, 2, 3, 4
+Kopfwechsel in der .gcode: 201, benutzte Köpfe: 1, 2, 3, 4
 
 ## Am Drucker
 
@@ -46,3 +47,9 @@ Kopfwechsel in der .gcode: 200, benutzte Köpfe: 1, 2, 3, 4
 - PLA/PETG/TPU: Kammerheizung aus (unter 45 °C), sonst kann die Düse verstopfen.
 - USB: .gcode auf FAT32-Stick, am Drucker unter Dateien/USB auswählen.
 - Vor dem Start: Druckplatte sauber und leer, richtige Spulen in den Slots.
+
+## Umgestellt am 02.12.2026
+- Auf Toms Köpfe 1 grau · 2 weiß · 3 schwarz · 4 bordeaux (alles PLA, Bordeaux 215 °C) und die neuen Werte (Rückzug 1,0 mm ab 1 mm, kleiner Wischturm, Auflösung 0,012).
+- Vorher: 4h 45m 28s / 10.27, 2.48, 5.23, 0.53 g · Köpfe vorher: 1 PLA grau, 2 PLA weinrot, 3 PLA schwarz, 4 PLA silber
+
+- Neu gebaut 02.12.2026 mit runder Kante (`gitarre_rundum.py --kante 3`, Rot läuft in die Rundung, Schwarz als Band an der Seite, unten gleiche Rundung). Bau: `--laenge 160 --wolken 4 --wirbel 1 --armschraege 0.25 --kante 3`, Wirbel um +36/+12 neben den Korpus.

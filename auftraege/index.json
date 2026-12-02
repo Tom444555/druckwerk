@@ -1390,7 +1390,7 @@
   }
  },
  {
-  "kopfwechsel": 519,
+  "kopfwechsel": 522,
   "koepfe_benutzt": [
    1,
    2,
@@ -1403,17 +1403,17 @@
   "datum": "2026-11-23",
   "ordner": "2026-11-23_schecter370_c5pro",
   "gcode": "Schecter_370_komplett.gcode",
-  "zeit": "21h 29m 54s",
-  "gramm": "76.99, 14.19, 25.69, 2.02",
-  "meter": "25.81 m, 4.76 m, 8.61 m, 0.68 m",
-  "duese": "220,220,220,220",
+  "zeit": "21h 55m 6s",
+  "gramm": "76.82, 1.76, 25.68, 14.64",
+  "meter": "25.75 m, 0.59 m, 8.61 m, 4.91 m",
+  "duese": "220,220,220,215",
   "bett": "55,55,55,55",
   "schicht": "0.08",
   "stufe": "Standard",
   "infill": 15,
   "duese_mm": "0.25",
   "waende": null,
-  "stuetzen": "auto",
+  "stuetzen": "aus",
   "brim": "auto",
   "gemischt": false,
   "zusammen": true,
@@ -1426,7 +1426,7 @@
    {
     "slot": 2,
     "material": "PLA",
-    "farbe": "weinrot"
+    "farbe": "weiss"
    },
    {
     "slot": 3,
@@ -1436,91 +1436,91 @@
    {
     "slot": 4,
     "material": "PLA",
-    "farbe": "silber"
+    "farbe": "bordeaux"
    }
   ],
   "teile": [
    {
-    "datei": "K_gitarre_rundum_korpus_grau.stl",
+    "datei": "schecter370_korpus_grau.stl",
     "slot": 1
    },
    {
-    "datei": "K_gitarre_rundum_korpus_rot.stl",
+    "datei": "schecter370_korpus_weiss.stl",
     "slot": 2
    },
    {
-    "datei": "K_gitarre_rundum_korpus_schwarz.stl",
+    "datei": "schecter370_korpus_schwarz.stl",
     "slot": 3
    },
    {
-    "datei": "K_gitarre_rundum_korpus_weiss.stl",
+    "datei": "schecter370_korpus_rot.stl",
     "slot": 4
    },
    {
-    "datei": "H_gitarre_rundum_hals_grau.stl",
+    "datei": "schecter370_hals_grau.stl",
     "slot": 1
    },
    {
-    "datei": "H_gitarre_rundum_hals_rot.stl",
+    "datei": "schecter370_hals_weiss.stl",
     "slot": 2
    },
    {
-    "datei": "H_gitarre_rundum_hals_schwarz.stl",
+    "datei": "schecter370_hals_schwarz.stl",
     "slot": 3
    },
    {
-    "datei": "H_gitarre_rundum_hals_weiss.stl",
+    "datei": "schecter370_hals_rot.stl",
     "slot": 4
    },
    {
-    "datei": "W_gitarre_rundum_wirbel.stl",
+    "datei": "schecter370_wirbel.stl",
     "slot": 3
    },
    {
-    "datei": "C_gitarre_rundum_klappe.stl",
+    "datei": "schecter370_klappe.stl",
     "slot": 3
    }
   ],
   "quelle": "",
   "teile_app": [
    {
-    "datei": "K_gitarre_rundum_korpus_grau.app.stl",
+    "datei": "schecter370_korpus_grau.app.stl",
     "slot": 1
    },
    {
-    "datei": "K_gitarre_rundum_korpus_rot.app.stl",
+    "datei": "schecter370_korpus_weiss.stl",
     "slot": 2
    },
    {
-    "datei": "K_gitarre_rundum_korpus_schwarz.app.stl",
+    "datei": "schecter370_korpus_schwarz.app.stl",
     "slot": 3
    },
    {
-    "datei": "K_gitarre_rundum_korpus_weiss.stl",
+    "datei": "schecter370_korpus_rot.app.stl",
     "slot": 4
    },
    {
-    "datei": "H_gitarre_rundum_hals_grau.stl",
+    "datei": "schecter370_hals_grau.stl",
     "slot": 1
    },
    {
-    "datei": "H_gitarre_rundum_hals_rot.stl",
+    "datei": "schecter370_hals_weiss.stl",
     "slot": 2
    },
    {
-    "datei": "H_gitarre_rundum_hals_schwarz.stl",
+    "datei": "schecter370_hals_schwarz.stl",
     "slot": 3
    },
    {
-    "datei": "H_gitarre_rundum_hals_weiss.stl",
+    "datei": "schecter370_hals_rot.stl",
     "slot": 4
    },
    {
-    "datei": "W_gitarre_rundum_wirbel.stl",
+    "datei": "schecter370_wirbel.stl",
     "slot": 3
    },
    {
-    "datei": "C_gitarre_rundum_klappe.stl",
+    "datei": "schecter370_klappe.stl",
     "slot": 3
    }
   ],
@@ -1531,10 +1531,38 @@
   "gruppe_titel": "Schecter 370 mm",
   "nr": 1,
   "titel": "Alle Teile (ein Druck)",
-  "datei": "Schecter_370_komplett"
+  "datei": "Schecter_370_komplett",
+  "umgestellt": {
+   "datum": "2026-12-02",
+   "koepfe": "1 grau · 2 weiß · 3 schwarz · 4 bordeaux",
+   "vorher": [
+    {
+     "slot": 1,
+     "farbe": "grau",
+     "material": "PLA"
+    },
+    {
+     "slot": 2,
+     "farbe": "weinrot",
+     "material": "PLA"
+    },
+    {
+     "slot": 3,
+     "farbe": "schwarz",
+     "material": "PLA"
+    },
+    {
+     "slot": 4,
+     "farbe": "silber",
+     "material": "PLA"
+    }
+   ],
+   "zeit_vorher": "21h 29m 54s",
+   "gramm_vorher": "76.99, 14.19, 25.69, 2.02"
+  }
  },
  {
-  "kopfwechsel": 200,
+  "kopfwechsel": 201,
   "koepfe_benutzt": [
    1,
    2,
@@ -1547,17 +1575,17 @@
   "datum": "2026-11-23",
   "ordner": "2026-11-23_schecter160_c5pro",
   "gcode": "Schecter_160_komplett.gcode",
-  "zeit": "4h 45m 28s",
-  "gramm": "10.27, 2.48, 5.23, 0.53",
-  "meter": "3.44 m, 0.83 m, 1.75 m, 0.18 m",
-  "duese": "220,220,220,220",
+  "zeit": "5h 2m 21s",
+  "gramm": "10.26, 0.67, 5.28, 2.36",
+  "meter": "3.44 m, 0.22 m, 1.77 m, 0.79 m",
+  "duese": "220,220,220,215",
   "bett": "55,55,55,55",
   "schicht": "0.08",
   "stufe": "Standard",
   "infill": 15,
   "duese_mm": "0.25",
   "waende": null,
-  "stuetzen": "auto",
+  "stuetzen": "aus",
   "brim": "auto",
   "gemischt": false,
   "zusammen": true,
@@ -1570,7 +1598,7 @@
    {
     "slot": 2,
     "material": "PLA",
-    "farbe": "weinrot"
+    "farbe": "weiss"
    },
    {
     "slot": 3,
@@ -1580,51 +1608,51 @@
    {
     "slot": 4,
     "material": "PLA",
-    "farbe": "silber"
+    "farbe": "bordeaux"
    }
   ],
   "teile": [
    {
-    "datei": "gitarre_rundum_grau.stl",
+    "datei": "schecter160_grau.stl",
     "slot": 1
    },
    {
-    "datei": "gitarre_rundum_rot.stl",
+    "datei": "schecter160_weiss.stl",
     "slot": 2
    },
    {
-    "datei": "gitarre_rundum_schwarz.stl",
+    "datei": "schecter160_schwarz.stl",
     "slot": 3
    },
    {
-    "datei": "gitarre_rundum_weiss.stl",
+    "datei": "schecter160_rot.stl",
     "slot": 4
    },
    {
-    "datei": "gitarre160_wirbel_platte.stl",
+    "datei": "schecter160_wirbel_platte.stl",
     "slot": 3
    }
   ],
   "quelle": "",
   "teile_app": [
    {
-    "datei": "gitarre_rundum_grau.app.stl",
+    "datei": "schecter160_grau.app.stl",
     "slot": 1
    },
    {
-    "datei": "gitarre_rundum_rot.app.stl",
+    "datei": "schecter160_weiss.stl",
     "slot": 2
    },
    {
-    "datei": "gitarre_rundum_schwarz.app.stl",
+    "datei": "schecter160_schwarz.app.stl",
     "slot": 3
    },
    {
-    "datei": "gitarre_rundum_weiss.stl",
+    "datei": "schecter160_rot.app.stl",
     "slot": 4
    },
    {
-    "datei": "gitarre160_wirbel_platte.stl",
+    "datei": "schecter160_wirbel_platte.stl",
     "slot": 3
    }
   ],
@@ -1635,7 +1663,35 @@
   "gruppe_titel": "Schecter 160 mm",
   "nr": 1,
   "titel": "Gitarre + Wirbel (ein Druck)",
-  "datei": "Schecter_160_komplett"
+  "datei": "Schecter_160_komplett",
+  "umgestellt": {
+   "datum": "2026-12-02",
+   "koepfe": "1 grau · 2 weiß · 3 schwarz · 4 bordeaux",
+   "vorher": [
+    {
+     "slot": 1,
+     "farbe": "grau",
+     "material": "PLA"
+    },
+    {
+     "slot": 2,
+     "farbe": "weinrot",
+     "material": "PLA"
+    },
+    {
+     "slot": 3,
+     "farbe": "schwarz",
+     "material": "PLA"
+    },
+    {
+     "slot": 4,
+     "farbe": "silber",
+     "material": "PLA"
+    }
+   ],
+   "zeit_vorher": "4h 45m 28s",
+   "gramm_vorher": "10.27, 2.48, 5.23, 0.53"
+  }
  },
  {
   "kopfwechsel": 818,
