@@ -104,6 +104,79 @@
   "datei": "Schecter_240_komplett"
  },
  {
+  "kopfwechsel": 340,
+  "koepfe_benutzt": [
+   2,
+   3
+  ],
+  "name": "gitarrenhalter240",
+  "drucker": "c5pro",
+  "drucker_name": "Flashforge Creator 5 Pro",
+  "datum": "2026-12-02",
+  "ordner": "2026-12-02_gitarrenhalter240_c5pro",
+  "gcode": "Schecter_240_Halter.gcode",
+  "zeit": "5h 39m 45s",
+  "gramm": "0.00, 10.22, 23.15",
+  "meter": "0.00 m, 3.43 m, 7.76 m",
+  "duese": "220,220,220",
+  "bett": "55,55,55",
+  "schicht": "0.12",
+  "stufe": "Standard",
+  "infill": 15,
+  "duese_mm": "0.25",
+  "waende": null,
+  "stuetzen": "aus",
+  "brim": "auto",
+  "gemischt": false,
+  "zusammen": true,
+  "slots": [
+   {
+    "slot": 1,
+    "material": "PLA",
+    "farbe": "schwarz"
+   },
+   {
+    "slot": 2,
+    "material": "PLA",
+    "farbe": "weiss"
+   },
+   {
+    "slot": 3,
+    "material": "PLA",
+    "farbe": ""
+   }
+  ],
+  "teile": [
+   {
+    "datei": "gitarrenhalter240.stl",
+    "slot": 3
+   },
+   {
+    "datei": "gitarrenhalter240_weiss.stl",
+    "slot": 2
+   }
+  ],
+  "quelle": "",
+  "teile_app": [
+   {
+    "datei": "gitarrenhalter240.stl",
+    "slot": 3
+   },
+   {
+    "datei": "gitarrenhalter240_weiss.stl",
+    "slot": 2
+   }
+  ],
+  "vorschau": "vorschau.png",
+  "bild_im_gcode": true,
+  "projekt": "Schecter_240_Halter.3mf",
+  "gruppe": "schecter240",
+  "gruppe_titel": "Schecter 240 mm",
+  "nr": 2,
+  "titel": "Halter",
+  "datei": "Schecter_240_Halter"
+ },
+ {
   "kopfwechsel": 80,
   "koepfe_benutzt": [
    1,

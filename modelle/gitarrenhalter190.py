@@ -19,6 +19,8 @@ HIER = Path(__file__).resolve().parent.parent
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--ziel", default="/tmp/halter190"); ap.add_argument("--bild", default="")
+    ap.add_argument("--fuer", type=float, default=0, help="Länge einer anderen Schecter (z. B. 240): Passung mit ihr prüfen (auf 190 umgerechnet); Halter danach mit <fuer>/190 skalieren. Braucht --fuer-dir")
+    ap.add_argument("--fuer-dir", default="", help="Ordner mit <name>_grau/_rot/_schwarz/_weiss.stl dieser Schecter in eigenen Koordinaten (Ausgabe von gitarre_rundum.py, nicht aufs Bett verschoben)")
     ap.add_argument("--auch160", type=int, default=0, help="1 = Passung nur mit der Schecter 160 prüfen (hochgerechnet); Halter danach mit 160/190 verkleinern")
     ap.add_argument("--zwei", type=int, default=1, help="1 = zweifarbig: Lochfeld als goldene Blende (gitarrenhalter190_gold.stl)")
     ap.add_argument("--winkel", type=float, default=12.0, help="Neigung der Gitarre nach hinten (Grad)")
@@ -103,6 +105,9 @@ def main():
          "strat": ("auftraege/2026-11-23_stratocaster190_c5pro", ["strat_korpus", "strat_weiss", "strat_hals", "strat_metall", "strat_schwarz"], 8.15)}
     if a.auch160:   # Schecter 160 auf 190 hochgerechnet prüfen: passt sie, passt der mit 160/190 verkleinerte Halter zur echten 160er
         G = {"schecter160 (×190/160)": ("auftraege/2026-11-23_schecter160_c5pro", ["gitarre_rundum_grau", "gitarre_rundum_rot", "gitarre_rundum_schwarz", "gitarre_rundum_weiss"], 8.74)}
+    if a.fuer:      # 02.12.2026: Schecter 240 – auf 190 heruntergerechnet prüfen, Halter danach mit fuer/190 vergrößern
+        nm = sorted(Path(a.fuer_dir).glob("*_grau.stl"))[0].name[:-9]
+        G = {f"schecter{a.fuer:.0f} (×190/{a.fuer:.0f})": (str(Path(a.fuer_dir).resolve()), [f"{nm}_grau", f"{nm}_rot", f"{nm}_schwarz", f"{nm}_weiss"], 8.74)}
     lage = {}
     for n, (ordner, teile, dick) in G.items():
         ms = {}
@@ -111,6 +116,7 @@ def main():
             if pf.exists():
                 ms[k] = trimesh.load(pf, process=True)
                 if a.auch160: ms[k].apply_scale(190 / 160)
+                if a.fuer: ms[k].apply_scale(190 / a.fuer)
         if not ms: print(f"{n}: Dateien fehlen – Passung nicht geprüft"); continue
         v = np.vstack([m.vertices for m in ms.values()]); kz = v[(v[:, 2] < dick + 0.05) & (np.abs(np.abs(v[:, 0]) - 17.5) <= 2.5)]
         y0 = float(kz[:, 1].min())                                                                  # tiefster Korpuspunkt über den Wangen → liegt auf dem Kanalboden
