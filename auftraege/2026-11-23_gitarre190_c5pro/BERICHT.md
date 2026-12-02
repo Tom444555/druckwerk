@@ -2,8 +2,8 @@
 
 **Drucker:** Flashforge Creator 5 Pro  
 **Datei für USB:** `Schecter_190_komplett.gcode`  
-**Druckzeit (geschätzt):** 6h 12m 2s  
-**Filament:** 15.05, 3.27, 7.35, 0.68 g (5.05 m, 1.10 m, 2.47 m, 0.23 m)  
+**Druckzeit (geschätzt):** 6h 29m 58s  
+**Filament:** 15.03, 0.81, 7.38, 3.18 g (5.04 m, 0.27 m, 2.47 m, 1.07 m)  
 
 
 ## Spulen / Köpfe einlegen
@@ -11,9 +11,9 @@
 | Slot | Material | Farbe | Profil |
 |---|---|---|---|
 | 1 | PLA | grau | Flashforge PLA Basic @FF C5P |
-| 2 | PLA | weinrot | Flashforge PLA Basic @FF C5P |
+| 2 | PLA | weiss | Flashforge PLA Basic @FF C5P |
 | 3 | PLA | schwarz | Flashforge PLA Basic @FF C5P |
-| 4 | PLA | silber | Flashforge PLA Basic @FF C5P |
+| 4 | PLA | bordeaux | Flashforge PLA Basic @FF C5P |
 
 ## Einstellungen
 
@@ -25,19 +25,20 @@
 - Kopf 2: Hersteller-Filamentprofil für 0,25-mm-Düse (220 °C, höchstens 2.8 mm³/s).
 - Kopf 3: Hersteller-Filamentprofil für 0,25-mm-Düse (220 °C, höchstens 2.8 mm³/s).
 - Kopf 4: Hersteller-Filamentprofil für 0,25-mm-Düse (220 °C, höchstens 2.8 mm³/s).
+- Kopf 4: Düsentemperatur von Hand auf 215 °C gesetzt (--temp).
 - Stützen: aus
 - Brim: auto
-- Düsentemperatur: 220,220,220,220 °C, Bett: 55,55,55,55 °C
+- Düsentemperatur: 220,220,220,215 °C, Bett: 55,55,55,55 °C
 
 ## Teile
 
 - `gitarre190_grau.stl` → Slot 1 (PLA)
-- `gitarre190_rot.stl` → Slot 2 (PLA)
+- `gitarre190_rot.stl` → Slot 4 (PLA)
 - `gitarre190_schwarz.stl` → Slot 3 (PLA)
-- `gitarre190_weiss.stl` → Slot 4 (PLA)
+- `gitarre190_weiss.stl` → Slot 2 (PLA)
 - `gitarre190_wirbel_platte.stl` → Slot 3 (PLA)
 
-Kopfwechsel in der .gcode: 236, benutzte Köpfe: 1, 2, 3, 4
+Kopfwechsel in der .gcode: 237, benutzte Köpfe: 1, 2, 3, 4
 
 ## Am Drucker
 
@@ -46,3 +47,7 @@ Kopfwechsel in der .gcode: 236, benutzte Köpfe: 1, 2, 3, 4
 - PLA/PETG/TPU: Kammerheizung aus (unter 45 °C), sonst kann die Düse verstopfen.
 - USB: .gcode auf FAT32-Stick, am Drucker unter Dateien/USB auswählen.
 - Vor dem Start: Druckplatte sauber und leer, richtige Spulen in den Slots.
+
+## Umgestellt am 02.12.2026
+- Auf Toms Köpfe 1 grau · 2 weiß · 3 schwarz · 4 bordeaux (alles PLA, Bordeaux 215 °C) und die neuen Werte (Rückzug 1,0 mm ab 1 mm, kleiner Wischturm, Auflösung 0,012).
+- Vorher: 6h 12m 2s / 15.05, 3.27, 7.35, 0.68 g · Köpfe vorher: 1 PLA grau, 2 PLA weinrot, 3 PLA schwarz, 4 PLA silber

@@ -1,7 +1,6 @@
 {
- "kopfwechsel": 1268,
+ "kopfwechsel": 818,
  "koepfe_benutzt": [
-  1,
   2,
   3,
   4
@@ -12,77 +11,77 @@
  "datum": "2026-11-23",
  "ordner": "2026-11-14_loopsmiths_amp_c5pro",
  "gcode": "Loopsmiths_Verstaerker_025.gcode",
- "zeit": "1d 0h 56m 27s",
- "gramm": "86.05, 6.66, 11.36, 14.97",
- "meter": "28.85 m, 2.23 m, 3.81 m, 5.02 m",
- "duese": "220,220,220,230",
- "bett": "55,55,55,60",
+ "zeit": "22h 33m 12s",
+ "gramm": "0.00, 21.02, 80.96, 5.01",
+ "meter": "0.00 m, 7.05 m, 27.15 m, 1.68 m",
+ "duese": "220,220,220,215",
+ "bett": "55,55,55,55",
  "schicht": "0.08",
  "stufe": "Standard",
  "infill": 15,
  "duese_mm": "0.25",
  "waende": null,
- "stuetzen": "auto",
+ "stuetzen": "aus",
  "brim": "auto",
- "gemischt": true,
+ "gemischt": false,
  "zusammen": true,
  "slots": [
   {
    "slot": 1,
    "material": "PLA",
-   "farbe": "schwarz"
+   "farbe": "leer"
   },
   {
    "slot": 2,
    "material": "PLA",
-   "farbe": "rot"
+   "farbe": "weiss"
   },
   {
    "slot": 3,
    "material": "PLA",
-   "farbe": "weiß"
+   "farbe": "schwarz"
   },
   {
    "slot": 4,
-   "material": "PLA-SILK",
-   "farbe": "gold"
+   "material": "PLA",
+   "farbe": "bordeaux"
   }
  ],
  "teile": [
   {
    "datei": "loopsmiths_amp_schwarz.stl",
-   "slot": 1
-  },
-  {
-   "datei": "loopsmiths_amp_rot.stl",
-   "slot": 2
-  },
-  {
-   "datei": "loopsmiths_amp_weiss.stl",
    "slot": 3
   },
   {
-   "datei": "loopsmiths_amp_gold.stl",
+   "datei": "loopsmiths_amp_rot.stl",
    "slot": 4
+  },
+  {
+   "datei": "loopsmiths_amp_weiss.stl",
+   "slot": 2
+  },
+  {
+   "datei": "loopsmiths_amp_gold.stl",
+   "slot": 2
   }
  ],
  "quelle": "",
  "teile_app": [
   {
    "datei": "loopsmiths_amp_schwarz.app.stl",
-   "slot": 1
-  },
-  {
-   "datei": "loopsmiths_amp_rot.stl",
-   "slot": 2
-  },
-  {
-   "datei": "loopsmiths_amp_weiss.app.stl",
    "slot": 3
   },
   {
-   "datei": "loopsmiths_amp_gold.stl",
+   "datei": "loopsmiths_amp_rot.stl",
    "slot": 4
+  },
+  {
+   "datei": "loopsmiths_amp_weiss.app.stl",
+   "slot": 2
+  },
+  {
+   "datei": "loopsmiths_amp_gold.stl",
+   "slot": 2
   }
  ],
  "vorschau": "vorschau.png",
@@ -92,5 +91,33 @@
  "gruppe_titel": "Loopsmiths-Verstärker",
  "nr": 1,
  "titel": "Verstärker",
- "datei": "Loopsmiths_Verstaerker_025"
+ "datei": "Loopsmiths_Verstaerker_025",
+ "umgestellt": {
+  "datum": "2026-12-02",
+  "koepfe": "1 grau · 2 weiß · 3 schwarz · 4 bordeaux",
+  "vorher": [
+   {
+    "slot": 1,
+    "farbe": "schwarz",
+    "material": "PLA"
+   },
+   {
+    "slot": 2,
+    "farbe": "rot",
+    "material": "PLA"
+   },
+   {
+    "slot": 3,
+    "farbe": "weiß",
+    "material": "PLA"
+   },
+   {
+    "slot": 4,
+    "farbe": "gold",
+    "material": "PLA-SILK"
+   }
+  ],
+  "zeit_vorher": "1d 0h 56m 27s",
+  "gramm_vorher": "86.05, 6.66, 11.36, 14.97"
+ }
 }

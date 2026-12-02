@@ -1,10 +1,9 @@
 {
- "kopfwechsel": 273,
+ "kopfwechsel": 163,
  "koepfe_benutzt": [
   1,
   2,
-  3,
-  4
+  3
  ],
  "name": "stratocaster190",
  "drucker": "c5pro",
@@ -12,11 +11,11 @@
  "datum": "2026-11-24",
  "ordner": "2026-11-23_stratocaster190_c5pro",
  "gcode": "Stratocaster_190_komplett.gcode",
- "zeit": "6h 12m 22s",
- "gramm": "17.50, 2.98, 7.09, 6.28",
- "meter": "5.87 m, 1.00 m, 2.38 m, 2.11 m",
- "duese": "220,220,220,220",
- "bett": "55,55,55,55",
+ "zeit": "4h 23m 35s",
+ "gramm": "7.53, 14.83, 0.09",
+ "meter": "2.52 m, 4.97 m, 0.03 m",
+ "duese": "220,220,220",
+ "bett": "55,55,55",
  "schicht": "0.08",
  "stufe": "Standard",
  "infill": 15,
@@ -30,28 +29,23 @@
   {
    "slot": 1,
    "material": "PLA",
-   "farbe": "creme"
+   "farbe": "grau"
   },
   {
    "slot": 2,
    "material": "PLA",
-   "farbe": "weiß"
+   "farbe": "weiss"
   },
   {
    "slot": 3,
    "material": "PLA",
-   "farbe": "holz"
-  },
-  {
-   "slot": 4,
-   "material": "PLA",
-   "farbe": "silber"
+   "farbe": "schwarz"
   }
  ],
  "teile": [
   {
    "datei": "strat_korpus.stl",
-   "slot": 1
+   "slot": 2
   },
   {
    "datei": "strat_weiss.stl",
@@ -59,27 +53,26 @@
   },
   {
    "datei": "strat_hals.stl",
-   "slot": 3
+   "slot": 1
   },
   {
    "datei": "strat_metall.stl",
-   "slot": 4
+   "slot": 1
   },
   {
    "datei": "strat_schwarz.stl",
-   "slot": 1,
-   "farbe": "schwarz"
+   "slot": 3
   },
   {
    "datei": "strat_wirbel_platte.stl",
-   "slot": 4
+   "slot": 1
   }
  ],
  "quelle": "",
  "teile_app": [
   {
    "datei": "strat_korpus.stl",
-   "slot": 1
+   "slot": 2
   },
   {
    "datei": "strat_weiss.stl",
@@ -87,20 +80,19 @@
   },
   {
    "datei": "strat_hals.stl",
-   "slot": 3
+   "slot": 1
   },
   {
    "datei": "strat_metall.app.stl",
-   "slot": 4
+   "slot": 1
   },
   {
    "datei": "strat_schwarz.stl",
-   "slot": 1,
-   "farbe": "schwarz"
+   "slot": 3
   },
   {
    "datei": "strat_wirbel_platte.stl",
-   "slot": 4
+   "slot": 1
   }
  ],
  "vorschau": "vorschau.png",
@@ -110,5 +102,33 @@
  "gruppe_titel": "Stratocaster 190 mm",
  "nr": 1,
  "titel": "Gitarre + Wirbel + Kugeln (ein Druck, Details nach Foto)",
- "datei": "Stratocaster_190_komplett"
+ "datei": "Stratocaster_190_komplett",
+ "umgestellt": {
+  "datum": "2026-12-02",
+  "koepfe": "1 grau · 2 weiß · 3 schwarz · 4 bordeaux",
+  "vorher": [
+   {
+    "slot": 1,
+    "farbe": "creme",
+    "material": "PLA"
+   },
+   {
+    "slot": 2,
+    "farbe": "weiß",
+    "material": "PLA"
+   },
+   {
+    "slot": 3,
+    "farbe": "holz",
+    "material": "PLA"
+   },
+   {
+    "slot": 4,
+    "farbe": "silber",
+    "material": "PLA"
+   }
+  ],
+  "zeit_vorher": "6h 12m 22s",
+  "gramm_vorher": "17.50, 2.98, 7.09, 6.28"
+ }
 }

@@ -1,5 +1,5 @@
 {
- "kopfwechsel": 236,
+ "kopfwechsel": 237,
  "koepfe_benutzt": [
   1,
   2,
@@ -12,10 +12,10 @@
  "datum": "2026-11-24",
  "ordner": "2026-11-23_gitarre190_c5pro",
  "gcode": "Schecter_190_komplett.gcode",
- "zeit": "6h 12m 2s",
- "gramm": "15.05, 3.27, 7.35, 0.68",
- "meter": "5.05 m, 1.10 m, 2.47 m, 0.23 m",
- "duese": "220,220,220,220",
+ "zeit": "6h 29m 58s",
+ "gramm": "15.03, 0.81, 7.38, 3.18",
+ "meter": "5.04 m, 0.27 m, 2.47 m, 1.07 m",
+ "duese": "220,220,220,215",
  "bett": "55,55,55,55",
  "schicht": "0.08",
  "stufe": "Standard",
@@ -35,7 +35,7 @@
   {
    "slot": 2,
    "material": "PLA",
-   "farbe": "weinrot"
+   "farbe": "weiss"
   },
   {
    "slot": 3,
@@ -45,7 +45,7 @@
   {
    "slot": 4,
    "material": "PLA",
-   "farbe": "silber"
+   "farbe": "bordeaux"
   }
  ],
  "teile": [
@@ -55,7 +55,7 @@
   },
   {
    "datei": "gitarre190_rot.stl",
-   "slot": 2
+   "slot": 4
   },
   {
    "datei": "gitarre190_schwarz.stl",
@@ -63,7 +63,7 @@
   },
   {
    "datei": "gitarre190_weiss.stl",
-   "slot": 4
+   "slot": 2
   },
   {
    "datei": "gitarre190_wirbel_platte.stl",
@@ -78,7 +78,7 @@
   },
   {
    "datei": "gitarre190_rot.app.stl",
-   "slot": 2
+   "slot": 4
   },
   {
    "datei": "gitarre190_schwarz.app.stl",
@@ -86,7 +86,7 @@
   },
   {
    "datei": "gitarre190_weiss.stl",
-   "slot": 4
+   "slot": 2
   },
   {
    "datei": "gitarre190_wirbel_platte.stl",
@@ -100,5 +100,33 @@
  "gruppe_titel": "Schecter 190 mm",
  "nr": 1,
  "titel": "Gitarre + Wirbel (ein Druck)",
- "datei": "Schecter_190_komplett"
+ "datei": "Schecter_190_komplett",
+ "umgestellt": {
+  "datum": "2026-12-02",
+  "koepfe": "1 grau · 2 weiß · 3 schwarz · 4 bordeaux",
+  "vorher": [
+   {
+    "slot": 1,
+    "farbe": "grau",
+    "material": "PLA"
+   },
+   {
+    "slot": 2,
+    "farbe": "weinrot",
+    "material": "PLA"
+   },
+   {
+    "slot": 3,
+    "farbe": "schwarz",
+    "material": "PLA"
+   },
+   {
+    "slot": 4,
+    "farbe": "silber",
+    "material": "PLA"
+   }
+  ],
+  "zeit_vorher": "6h 12m 2s",
+  "gramm_vorher": "15.05, 3.27, 7.35, 0.68"
+ }
 }
