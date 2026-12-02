@@ -25,7 +25,7 @@ def _welle(s, P, R):
     a = np.where(d < R / math.sqrt(2), np.where(u < P / 2, bogen, -bogen), a)
     return a
 
-def zopf(laenge=240.0, periode=30.0, strang=4.2, linie=0.5, luecke=0.4, n=4, bogen=3.0):
+def zopf(laenge=240.0, periode=30.0, strang=4.2, linie=0.5, luecke=0.4, n=4, bogen=3.0, rund=True, rahmen=0.0, mit_grund=False):
     s0, s1 = -2 * periode, laenge + 2 * periode
     ss = np.arange(s0, s1 + 0.01, 0.05)
     mitten = []
@@ -76,7 +76,19 @@ def zopf(laenge=240.0, periode=30.0, strang=4.2, linie=0.5, luecke=0.4, n=4, bog
         loch = mitten[o].buffer(aussen + luecke, cap_style=2).intersection(Point(s, a).buffer(strang * 1.6))
         schnitt[u].append(loch)
     teile = [konturen[k].difference(unary_union(schnitt[k])) if schnitt[k] else konturen[k] for k in range(n)]
+    if rund:   # Linienenden an den Kreuzungen abrunden (wirkt gezeichnet statt gestanzt)
+        r = linie * 0.45
+        teile = [t.buffer(-r, join_style=1).buffer(r, join_style=1) for t in teile]
+    rand_a = periode / 4 - bogen * (math.sqrt(2) - 1) + aussen        # äußerste Kante des Zopfs
+    if rahmen:
+        for sgn in (1, -1):
+            y0 = sgn * (rand_a + rahmen)
+            teile.append(box(s0, min(y0, y0 + sgn * linie), s1, max(y0, y0 + sgn * linie)))
     g = unary_union(teile).intersection(box(0, -50, laenge, 50))
+    if mit_grund:
+        baender = unary_union([m.buffer(aussen, cap_style=2) for m in mitten])
+        grund = box(s0, -rand_a, s1, rand_a).difference(baender).intersection(box(0, -50, laenge, 50))
+        return g, kreuz, oben, grund
     return g, kreuz, oben
 
 def pruefe_periodisch(laenge, periode, kreuz, oben):

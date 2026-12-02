@@ -104,7 +104,7 @@
   "datei": "Schecter_240_komplett"
  },
  {
-  "kopfwechsel": 106,
+  "kopfwechsel": 102,
   "koepfe_benutzt": [
    1,
    3,
@@ -116,9 +116,9 @@
   "datum": "2026-12-02",
   "ordner": "2026-12-02_ledleiste_profil60_c5pro",
   "gcode": "LED_Test_Profil_60.gcode",
-  "zeit": "1h 17m 8s",
-  "gramm": "1.78, 0.00, 6.87, 0.22",
-  "meter": "0.60 m, 0.00 m, 2.30 m, 0.07 m",
+  "zeit": "1h 27m 25s",
+  "gramm": "1.75, 0.00, 7.07, 0.09",
+  "meter": "0.59 m, 0.00 m, 2.37 m, 0.03 m",
   "duese": "220,220,220,215",
   "bett": "55,55,55,55",
   "schicht": "0.14",
@@ -130,6 +130,7 @@
   "brim": "aus",
   "gemischt": false,
   "zusammen": true,
+  "detail": true,
   "slots": [
    {
     "slot": 1,
@@ -191,7 +192,7 @@
   "datei": "LED_Test_Profil_60"
  },
  {
-  "kopfwechsel": 106,
+  "kopfwechsel": 102,
   "koepfe_benutzt": [
    1,
    3,
@@ -203,9 +204,9 @@
   "datum": "2026-12-02",
   "ordner": "2026-12-02_ledleiste_profil240_c5pro",
   "gcode": "LED_Profil_240.gcode",
-  "zeit": "3h 22m 23s",
-  "gramm": "3.52, 0.00, 22.79, 0.65",
-  "meter": "1.18 m, 0.00 m, 7.64 m, 0.22 m",
+  "zeit": "4h 3m 21s",
+  "gramm": "3.48, 0.00, 23.76, 0.27",
+  "meter": "1.17 m, 0.00 m, 7.97 m, 0.09 m",
   "duese": "220,220,220,215",
   "bett": "55,55,55,55",
   "schicht": "0.14",
@@ -217,6 +218,7 @@
   "brim": "aus",
   "gemischt": false,
   "zusammen": true,
+  "detail": true,
   "slots": [
    {
     "slot": 1,

@@ -2,8 +2,8 @@
 
 **Drucker:** Flashforge Creator 5 Pro  
 **Datei für USB:** `LED_Test_Profil_60.gcode`  
-**Druckzeit (geschätzt):** 1h 17m 8s  
-**Filament:** 1.78, 0.00, 6.87, 0.22 g (0.60 m, 0.00 m, 2.30 m, 0.07 m)  
+**Druckzeit (geschätzt):** 1h 27m 25s  
+**Filament:** 1.75, 0.00, 7.07, 0.09 g (0.59 m, 0.00 m, 2.37 m, 0.03 m)  
 
 
 ## Spulen / Köpfe einlegen
@@ -21,6 +21,7 @@
 - Schichthöhe: 0.14 mm (Standard)
 - Füllung: 15 %
 - Wände: 3
+- Detail-Paket: Arachne (70 %/20 %), Auflösung 0,012 (Herstellerwert), eine Wand oben, Außenwand 30 / Kleinumfang 20 / Oberfläche 40 mm/s, Außenwand-Beschleunigung 3000, 8 Deckschichten, Stützen nur ab Platte.
 - Kopf 1: Hersteller-Filamentprofil für 0,25-mm-Düse (220 °C, höchstens 2.8 mm³/s).
 - Kopf 2: Hersteller-Filamentprofil für 0,25-mm-Düse (220 °C, höchstens 2.8 mm³/s).
 - Kopf 3: Hersteller-Filamentprofil für 0,25-mm-Düse (220 °C, höchstens 2.8 mm³/s).
@@ -36,7 +37,7 @@
 - `led_profil.stl` → Slot 3 (PLA)
 - `led_zopf.stl` → Slot 4 (PLA)
 
-Kopfwechsel in der .gcode: 106, benutzte Köpfe: 1, 3, 4
+Kopfwechsel in der .gcode: 102, benutzte Köpfe: 1, 3, 4
 > ⚠ Kopf 2 wird nicht benutzt – Farbe/Slot prüfen.
 
 ## Am Drucker

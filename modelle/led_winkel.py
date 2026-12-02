@@ -33,7 +33,8 @@ ZSP = 0.15       # Spiel Zapfen/Tasche
 SCHRAUBE = 3.2   # Bohrung für Senkkopf 3 mm
 KOPF = 6.0       # Senkung
 ZOPF_P = 30.0    # Musterlänge Keltenzopf (240/30 = 8 -> läuft über die Steckstelle weiter)
-EINLAGE = 0.6    # Tiefe der Zopf-Einlage
+EINLAGE = 0.28   # Stärke der Bordeaux-Linien (2 Schichten)
+VERT = 0.24      # Linien und Grund liegen so tief unter der Sichtfläche (erste Schicht 0,10 + 0,14)
 FUTTER = 0.5     # Stärke der weißen Innenhaut
 
 O = np.array([D / 2, D / 2])
@@ -98,10 +99,8 @@ def prisma(poly, y0, y1):
     return m.translate((0, y1, 0))
 
 def to_tri(m):
-    g = m.simplify(0.001).to_mesh()
-    t = trimesh.Trimesh(np.asarray(g.vert_properties)[:, :3], np.asarray(g.tri_verts), process=True)
-    t.update_faces(t.nondegenerate_faces(height=1e-6)); t.remove_unreferenced_vertices()
-    trimesh.repair.fill_holes(t); t.fix_normals()
+    g = m.simplify(0.002).to_mesh()
+    t = trimesh.Trimesh(np.asarray(g.vert_properties)[:, :3], np.asarray(g.tri_verts), process=False)
     return t
 
 def schraubloch(y, lage):
@@ -146,17 +145,26 @@ def bauen(laenge, knoten=False, futter=False):
         # Keltischer Zopf als bündige Einlage in der Unterseite des Bodenschenkels (liegt auf dem Bett)
         import sys; sys.path.insert(0, str(Path(__file__).parent))
         from keltenzopf import zopf
-        g, _, _ = zopf(laenge=laenge, periode=ZOPF_P, strang=3.6, linie=0.5, luecke=0.5, bogen=2.6)
-        polys = list(getattr(g, 'geoms', [g]))
+        g, _, _, grund = zopf(laenge=laenge, periode=ZOPF_P, strang=3.4, linie=0.4, luecke=0.45, bogen=2.8,
+                              rahmen=0.7, mit_grund=True)
         mitte = 20.2 / 2
-        polys = [affinity.affine_transform(p, [0, -1, 1, 0, mitte, 0]) for p in polys]   # (s,a) -> (x=mitte-a, y=s)
-        einlage = mf.Manifold.batch_boolean([cs(p.simplify(0.005)).extrude(EINLAGE) for p in polys if p.area > 0.5], mf.OpType.Add)
-        profil = profil - einlage
+        def platt(geo, min_flaeche):
+            ps = [affinity.affine_transform(p, [0, -1, 1, 0, mitte, 0]) for p in getattr(geo, 'geoms', [geo]) if not p.is_empty]
+            return [cs(p.simplify(0.005)) for p in ps if p.area > min_flaeche]
+        linien = platt(g, 0.3)
+        # Linien: Rille 0..VERT leer, darüber Bordeaux VERT..VERT+EINLAGE  -> Linien liegen vertieft
+        einlage = mf.Manifold.batch_boolean([c.extrude(EINLAGE).translate((0, 0, VERT)) for c in linien], mf.OpType.Add)
+        rille = mf.Manifold.batch_boolean([c.extrude(VERT + EINLAGE) for c in linien], mf.OpType.Add)
+        # Grund zwischen den Strängen ebenfalls vertieft (schwarz) -> Stränge stehen erhaben wie geschnitzt
+        senke = mf.Manifold.batch_boolean([c.extrude(VERT) for c in platt(grund, 0.4)], mf.OpType.Add)
+        profil = profil - rille - senke
         einlage = einlage ^ prisma(querschnitt(), 0, laenge)
     haut = None
     if futter:
         haut = prisma(futter_q(q), 0, laenge) ^ profil
         profil = profil - haut
+        sauber = lambda m: mf.Manifold.batch_boolean([k for k in m.decompose() if k.volume() > 1.0], mf.OpType.Add)
+        profil, haut = sauber(profil), sauber(haut)
     # Diffusor: flach liegend gedruckt (Breite W, Stärke DT), 0,3 mm kürzer als das Stück
     diff = mf.Manifold.cube((W, laenge - 0.3, DT)).translate((25, 0.15, 0))
     return profil, diff, q, einlage, haut
