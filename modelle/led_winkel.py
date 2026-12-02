@@ -1,0 +1,196 @@
+#!/usr/bin/env python3
+"""LED-Winkelleiste mit Klipp-Diffusor, steckbar (eigener Entwurf, 02.12.2026).
+
+Grundprinzip wie Toms Vorlage: L-Winkel, LED-Streifen (8 mm) liegt auf einer 45°-Fläche in der Ecke.
+Neu: flacher Diffusor parallel zur LED (Abstand ~6 mm), auf der Bodenseite in eine Nut gesteckt,
+auf der Wandseite über eine kleine Rastlippe geklipst. Stücke 240 mm, an einem Ende Rautenzapfen,
+am anderen die passende Tasche -> alle Stücke gleich, beliebig lang zusammensteckbar.
+
+Querschnitt in (x, z): Außenecke im Ursprung, Bodenschenkel entlang x, Wandschenkel entlang z.
+Die Leiste ist spiegelgleich zur Diagonale (bis auf Nut/Rastlippe) -> an Decke oder Wand montierbar.
+
+  python3 modelle/led_winkel.py --ziel /tmp/led [--laenge 240] [--bild /tmp/led/v.png]
+"""
+import argparse, math
+from pathlib import Path
+import numpy as np, trimesh, manifold3d as mf
+from shapely.geometry import Polygon, box
+from shapely import affinity
+from shapely.ops import unary_union
+
+S2 = math.sqrt(2)
+# ---- Maße (mm) ----
+T = 2.4          # Stärke Boden- und Wandschenkel
+C = 11.0         # LED-Fläche liegt bei x+z = C  (Sitzbreite (C-2T)*sqrt2 = 8,8 mm)
+D = 19.5         # Innenseite Diffusor bei x+z = D (Abstand LED-Diffusor (D-C)/sqrt2 = 6,0 mm)
+DT = 0.8         # Diffusor-Stärke
+SP = 0.15        # Spiel der Nut je Seite
+LIPPE_A = 1.6    # Überdeckung Nut Bodenseite
+LIPPE_B = 0.6    # Überdeckung Rastlippe Wandseite
+ZAPFEN = 2.0     # halbe Diagonale Rautenzapfen
+ZL = 8.0         # Zapfenlänge
+ZSP = 0.15       # Spiel Zapfen/Tasche
+SCHRAUBE = 3.2   # Bohrung für Senkkopf 3 mm
+KOPF = 6.0       # Senkung
+ZOPF_P = 30.0    # Musterlänge Keltenzopf (240/30 = 8 -> läuft über die Steckstelle weiter)
+EINLAGE = 0.6    # Tiefe der Zopf-Einlage
+
+O = np.array([D / 2, D / 2])
+tv = np.array([-1, 1]) / S2      # entlang Diffusor (Boden -> Wand)
+nv = np.array([1, 1]) / S2       # nach außen
+
+def uv(pts):
+    return Polygon([tuple(O + u * tv + v * nv) for u, v in pts])
+
+def rect_uv(u0, u1, v0, v1):
+    return uv([(u0, v0), (u1, v0), (u1, v1), (u0, v1)])
+
+U0 = (2 * T - D) / S2            # u der Boden-Innenfläche in der Diffusor-Ebene (negativ)
+HW = -U0 - 0.2                   # halbe Diffusorbreite
+W = 2 * HW                       # Diffusorbreite
+
+def querschnitt():
+    boden = box(0, 0, 20.2, T)
+    wand = box(0, 0, T, 20.2)
+    kern = Polygon([(0, 0), (C, 0), (0, C)])
+    blockA = rect_uv(-12.5, -8.6, -1.4, 2.2)
+    blockB = rect_uv(8.6, 12.5, -1.4, 2.2)
+    koerper = unary_union([boden, wand, kern, blockA, blockB])
+    # Hohlraum (Lichtkanal)
+    hohl = Polygon([(T, C - T), (C - T, T), (D + 3, T), (T, D + 3)]).intersection(
+        Polygon([(T, C - T), (C - T, T), (40, T), (T, 40)]))
+    hohl = hohl.intersection(Polygon([(0, C), (C, 0), (60, 0), (0, 60)])).difference(unary_union([blockA, blockB]))
+    koerper = koerper.difference(hohl)
+    # Außenseite über den Halterungen: alles jenseits der Halter weg (offen nach außen)
+    aussen = Polygon([(0, D + 4.2), (D + 4.2, 0), (80, 0), (80, 80), (0, 80)])
+    koerper = koerper.difference(aussen)
+    # Nut A (Boden): von -HW-SP bis offen, Lippe außen bis u=-HW+LIPPE_A
+    nutA = rect_uv(-HW - SP - 0.2, -8.0, -SP, DT + SP)
+    lippeA_weg = rect_uv(-HW + LIPPE_A, -7.0, DT + SP - 0.01, 4)
+    # Sitz B (Wand): Rastlippe mit 45°-Anlauf
+    nutB = rect_uv(8.0, HW + SP + 0.2, -SP, DT + SP)
+    lb = HW - LIPPE_B
+    lippeB_weg = uv([(7.0, DT + SP - 0.01), (lb, DT + SP - 0.01), (lb + 2.2, DT + SP + 2.2), (7.0, 4)])
+    koerper = koerper.difference(unary_union([nutA, lippeA_weg, nutB, lippeB_weg]))
+    # Kanten leicht brechen
+    koerper = koerper.buffer(-0.25, join_style=1).buffer(0.25, join_style=1)
+    koerper = koerper.buffer(0.2, join_style=1).buffer(-0.2, join_style=1)
+    if koerper.geom_type != 'Polygon':
+        koerper = max(koerper.geoms, key=lambda g: g.area)
+    return koerper.simplify(0.01)
+
+def raute(r):
+    c = (C * (2 - S2) / 2,) * 2                      # Inkreis-Mitte des Kerns
+    return Polygon([(c[0] + r, c[1]), (c[0], c[1] + r), (c[0] - r, c[1]), (c[0], c[1] - r)])
+
+def cs(poly):
+    ring = list(poly.exterior.coords)[:-1]
+    if Polygon(ring).exterior.is_ccw is False:
+        ring = ring[::-1]
+    rings = [ring] + [list(i.coords)[:-1][::-1] if Polygon(i).exterior.is_ccw else list(i.coords)[:-1] for i in poly.interiors]
+    return mf.CrossSection(rings, mf.FillRule.Positive)
+
+def prisma(poly, y0, y1):
+    """Querschnitt (x,z) zwischen y0 und y1 extrudieren."""
+    m = cs(poly).extrude(y1 - y0)                    # entlang z
+    m = m.rotate((90, 0, 0))                         # (x,y,z)->(x,-z,y)
+    return m.translate((0, y1, 0))
+
+def to_tri(m):
+    g = m.simplify(0.001).to_mesh()
+    t = trimesh.Trimesh(np.asarray(g.vert_properties)[:, :3], np.asarray(g.tri_verts), process=True)
+    t.update_faces(t.nondegenerate_faces(height=1e-6)); t.remove_unreferenced_vertices()
+    trimesh.repair.fill_holes(t); t.fix_normals()
+    return t
+
+def schraubloch(y, lage):
+    """Senkloch im Bodenschenkel (lage 'boden') oder Wandschenkel ('wand')."""
+    sch = mf.Manifold.cylinder(T + 2, SCHRAUBE / 2, SCHRAUBE / 2, 48).translate((0, 0, -1))
+    senk = mf.Manifold.cylinder(KOPF / 2 + 0.01, 0.01, KOPF / 2 + 0.01, 48).translate((0, 0, T - KOPF / 2))
+    senk = senk + mf.Manifold.cylinder(3, KOPF / 2 + 0.01, KOPF / 2 + 0.01, 48).translate((0, 0, T))
+    b = sch + senk
+    xm = (C - T + (O + -8.6 * tv - 1.4 * nv)[0]) / 2   # Mitte zwischen LED-Kante und Halter A
+    xm = min(xm, 11.6)
+    if lage == 'boden':
+        return b.translate((xm, y, 0))
+    b = b.rotate((0, 90, 0))
+    lo, hi = b.bounding_box()[:3], b.bounding_box()[3:]
+    if hi[0] - (T + 3) < -1:          # Senkung muss bei x=T (innen) liegen
+        b = b.mirror((1, 0, 0))
+    return b.translate((0, y, xm))
+
+def bauen(laenge, knoten=False):
+    q = querschnitt()
+    profil = prisma(q, 0, laenge)
+    # Tasche am Anfang (y=0), Zapfen am Ende
+    tasche = prisma(raute(ZAPFEN + ZSP), -1, ZL + 0.5)
+    profil = profil - tasche
+    zap = prisma(raute(ZAPFEN), laenge - 0.5, laenge + ZL - 1.0)
+    spitze = prisma(raute(ZAPFEN - 0.5), laenge + ZL - 1.01, laenge + ZL)
+    profil = profil + zap + spitze
+    for y in (laenge * 0.2, laenge * 0.8):
+        profil = profil - schraubloch(y, 'wand')
+        if not knoten:
+            profil = profil - schraubloch(y, 'boden')
+    einlage = None
+    if knoten:
+        # Keltischer Zopf als bündige Einlage in der Unterseite des Bodenschenkels (liegt auf dem Bett)
+        import sys; sys.path.insert(0, str(Path(__file__).parent))
+        from keltenzopf import zopf
+        g, _, _ = zopf(laenge=laenge, periode=ZOPF_P, strang=3.6, linie=0.5, luecke=0.5, bogen=2.6)
+        polys = list(getattr(g, 'geoms', [g]))
+        mitte = 20.2 / 2
+        polys = [affinity.affine_transform(p, [0, -1, 1, 0, mitte, 0]) for p in polys]   # (s,a) -> (x=mitte-a, y=s)
+        einlage = mf.Manifold.batch_boolean([cs(p.simplify(0.005)).extrude(EINLAGE) for p in polys if p.area > 0.5], mf.OpType.Add)
+        profil = profil - einlage
+        einlage = einlage ^ prisma(querschnitt(), 0, laenge)
+    # Diffusor: flach liegend gedruckt (Breite W, Stärke DT), 0,3 mm kürzer als das Stück
+    diff = mf.Manifold.cube((W, laenge - 0.3, DT)).translate((25, 0.15, 0))
+    return profil, diff, q, einlage
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--ziel', required=True)
+    ap.add_argument('--laenge', type=float, default=240)
+    ap.add_argument('--bild')
+    ap.add_argument('--knoten', type=int, default=0, help='1 = Bodenseite ohne Löcher, mit Keltenzopf-Einlage')
+    a = ap.parse_args()
+    z = Path(a.ziel); z.mkdir(parents=True, exist_ok=True)
+    profil, diff, q, einlage = bauen(a.laenge, bool(a.knoten))
+    tp, td = to_tri(profil), to_tri(diff)
+    tp.export(z / 'led_profil.stl'); td.export(z / 'led_diffusor.stl')
+    if einlage is not None:
+        te = to_tri(einlage); te.export(z / 'led_zopf.stl')
+        print(f'Zopf-Einlage {te.extents.round(2)} mm, {te.volume:.0f} mm³, Schnitt mit Profil {(einlage ^ profil).volume():.3f} mm³')
+    print(f'Profil {tp.extents.round(2)} mm, {tp.volume/1000:.2f} cm³, dicht={tp.is_watertight}')
+    print(f'Diffusor {td.extents.round(2)} mm, {td.volume/1000:.2f} cm³')
+    print(f'LED-Sitz {(C-2*T)*S2:.2f} mm, Abstand LED-Diffusor {(D-C)/S2:.2f} mm, Diffusorbreite {W:.2f} mm')
+    # Passung Diffusor im Profil prüfen (eingesetzt)
+    lage = np.eye(4)
+    dsch = prisma(rect_uv(-HW, HW, 0, DT), 2, a.laenge - 2)
+    print('Schnitt Diffusor/Profil (eingesetzt):', round((dsch ^ profil).volume(), 4), 'mm³')
+    # Zapfen in nächster Leiste
+    nxt = profil.translate((0, a.laenge, 0))
+    print('Schnitt Zapfen/Nachbar:', round((profil ^ nxt).volume(), 4), 'mm³')
+    if a.bild:
+        bild(q, a.bild)
+
+def bild(q, pfad):
+    import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
+    from matplotlib.patches import Polygon as P
+    fig, ax = plt.subplots(figsize=(6, 6))
+    ax.add_patch(P(np.array(q.exterior.coords), fc='#8a8f96', ec='k'))
+    for i in q.interiors:
+        ax.add_patch(P(np.array(i.coords), fc='white', ec='k'))
+    ax.add_patch(P(np.array(rect_uv(-HW, HW, 0, DT).exterior.coords), fc='#f4f4f0', ec='#999', alpha=.95, label='Diffusor'))
+    c0 = np.array([C / 2, C / 2])
+    led = Polygon([tuple(c0 + s * tv + w * nv) for s, w in [(-4, 0), (4, 0), (4, 0.4), (-4, 0.4)]])
+    ax.add_patch(P(np.array(led.exterior.coords), fc='#ffb000', ec='#a60', label='LED 8 mm'))
+    ax.add_patch(P(np.array(raute(ZAPFEN + ZSP).exterior.coords), fc='white', ec='k', ls='--'))
+    ax.set_xlim(-1, 23); ax.set_ylim(-1, 23); ax.set_aspect('equal'); ax.grid(lw=.3)
+    ax.set_xticks(range(0, 24, 2)); ax.set_yticks(range(0, 24, 2))
+    ax.legend(loc='upper right'); ax.set_title('Querschnitt LED-Winkel (mm)')
+    plt.savefig(pfad, dpi=110, bbox_inches='tight')
+
+if __name__ == '__main__':
+    main()
