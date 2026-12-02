@@ -3,15 +3,15 @@
  "koepfe_benutzt": [
   2
  ],
- "name": "ledleiste_ecke_innen_diffusor",
+ "name": "ledleiste_ecke_diffusor_flach",
  "drucker": "c5pro",
  "drucker_name": "Flashforge Creator 5 Pro",
  "datum": "2026-12-02",
- "ordner": "2026-12-02_ledleiste_ecke_innen_diffusor_c5pro",
- "gcode": "LED_Innenecke_Diffusor.gcode",
- "zeit": "4m 52s",
- "gramm": "0.00, 2.80",
- "meter": "0.00 m, 0.94 m",
+ "ordner": "2026-12-02_ledleiste_ecke_diffusor_flach_c5pro",
+ "gcode": "LED_Ecke_Diffusor_gerade.gcode",
+ "zeit": "2m 55s",
+ "gramm": "0.00, 1.55",
+ "meter": "0.00 m, 0.52 m",
  "duese": "210,220",
  "bett": "60,60",
  "schicht": "0.20",
@@ -50,9 +50,9 @@
  ],
  "vorschau": "vorschau.png",
  "bild_im_gcode": true,
- "projekt": "LED_Innenecke_Diffusor.3mf",
+ "projekt": "LED_Ecke_Diffusor_gerade.3mf",
  "gruppe": "ledleiste",
  "nr": 6,
- "titel": "Diffusor Innenecke",
- "datei": "LED_Innenecke_Diffusor"
+ "titel": "Ecke: Diffusor gerade Teile",
+ "datei": "LED_Ecke_Diffusor_gerade"
 }

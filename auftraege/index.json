@@ -283,15 +283,15 @@
   "koepfe_benutzt": [
    2
   ],
-  "name": "ledleiste_ecke_innen_diffusor",
+  "name": "ledleiste_ecke_diffusor_flach",
   "drucker": "c5pro",
   "drucker_name": "Flashforge Creator 5 Pro",
   "datum": "2026-12-02",
-  "ordner": "2026-12-02_ledleiste_ecke_innen_diffusor_c5pro",
-  "gcode": "LED_Innenecke_Diffusor.gcode",
-  "zeit": "4m 52s",
-  "gramm": "0.00, 2.80",
-  "meter": "0.00 m, 0.94 m",
+  "ordner": "2026-12-02_ledleiste_ecke_diffusor_flach_c5pro",
+  "gcode": "LED_Ecke_Diffusor_gerade.gcode",
+  "zeit": "2m 55s",
+  "gramm": "0.00, 1.55",
+  "meter": "0.00 m, 0.52 m",
   "duese": "210,220",
   "bett": "60,60",
   "schicht": "0.20",
@@ -330,11 +330,69 @@
   ],
   "vorschau": "vorschau.png",
   "bild_im_gcode": true,
-  "projekt": "LED_Innenecke_Diffusor.3mf",
+  "projekt": "LED_Ecke_Diffusor_gerade.3mf",
   "gruppe": "ledleiste",
   "nr": 6,
-  "titel": "Diffusor Innenecke",
-  "datei": "LED_Innenecke_Diffusor"
+  "titel": "Ecke: Diffusor gerade Teile",
+  "datei": "LED_Ecke_Diffusor_gerade"
+ },
+ {
+  "kopfwechsel": 0,
+  "koepfe_benutzt": [
+   2
+  ],
+  "name": "ledleiste_ecke_diffusor_bogen",
+  "drucker": "c5pro",
+  "drucker_name": "Flashforge Creator 5 Pro",
+  "datum": "2026-12-02",
+  "ordner": "2026-12-02_ledleiste_ecke_diffusor_bogen_c5pro",
+  "gcode": "LED_Ecke_Diffusor_Bogen.gcode",
+  "zeit": "10m 45s",
+  "gramm": "0.00, 1.74",
+  "meter": "0.00 m, 0.58 m",
+  "duese": "210,220",
+  "bett": "60,60",
+  "schicht": "0.20",
+  "stufe": "Standard",
+  "infill": 100,
+  "duese_mm": "0.4",
+  "waende": 2,
+  "stuetzen": "aus",
+  "brim": "an",
+  "gemischt": false,
+  "zusammen": false,
+  "slots": [
+   {
+    "slot": 1,
+    "material": "PLA",
+    "farbe": "leer"
+   },
+   {
+    "slot": 2,
+    "material": "PLA",
+    "farbe": "transparent"
+   }
+  ],
+  "teile": [
+   {
+    "datei": "led_diffusor_bogen.stl",
+    "slot": 2
+   }
+  ],
+  "quelle": "",
+  "teile_app": [
+   {
+    "datei": "led_diffusor_bogen.stl",
+    "slot": 2
+   }
+  ],
+  "vorschau": "vorschau.png",
+  "bild_im_gcode": true,
+  "projekt": "LED_Ecke_Diffusor_Bogen.3mf",
+  "gruppe": "ledleiste",
+  "nr": 7,
+  "titel": "Ecke: Diffusor Bogen",
+  "datei": "LED_Ecke_Diffusor_Bogen"
  },
  {
   "kopfwechsel": 72,
@@ -343,15 +401,15 @@
    3,
    4
   ],
-  "name": "ledleiste_ecke_innen",
+  "name": "ledleiste_ecke_bogen",
   "drucker": "c5pro",
   "drucker_name": "Flashforge Creator 5 Pro",
   "datum": "2026-12-02",
-  "ordner": "2026-12-02_ledleiste_ecke_innen_c5pro",
-  "gcode": "LED_Innenecke.gcode",
-  "zeit": "44m 28s",
-  "gramm": "2.53, 0.00, 12.75, 0.25",
-  "meter": "0.85 m, 0.00 m, 4.28 m, 0.08 m",
+  "ordner": "2026-12-02_ledleiste_ecke_bogen_c5pro",
+  "gcode": "LED_Ecke_gewoelbt.gcode",
+  "zeit": "55m 23s",
+  "gramm": "3.13, 0.00, 17.80, 0.35",
+  "meter": "1.05 m, 0.00 m, 5.97 m, 0.12 m",
   "duese": "210,210,210,215",
   "bett": "60,60,60,60",
   "schicht": "0.20",
@@ -416,11 +474,11 @@
   ],
   "vorschau": "vorschau.png",
   "bild_im_gcode": true,
-  "projekt": "LED_Innenecke.3mf",
+  "projekt": "LED_Ecke_gewoelbt.3mf",
   "gruppe": "ledleiste",
   "nr": 5,
-  "titel": "Innenecke 90°",
-  "datei": "LED_Innenecke"
+  "titel": "Innenecke gewölbt",
+  "datei": "LED_Ecke_gewoelbt"
  },
  {
   "kopfwechsel": 0,

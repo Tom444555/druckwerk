@@ -1,9 +1,9 @@
-# Druckauftrag: ledleiste_ecke_innen
+# Druckauftrag: ledleiste_ecke_bogen
 
 **Drucker:** Flashforge Creator 5 Pro  
-**Datei für USB:** `LED_Innenecke.gcode`  
-**Druckzeit (geschätzt):** 44m 28s  
-**Filament:** 2.53, 0.00, 12.75, 0.25 g (0.85 m, 0.00 m, 4.28 m, 0.08 m)  
+**Datei für USB:** `LED_Ecke_gewoelbt.gcode`  
+**Druckzeit (geschätzt):** 55m 23s  
+**Filament:** 3.13, 0.00, 17.80, 0.35 g (1.05 m, 0.00 m, 5.97 m, 0.12 m)  
 
 
 ## Spulen / Köpfe einlegen

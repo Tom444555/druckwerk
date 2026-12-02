@@ -1,9 +1,9 @@
-# Druckauftrag: ledleiste_ecke_innen_diffusor
+# Druckauftrag: ledleiste_ecke_diffusor_flach
 
 **Drucker:** Flashforge Creator 5 Pro  
-**Datei für USB:** `LED_Innenecke_Diffusor.gcode`  
-**Druckzeit (geschätzt):** 4m 52s  
-**Filament:** 0.00, 2.80 g (0.00 m, 0.94 m)  
+**Datei für USB:** `LED_Ecke_Diffusor_gerade.gcode`  
+**Druckzeit (geschätzt):** 2m 55s  
+**Filament:** 0.00, 1.55 g (0.00 m, 0.52 m)  
 
 
 ## Spulen / Köpfe einlegen

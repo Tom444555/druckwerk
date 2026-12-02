@@ -216,6 +216,53 @@ def ecke(arm=60.0, knoten=True, futter=True, spalt=0.3):
     teile['diffusor'] = dA + dB
     return teile
 
+def bogen_ecke(rc=60.0, a1=30.0, ziel_periode=None):
+    """90°-Innenecke mit gewölbtem Innenteil: gerades Stück A (a1, Tasche) -> Viertelbogen (Wandradius rc)
+    -> gerades Stück B (Zapfen). Der LED-Sitz wird zur Kegelfläche, der Streifen biegt sich seitlich mit
+    Radius (rc - C/2)*sqrt(2). Gebaut als EIN gerades Stück (Zopf läuft durch) und dann der Mittelteil gebogen."""
+    P = ziel_periode or ZOPF_P
+    r_ref = rc - 10.1                         # Radius in der Mitte des Zopfs -> dort bleibt der Zopf maßhaltig
+    lc = r_ref * math.pi / 2
+    gesamt = math.ceil((a1 + lc + 30) / P) * P
+    a2 = gesamt - a1 - lc
+    teile = bauen(gesamt, True, True, tasche=True, zapfen=True, loecher=(a1 / 2 / gesamt, (gesamt - a2 / 2) / gesamt))
+    namen = {'profil': teile[0], 'zopf': teile[3], 'haut': teile[4]}
+    # Diffusor eingebaut (für den Bogen)
+    namen['diff_ein'] = prisma(rect_uv(-HW, HW, 0, DT), 0, gesamt)
+    def biege(m):
+        # Bereich a1..a1+lc um die Achse (rc, a1) biegen; Stück B danach drehen und anhängen
+        A_ = m ^ mf.Manifold.cube((400, a1, 400)).translate((-200, 0, -200))
+        M_ = m ^ mf.Manifold.cube((400, lc, 400)).translate((-200, a1, -200))
+        B_ = m ^ mf.Manifold.cube((400, 400, 400)).translate((-200, a1 + lc, -200))
+        M_ = M_.refine_to_length(1.5)
+        def w(v):
+            x, y, z = v[:, 0], v[:, 1], v[:, 2]
+            phi = (y - a1) / lc * (math.pi / 2)
+            r = rc - x
+            return np.c_[rc - r * np.cos(phi), a1 + r * np.sin(phi), z]
+        M_ = M_.warp_batch(w)
+        # B: (x,y) lokal -> um 90° gedreht: läuft nach +x, Wand bei y = a1 + rc
+        B_ = B_.translate((0, -(a1 + lc), 0)).rotate((0, 0, -90)).translate((rc, a1 + rc, 0))
+        return A_, M_, B_
+    out = {}
+    for k, m in namen.items():
+        if m is None: continue
+        A_, M_, B_ = biege(m)
+        out[k] = (A_, M_, B_)
+    erg = {k: v[0] + v[1] + v[2] for k, v in out.items() if k != 'diff_ein'}
+    # Diffusor: zwei flache Geraden + gebogenes Kegelstück (wird in Einbaulage gedruckt)
+    spalt = 0.3
+    gA = mf.Manifold.cube((W, a1 - spalt - 0.15, DT)).translate((0, 0.15, 0))
+    gB = mf.Manifold.cube((W, a2 - spalt - 0.15, DT)).translate((W + 5, 0.15, 0))
+    kegel = out['diff_ein'][1]
+    kegel = kegel ^ mf.Manifold.cube((400, lc - 2 * spalt, 400)).translate((-200, a1 + spalt, -200)) if False else kegel
+    erg['diffusor_flach'] = gA + gB
+    bb = kegel.bounding_box()
+    # untere Kante waagrecht abschneiden -> Standfläche (~1,1 mm breit) für den Druck in Einbaulage
+    erg['diffusor_bogen'] = kegel.translate((-bb[0], -bb[1], -bb[2] - 0.4)) ^ mf.Manifold.cube((400, 400, 400)).translate((-200, -200, 0))
+    info = dict(gesamt=gesamt, a1=a1, a2=round(a2, 2), lc=round(lc, 2), biegeradius=round((rc - C / 2) * S2, 1))
+    return erg, info
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--ziel', required=True)
@@ -224,10 +271,21 @@ def main():
     ap.add_argument('--futter', type=int, default=0, help='1 = weiße Innenhaut als eigenes Teil')
     ap.add_argument('--duese', default='0.25')
     ap.add_argument('--ecke', type=float, default=0, help='Armlänge einer 90°-Innenecke (z. B. 60)')
+    ap.add_argument('--bogen', type=float, default=0, help='Wandradius einer gewölbten Innenecke (z. B. 60)')
     ap.add_argument('--knoten', type=int, default=0, help='1 = Bodenseite ohne Löcher, mit Keltenzopf-Einlage')
     a = ap.parse_args()
     z = Path(a.ziel); z.mkdir(parents=True, exist_ok=True)
     setze_duese(a.duese)
+    if a.bogen:
+        t, info = bogen_ecke(a.bogen)
+        print(info)
+        dat = {'profil': 'led_profil.stl', 'haut': 'led_futter.stl', 'zopf': 'led_zopf.stl',
+               'diffusor_flach': 'led_diffusor.stl', 'diffusor_bogen': 'led_diffusor_bogen.stl'}
+        for k, m in t.items():
+            tm = to_tri(m); tm.export(z / dat[k])
+            print(k, tm.extents.round(1), f'{tm.volume:.0f} mm³', 'dicht', tm.is_watertight)
+        print('Schnitt Zopf/Profil', round((t['zopf'] ^ t['profil']).volume(), 3), ' Haut/Profil', round((t['haut'] ^ t['profil']).volume(), 3))
+        return
     if a.ecke:
         t = ecke(a.ecke, bool(a.knoten), bool(a.futter))
         dat = {'profil': 'led_profil.stl', 'haut': 'led_futter.stl', 'zopf': 'led_zopf.stl', 'diffusor': 'led_diffusor.stl'}

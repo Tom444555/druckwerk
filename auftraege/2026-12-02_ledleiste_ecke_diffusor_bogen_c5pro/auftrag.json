@@ -1,0 +1,58 @@
+{
+ "kopfwechsel": 0,
+ "koepfe_benutzt": [
+  2
+ ],
+ "name": "ledleiste_ecke_diffusor_bogen",
+ "drucker": "c5pro",
+ "drucker_name": "Flashforge Creator 5 Pro",
+ "datum": "2026-12-02",
+ "ordner": "2026-12-02_ledleiste_ecke_diffusor_bogen_c5pro",
+ "gcode": "LED_Ecke_Diffusor_Bogen.gcode",
+ "zeit": "10m 45s",
+ "gramm": "0.00, 1.74",
+ "meter": "0.00 m, 0.58 m",
+ "duese": "210,220",
+ "bett": "60,60",
+ "schicht": "0.20",
+ "stufe": "Standard",
+ "infill": 100,
+ "duese_mm": "0.4",
+ "waende": 2,
+ "stuetzen": "aus",
+ "brim": "an",
+ "gemischt": false,
+ "zusammen": false,
+ "slots": [
+  {
+   "slot": 1,
+   "material": "PLA",
+   "farbe": "leer"
+  },
+  {
+   "slot": 2,
+   "material": "PLA",
+   "farbe": "transparent"
+  }
+ ],
+ "teile": [
+  {
+   "datei": "led_diffusor_bogen.stl",
+   "slot": 2
+  }
+ ],
+ "quelle": "",
+ "teile_app": [
+  {
+   "datei": "led_diffusor_bogen.stl",
+   "slot": 2
+  }
+ ],
+ "vorschau": "vorschau.png",
+ "bild_im_gcode": true,
+ "projekt": "LED_Ecke_Diffusor_Bogen.3mf",
+ "gruppe": "ledleiste",
+ "nr": 7,
+ "titel": "Ecke: Diffusor Bogen",
+ "datei": "LED_Ecke_Diffusor_Bogen"
+}
