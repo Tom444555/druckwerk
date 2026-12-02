@@ -2,8 +2,8 @@
 
 **Drucker:** Flashforge Creator 5 Pro  
 **Datei für USB:** `LED_Diffusor_240.gcode`  
-**Druckzeit (geschätzt):** 28m 41s  
-**Filament:** 0.00, 4.94 g (0.00 m, 1.66 m)  
+**Druckzeit (geschätzt):** 8m 11s  
+**Filament:** 0.00, 5.19 g (0.00 m, 1.74 m)  
 
 
 ## Spulen / Köpfe einlegen
@@ -15,16 +15,14 @@
 
 ## Einstellungen
 
-- Düse: 0.25 mm (alle Köpfe)
-- Schichthöhe: 0.12 mm (Standard)
+- Düse: 0.4 mm (alle Köpfe)
+- Schichthöhe: 0.20 mm (Standard)
 - Füllung: 100 %
 - Wände: Profil-Standard
-- Kopf 1: Hersteller-Filamentprofil für 0,25-mm-Düse (220 °C, höchstens 2.8 mm³/s).
-- Kopf 2: Hersteller-Filamentprofil für 0,25-mm-Düse (220 °C, höchstens 2.8 mm³/s).
 - Kopf 2: Düsentemperatur von Hand auf 220 °C gesetzt (--temp).
 - Stützen: aus
 - Brim: aus
-- Düsentemperatur: 220,220 °C, Bett: 55,55 °C
+- Düsentemperatur: 210,220 °C, Bett: 60,60 °C
 
 ## Teile
 

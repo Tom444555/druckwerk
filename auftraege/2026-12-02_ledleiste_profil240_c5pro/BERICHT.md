@@ -2,8 +2,8 @@
 
 **Drucker:** Flashforge Creator 5 Pro  
 **Datei für USB:** `LED_Profil_240.gcode`  
-**Druckzeit (geschätzt):** 4h 3m 21s  
-**Filament:** 3.48, 0.00, 23.76, 0.27 g (1.17 m, 0.00 m, 7.97 m, 0.09 m)  
+**Druckzeit (geschätzt):** 1h 13m 28s  
+**Filament:** 4.20, 0.00, 26.50, 0.54 g (1.41 m, 0.00 m, 8.89 m, 0.18 m)  
 
 
 ## Spulen / Köpfe einlegen
@@ -17,19 +17,14 @@
 
 ## Einstellungen
 
-- Düse: 0.25 mm (alle Köpfe)
-- Schichthöhe: 0.14 mm (Standard)
+- Düse: 0.4 mm (alle Köpfe)
+- Schichthöhe: 0.20 mm (Standard)
 - Füllung: 15 %
 - Wände: 3
-- Detail-Paket: Arachne (70 %/20 %), Auflösung 0,012 (Herstellerwert), eine Wand oben, Außenwand 30 / Kleinumfang 20 / Oberfläche 40 mm/s, Außenwand-Beschleunigung 3000, 8 Deckschichten, Stützen nur ab Platte.
-- Kopf 1: Hersteller-Filamentprofil für 0,25-mm-Düse (220 °C, höchstens 2.8 mm³/s).
-- Kopf 2: Hersteller-Filamentprofil für 0,25-mm-Düse (220 °C, höchstens 2.8 mm³/s).
-- Kopf 3: Hersteller-Filamentprofil für 0,25-mm-Düse (220 °C, höchstens 2.8 mm³/s).
-- Kopf 4: Hersteller-Filamentprofil für 0,25-mm-Düse (220 °C, höchstens 2.8 mm³/s).
 - Kopf 4: Düsentemperatur von Hand auf 215 °C gesetzt (--temp).
 - Stützen: aus
 - Brim: aus
-- Düsentemperatur: 220,220,220,215 °C, Bett: 55,55,55,55 °C
+- Düsentemperatur: 210,210,210,215 °C, Bett: 60,60,60,60 °C
 
 ## Teile
 
@@ -37,7 +32,7 @@
 - `led_profil.stl` → Slot 3 (PLA)
 - `led_zopf.stl` → Slot 4 (PLA)
 
-Kopfwechsel in der .gcode: 102, benutzte Köpfe: 1, 3, 4
+Kopfwechsel in der .gcode: 72, benutzte Köpfe: 1, 3, 4
 > ⚠ Kopf 2 wird nicht benutzt – Farbe/Slot prüfen.
 
 ## Am Drucker

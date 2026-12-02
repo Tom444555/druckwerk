@@ -1,0 +1,58 @@
+{
+ "kopfwechsel": 0,
+ "koepfe_benutzt": [
+  2
+ ],
+ "name": "ledleiste_ecke_innen_diffusor",
+ "drucker": "c5pro",
+ "drucker_name": "Flashforge Creator 5 Pro",
+ "datum": "2026-12-02",
+ "ordner": "2026-12-02_ledleiste_ecke_innen_diffusor_c5pro",
+ "gcode": "LED_Innenecke_Diffusor.gcode",
+ "zeit": "4m 52s",
+ "gramm": "0.00, 2.80",
+ "meter": "0.00 m, 0.94 m",
+ "duese": "210,220",
+ "bett": "60,60",
+ "schicht": "0.20",
+ "stufe": "Standard",
+ "infill": 100,
+ "duese_mm": "0.4",
+ "waende": null,
+ "stuetzen": "aus",
+ "brim": "aus",
+ "gemischt": false,
+ "zusammen": false,
+ "slots": [
+  {
+   "slot": 1,
+   "material": "PLA",
+   "farbe": "leer"
+  },
+  {
+   "slot": 2,
+   "material": "PLA",
+   "farbe": "transparent"
+  }
+ ],
+ "teile": [
+  {
+   "datei": "led_diffusor.stl",
+   "slot": 2
+  }
+ ],
+ "quelle": "",
+ "teile_app": [
+  {
+   "datei": "led_diffusor.stl",
+   "slot": 2
+  }
+ ],
+ "vorschau": "vorschau.png",
+ "bild_im_gcode": true,
+ "projekt": "LED_Innenecke_Diffusor.3mf",
+ "gruppe": "ledleiste",
+ "nr": 6,
+ "titel": "Diffusor Innenecke",
+ "datei": "LED_Innenecke_Diffusor"
+}

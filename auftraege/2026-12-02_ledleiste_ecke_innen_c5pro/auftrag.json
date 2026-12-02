@@ -1,0 +1,86 @@
+{
+ "kopfwechsel": 72,
+ "koepfe_benutzt": [
+  1,
+  3,
+  4
+ ],
+ "name": "ledleiste_ecke_innen",
+ "drucker": "c5pro",
+ "drucker_name": "Flashforge Creator 5 Pro",
+ "datum": "2026-12-02",
+ "ordner": "2026-12-02_ledleiste_ecke_innen_c5pro",
+ "gcode": "LED_Innenecke.gcode",
+ "zeit": "44m 28s",
+ "gramm": "2.53, 0.00, 12.75, 0.25",
+ "meter": "0.85 m, 0.00 m, 4.28 m, 0.08 m",
+ "duese": "210,210,210,215",
+ "bett": "60,60,60,60",
+ "schicht": "0.20",
+ "stufe": "Standard",
+ "infill": 15,
+ "duese_mm": "0.4",
+ "waende": 3,
+ "stuetzen": "aus",
+ "brim": "aus",
+ "gemischt": false,
+ "zusammen": true,
+ "slots": [
+  {
+   "slot": 1,
+   "material": "PLA",
+   "farbe": "weiss"
+  },
+  {
+   "slot": 2,
+   "material": "PLA",
+   "farbe": "leer"
+  },
+  {
+   "slot": 3,
+   "material": "PLA",
+   "farbe": "schwarz"
+  },
+  {
+   "slot": 4,
+   "material": "PLA",
+   "farbe": "bordeaux"
+  }
+ ],
+ "teile": [
+  {
+   "datei": "led_futter.stl",
+   "slot": 1
+  },
+  {
+   "datei": "led_profil.stl",
+   "slot": 3
+  },
+  {
+   "datei": "led_zopf.stl",
+   "slot": 4
+  }
+ ],
+ "quelle": "",
+ "teile_app": [
+  {
+   "datei": "led_futter.stl",
+   "slot": 1
+  },
+  {
+   "datei": "led_profil.stl",
+   "slot": 3
+  },
+  {
+   "datei": "led_zopf.stl",
+   "slot": 4
+  }
+ ],
+ "vorschau": "vorschau.png",
+ "bild_im_gcode": true,
+ "projekt": "LED_Innenecke.3mf",
+ "gruppe": "ledleiste",
+ "nr": 5,
+ "titel": "Innenecke 90°",
+ "datei": "LED_Innenecke"
+}

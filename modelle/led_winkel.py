@@ -35,6 +35,17 @@ KOPF = 6.0       # Senkung
 ZOPF_P = 30.0    # Musterlänge Keltenzopf (240/30 = 8 -> läuft über die Steckstelle weiter)
 EINLAGE = 0.28   # Stärke der Bordeaux-Linien (2 Schichten)
 VERT = 0.24      # Linien und Grund liegen so tief unter der Sichtfläche (erste Schicht 0,10 + 0,14)
+ZOPF = dict(strang=3.4, linie=0.4, luecke=0.45, bogen=2.8, rahmen=0.7)
+
+def setze_duese(d):
+    """Zopf an die Düse anpassen: 0,25 fein (Linie 0,4) oder 0,4 (Linie 0,6, Rillen 2 Schichten à 0,2)."""
+    global EINLAGE, VERT, ZOPF
+    if float(d) >= 0.4:
+        EINLAGE, VERT = 0.4, 0.4
+        ZOPF = dict(strang=3.6, linie=0.6, luecke=0.6, bogen=3.6, rahmen=0.7)
+    else:
+        EINLAGE, VERT = 0.28, 0.24
+        ZOPF = dict(strang=3.4, linie=0.4, luecke=0.45, bogen=2.8, rahmen=0.7)
 FUTTER = 0.5     # Stärke der weißen Innenhaut
 
 O = np.array([D / 2, D / 2])
@@ -127,16 +138,17 @@ def futter_q(q):
     f = f.buffer(-0.05).buffer(0.05)
     return max(getattr(f, 'geoms', [f]), key=lambda g: g.area).simplify(0.01)
 
-def bauen(laenge, knoten=False, futter=False):
+def bauen(laenge, knoten=False, futter=False, tasche=True, zapfen=True, loecher=(0.2, 0.8)):
     q = querschnitt()
     profil = prisma(q, 0, laenge)
     # Tasche am Anfang (y=0), Zapfen am Ende
-    tasche = prisma(raute(ZAPFEN + ZSP), -1, ZL + 0.5)
-    profil = profil - tasche
-    zap = prisma(raute(ZAPFEN), laenge - 0.5, laenge + ZL - 1.0)
-    spitze = prisma(raute(ZAPFEN - 0.5), laenge + ZL - 1.01, laenge + ZL)
-    profil = profil + zap + spitze
-    for y in (laenge * 0.2, laenge * 0.8):
+    if tasche:
+        profil = profil - prisma(raute(ZAPFEN + ZSP), -1, ZL + 0.5)
+    if zapfen:
+        zap = prisma(raute(ZAPFEN), laenge - 0.5, laenge + ZL - 1.0)
+        spitze = prisma(raute(ZAPFEN - 0.5), laenge + ZL - 1.01, laenge + ZL)
+        profil = profil + zap + spitze
+    for y in [laenge * f for f in loecher]:
         profil = profil - schraubloch(y, 'wand')
         if not knoten:
             profil = profil - schraubloch(y, 'boden')
@@ -145,8 +157,7 @@ def bauen(laenge, knoten=False, futter=False):
         # Keltischer Zopf als bündige Einlage in der Unterseite des Bodenschenkels (liegt auf dem Bett)
         import sys; sys.path.insert(0, str(Path(__file__).parent))
         from keltenzopf import zopf
-        g, _, _, grund = zopf(laenge=laenge, periode=ZOPF_P, strang=3.4, linie=0.4, luecke=0.45, bogen=2.8,
-                              rahmen=0.7, mit_grund=True)
+        g, _, _, grund = zopf(laenge=laenge, periode=ZOPF_P, mit_grund=True, **ZOPF)
         mitte = 20.2 / 2
         def platt(geo, min_flaeche):
             ps = [affinity.affine_transform(p, [0, -1, 1, 0, mitte, 0]) for p in getattr(geo, 'geoms', [geo]) if not p.is_empty]
@@ -169,15 +180,62 @@ def bauen(laenge, knoten=False, futter=False):
     diff = mf.Manifold.cube((W, laenge - 0.3, DT)).translate((25, 0.15, 0))
     return profil, diff, q, einlage, haut
 
+def ecke(arm=60.0, knoten=True, futter=True, spalt=0.3):
+    """90°-Innenecke (Raumecke): Arm A kommt aus +y (Tasche am freien Ende), Arm B geht nach +x (Zapfen am Ende).
+    Gehrung auf der Diagonale y = arm - x. arm muss ein Vielfaches der Zopf-Periode sein (Muster läuft weiter)."""
+    A = bauen(arm + 30, knoten, futter, tasche=True, zapfen=False, loecher=(0.2,))
+    B = bauen(arm + 30, knoten, futter, tasche=False, zapfen=True, loecher=(0.8,))
+    def drehB(m):            # Stück entlang +y -> entlang +x, Wand bleibt links; Start bei x = -30 (Länge arm+30 = Vielfaches der Periode)
+        return m.rotate((0, 0, -90)).translate((-30, arm, 0))
+    groß = 400
+    def halb(m, unten):
+        # Schnitt mit Halbraum über eine große Platte
+        box_ = mf.Manifold.cube((groß, groß, groß)).translate((-groß / 2, 0, -groß / 2))   # y >= 0
+        box_ = box_.rotate((0, 0, -45 if not unten else 135))   # Halbraum x+y >= arm bzw. <= arm
+        return m ^ box_.translate((0, arm, 0))
+    teile = {}
+    namen = ('profil', 'diff', 'q', 'zopf', 'haut')
+    for nm, a_, b_ in zip(namen, A, B):
+        if nm in ('diff', 'q') or a_ is None:
+            continue
+        teile[nm] = halb(a_, True) + halb(drehB(b_), False)
+    # Gehrungslinie in Bordeaux auf der Sichtseite (wie bei einem Bilderrahmen)
+    if knoten:
+        lw = ZOPF['linie']
+        strich = mf.Manifold.cube((lw, 20.2 * S2 + 2, EINLAGE + VERT)).translate((-lw / 2, -1, 0)).rotate((0, 0, -135)).translate((0, arm, 0))
+        strich = strich ^ teile['profil'].hull()
+        teile['profil'] = teile['profil'] - strich
+        teile['zopf'] = teile['zopf'] + (strich - mf.Manifold.cube((400, 400, VERT)).translate((-200, -200, 0)))
+    # Diffusor-Stücke (flach gedruckt): Trapeze, an der Gehrung schräg abgeschnitten
+    xa = lambda u: O[0] - u / S2 + DT / S2          # x der Diffusor-Außenkante bei Breite u (Arm-Koordinaten)
+    us = np.linspace(-HW, HW, 2)
+    pa = [(u, 0.15) for u in us[::-1]] + [(u, arm - xa(u) - spalt) for u in us]
+    pb = [(u, xa(u) + spalt) for u in us] + [(u, arm + 30 - 0.15) for u in us[::-1]]
+    dA = mf.CrossSection([[(u + HW, y) for u, y in pa]], mf.FillRule.NonZero).extrude(DT)
+    dB = mf.CrossSection([[(u + HW, y) for u, y in pb]], mf.FillRule.NonZero).extrude(DT).translate((W + 5, 0, 0))
+    teile['diffusor'] = dA + dB
+    return teile
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--ziel', required=True)
     ap.add_argument('--laenge', type=float, default=240)
     ap.add_argument('--bild')
     ap.add_argument('--futter', type=int, default=0, help='1 = weiße Innenhaut als eigenes Teil')
+    ap.add_argument('--duese', default='0.25')
+    ap.add_argument('--ecke', type=float, default=0, help='Armlänge einer 90°-Innenecke (z. B. 60)')
     ap.add_argument('--knoten', type=int, default=0, help='1 = Bodenseite ohne Löcher, mit Keltenzopf-Einlage')
     a = ap.parse_args()
     z = Path(a.ziel); z.mkdir(parents=True, exist_ok=True)
+    setze_duese(a.duese)
+    if a.ecke:
+        t = ecke(a.ecke, bool(a.knoten), bool(a.futter))
+        dat = {'profil': 'led_profil.stl', 'haut': 'led_futter.stl', 'zopf': 'led_zopf.stl', 'diffusor': 'led_diffusor.stl'}
+        for k, m in t.items():
+            tm = to_tri(m); tm.export(z / dat[k])
+            print(k, tm.extents.round(1), f'{tm.volume:.0f} mm³', 'dicht', tm.is_watertight)
+        print('Schnitt Zopf/Profil', round((t['zopf'] ^ t['profil']).volume(), 3), ' Haut/Profil', round((t['haut'] ^ t['profil']).volume(), 3))
+        return
     profil, diff, q, einlage, haut = bauen(a.laenge, bool(a.knoten), bool(a.futter))
     if haut is not None:
         th = to_tri(haut); th.export(z / 'led_futter.stl')
