@@ -1,6 +1,24 @@
 # Übergabe druckwerk
 
-## STAND 28.11.2026, 11:30 Uhr – hier einsteigen (erste echte Drucke per USB, Buddha 150 läuft)
+## STAND 02.12.2026, 14:15 Uhr – hier einsteigen (Schecter 240 + Halter, alles auf neue Köpfe/Werte)
+
+**Toms Köpfe jetzt:** 1 grau · **2 silber (Silk-PLA Professional Lab, 190–220 °C → `--temp 2=215`)** · 3 schwarz · 4 bordeaux (`--temp 4=215`); alle 0,25-mm-Düse, alles PLA. Kopf 2 wurde am 29.11. gereinigt (war teilweise zu) – mit neuer Spule noch ungeprüft.
+
+**Am Gerät bestätigt seit 28.11.:** USB-Druck mit unserer .gcode + Vorschaubild · Buddha 150 zweifarbig sehr gut (Mängel: Fadenknäuel unter Kinn/Händen → `--figur`; graue Flecken an den Knien = Farbgrenze aus `trennen_*.py`) · Figur-Test: Stützen auf dem Modell tragen, Rückzug 1,0 sauber · Gegenprobe: Bordeaux aus Kopf 4 sauber → Kopf 2 war schuld · Bordeaux-Stift Ø 2,4 klumpig → Spule trocknen.
+
+**Neu in `druck.py` (seit 29.11.):** c5pro Rückzug 1,0 mm ab 1 mm Fahrweg · `--figur` (Stützen auch auf dem Modell; für jede Figur zusammen mit `--detail`) · `--farben` gilt **je Kopf 1–4 in Reihenfolge**, nicht je Teil (z. B. `leer,silber,schwarz`) – nach dem Slicen `slots` in auftrag.json prüfen. `gitarrenhalter190.py --fuer <länge> --fuer-dir <ordner>` prüft die Passung mit einer anderen Schecter-Größe.
+
+**Größen-Grenzen Gitarren (an Tom, 02.12.):** große drehbare Wirbel Schecter ab 205 / Strat 240 mm, Steckregler ab 215, stabile Lochkugeln (Ø 2,4) Strat ~265 / Schecter ~300 (dann zweiteilig), ein Stück auf der Platte max. ~245 mm. Toms Wahl: **240 mm**.
+
+**Neu im Lager (nicht gedruckt):**
+- `2026-12-02_schecter240_c5pro` (Projekt schecter240, Nr. 1) – Gitarre + 8 große Wirbel in einem Druck, `--kante 3`, Köpfe grau/silber/schwarz/bordeaux, **9 h 30, 43 g, 295 Wechsel**. Bau: `gitarre_rundum.py --laenge 240 --wolken 4 --wirbel 1 --armschraege 0.25 --kante 3 --name schecter240`, Teile +62/+8 aufs Bett, Wirbel +128/+24. Heikelste Stelle: Buchse an der Zarge (bei 190 ein Klumpen).
+- `2026-12-02_gitarrenhalter240_c5pro` (Nr. 2) – Halter 190 × 240/190, Passung 0 mm³, Kopf 3 schwarz + Kopf 2 Blende (silber, wenn Silber drin), 0,14 mm, 5 Wände, 30 %: **5 h 40, 33 g, 342 Wechsel** (einfarbig ~2 h – Tom angeboten).
+
+**Läuft/lief im Hintergrund (Helfer-Agent, 02.12. ab 12:45):** alle 0,25er-Aufträge öffentlich + privat auf neue Werte und Köpfe umrechnen (Gold/Silber/Creme/Weiß → Kopf 2, Rot → Kopf 4, Holz → grau; Strat 190/240 als „weiße Strat“ ohne Spulenwechsel; Schecter 160/370 mit `--kante 3` neu gebaut; Buddha/Drachen mit `--figur`). Schon gepusht: Anhänger, Halter 160, Schecter 190/160/370, Strat 190/240, Verstärker. **Im neuen Chat zuerst `git log` ansehen, ob das private Lager (Amp-Plektrumhalter, Buddha, Drachen, Les Paul/Telecaster 6 cm) fertig ist; sonst dort weitermachen.** 0,4-mm-Aufträge bleiben auf Toms Wunsch unverändert.
+
+**Als Nächstes:** Toms Druck der Schecter 240 (Fotos: Buchse, Wirbel, Silber-Details) · Bordeaux-Spule trocknen · Testpaket Temperatur-Turm je Spule + 0,08 vs. 0,12 am Buddha-Kopf · Strom: Shelly Plug S Gen3 empfohlen, Abfrage über `bruecke.py` einbauen, sobald Tom ihn hat · Brücke am Mac weiter ungetestet.
+
+## STAND 28.11.–29.11.2026 (Verlauf, abgelöst)
 
 **Am Gerät bestätigt (Toms Angaben):**
 - **USB mit Druckwerk-.gcode druckt, Vorschaubild erscheint.** Stick vom Mac: nie die Begleitdatei `._<Name>.gcode` wählen (E0063 „Heizfehler“, kein Bild); E0166 = .3mf/.zip/`._` gewählt.
