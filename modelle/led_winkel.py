@@ -180,18 +180,23 @@ def bauen(laenge, knoten=False, futter=False, tasche=True, zapfen=True, loecher=
     diff = mf.Manifold.cube((W, laenge - 0.3, DT)).translate((25, 0.15, 0))
     return profil, diff, q, einlage, haut
 
-def ecke(arm=60.0, knoten=True, futter=True, spalt=0.3):
+def ecke(arm=60.0, knoten=True, futter=True, spalt=0.3, aussen=False):
     """90°-Innenecke (Raumecke): Arm A kommt aus +y (Tasche am freien Ende), Arm B geht nach +x (Zapfen am Ende).
     Gehrung auf der Diagonale y = arm - x. arm muss ein Vielfaches der Zopf-Periode sein (Muster läuft weiter)."""
     A = bauen(arm + 30, knoten, futter, tasche=True, zapfen=False, loecher=(0.2,))
     B = bauen(arm + 30, knoten, futter, tasche=False, zapfen=True, loecher=(0.8,))
     def drehB(m):            # Stück entlang +y -> entlang +x, Wand bleibt links; Start bei x = -30 (Länge arm+30 = Vielfaches der Periode)
+        if aussen:           # Außenecke: Arm B läuft nach -x, Wand bleibt links (bei y = arm)
+            return m.rotate((0, 0, 90)).translate((30, arm, 0))
         return m.rotate((0, 0, -90)).translate((-30, arm, 0))
     groß = 400
     def halb(m, unten):
         # Schnitt mit Halbraum über eine große Platte
         box_ = mf.Manifold.cube((groß, groß, groß)).translate((-groß / 2, 0, -groß / 2))   # y >= 0
-        box_ = box_.rotate((0, 0, -45 if not unten else 135))   # Halbraum x+y >= arm bzw. <= arm
+        if aussen:
+            box_ = box_.rotate((0, 0, 45 if not unten else 225))  # Halbraum y-x >= arm bzw. <= arm
+        else:
+            box_ = box_.rotate((0, 0, -45 if not unten else 135))   # Halbraum x+y >= arm bzw. <= arm
         return m ^ box_.translate((0, arm, 0))
     teile = {}
     namen = ('profil', 'diff', 'q', 'zopf', 'haut')
@@ -202,19 +207,86 @@ def ecke(arm=60.0, knoten=True, futter=True, spalt=0.3):
     # Gehrungslinie in Bordeaux auf der Sichtseite (wie bei einem Bilderrahmen)
     if knoten:
         lw = ZOPF['linie']
-        strich = mf.Manifold.cube((lw, 20.2 * S2 + 2, EINLAGE + VERT)).translate((-lw / 2, -1, 0)).rotate((0, 0, -135)).translate((0, arm, 0))
+        strich = mf.Manifold.cube((lw, 20.2 * S2 + 2, EINLAGE + VERT)).translate((-lw / 2, -1, 0)).rotate((0, 0, -45 if aussen else -135)).translate((0, arm, 0))
         strich = strich ^ teile['profil'].hull()
         teile['profil'] = teile['profil'] - strich
         teile['zopf'] = teile['zopf'] + (strich - mf.Manifold.cube((400, 400, VERT)).translate((-200, -200, 0)))
     # Diffusor-Stücke (flach gedruckt): Trapeze, an der Gehrung schräg abgeschnitten
     xa = lambda u: O[0] - u / S2 + DT / S2          # x der Diffusor-Außenkante bei Breite u (Arm-Koordinaten)
     us = np.linspace(-HW, HW, 2)
-    pa = [(u, 0.15) for u in us[::-1]] + [(u, arm - xa(u) - spalt) for u in us]
-    pb = [(u, xa(u) + spalt) for u in us] + [(u, arm + 30 - 0.15) for u in us[::-1]]
+    if aussen:
+        xi = lambda u: O[0] - u / S2                  # Innenseite (kleinstes x) ist maßgebend
+        pa = [(u, 0.15) for u in us[::-1]] + [(u, arm + xi(u) - spalt) for u in us]
+        pb = [(u, 30 - xi(u) + spalt) for u in us] + [(u, arm + 30 - 0.15) for u in us[::-1]]
+    else:
+        pa = [(u, 0.15) for u in us[::-1]] + [(u, arm - xa(u) - spalt) for u in us]
+        pb = [(u, xa(u) + spalt) for u in us] + [(u, arm + 30 - 0.15) for u in us[::-1]]
     dA = mf.CrossSection([[(u + HW, y) for u, y in pa]], mf.FillRule.NonZero).extrude(DT)
     dB = mf.CrossSection([[(u + HW, y) for u, y in pb]], mf.FillRule.NonZero).extrude(DT).translate((W + 5, 0, 0))
     teile['diffusor'] = dA + dB
     return teile
+
+def clip(breite=14.0, platte=2.0):
+    """Wandclip: Platte hinter dem Wandschenkel (Leiste steht platte mm vor der Wand), unten Auflage,
+    oben Rastlippe über der Fase der Oberkante. Einsetzen: Unterkante auf die Auflage, oben gegen die Wand klappen.
+    Senkloch für 3-mm-Schraube in der Platte (verdeckt hinter der Leiste). Gedruckt stehend (Querschnitt auf dem Bett)."""
+    P = platte
+    teile = [box(-P, -1.2, 0, 21.6),                              # Platte
+             Polygon([(-P, -1.2), (0.65, -1.2), (0.65, -0.3), (0.35, 0), (-P, 0)]),   # Auflage unten (0,65 unter der Leiste)
+             box(-P, 20.35, 1.4, 21.6)]                           # Arm oben
+    lippe = Polygon([(1.15, 21.6), (6.6, 21.6), (3.25, 19.5)]).intersection(Polygon([(0, 22.75), (22.75, 0), (40, 0), (40, 40), (0, 40)]))
+    teile.append(lippe)
+    q = unary_union(teile).buffer(0.2, join_style=1).buffer(-0.2, join_style=1)
+    # Freiraum für die Leiste (+0,15) wieder abziehen
+    leiste = Polygon(querschnitt().exterior).buffer(0.15)
+    q = q.difference(leiste).buffer(-0.05).buffer(0.05)
+    q = max(getattr(q, 'geoms', [q]), key=lambda g: g.area)
+    m = cs(q.simplify(0.01)).extrude(breite)                     # Querschnitt in (x,z) -> liegt auf dem Bett
+    # Senkloch: Achse entlang x (in Druckrichtung waagrecht), Kopf vorn (x=0)
+    loch = mf.Manifold.cylinder(P + 2, 1.7, 1.7, 40).rotate((0, 90, 0)).translate((-P - 1, 9.0, breite / 2))
+    senk = mf.Manifold.cylinder(1.6, 1.7, 3.2, 40).rotate((0, 90, 0)).translate((-1.55, 9.0, breite / 2))
+    return m - loch - senk
+
+def kappen():
+    """Endkappen-Set: Anfang (mit Rautenzapfen in die Tasche des ersten Stücks) und Ende (mit Tasche für den Zapfen
+    des letzten Stücks), je mit und ohne Kabelloch. Unterseite: Rahmenlinien laufen weiter und schließen als U."""
+    voll = Polygon(querschnitt().exterior).union(Polygon([(0, 0), (D + DT + 0.3, 0), (0, D + DT + 0.3)])).intersection(
+        Polygon(querschnitt().exterior).convex_hull)
+    lw = ZOPF['linie']
+    rand_a = ZOPF_P / 4 - ZOPF['bogen'] * (S2 - 1) + ZOPF['strang'] / 2 + lw / 2
+    r0 = rand_a + ZOPF['rahmen']                   # Rahmenlinie: |a| von r0 bis r0 + lw
+    mitte = 20.2 / 2
+    kabel = box(5.0, 6.5, 12.0, 9.5).intersection(Polygon([(0, C + 0.2), (C + 0.2, 0), (40, 0), (0, 40)]))
+    kabel = affinity.rotate(box(-3.6, -1.4, 3.6, 1.4), 45, origin=(0, 0)).translate if False else kabel
+    def kappe(lang, zapfen, loch):
+        m = prisma(voll, 0, lang)
+        if loch:
+            m = m - prisma(Polygon([(C - 2.6, 2.0), (C + 2.5, 2.0), (C + 2.5, 5.2), (C - 2.6 + 3.2, 5.2)]).buffer(0.3), -1, lang + 1)
+        if zapfen:
+            m = m + prisma(raute(ZAPFEN), lang - 0.5, lang + ZL - 1.0) + prisma(raute(ZAPFEN - 0.5), lang + ZL - 1.01, lang + ZL)
+        else:
+            m = m - prisma(raute(ZAPFEN + ZSP), -1, ZL + 0.5)
+        # Rahmenlinien als U: Längsstriche + Querstrich am freien Ende
+        frei = 0 if zapfen else lang                  # y des freien Endes
+        y0, y1 = (1.2, lang) if zapfen else (0, lang - 1.2)
+        u = [box(mitte - r0 - lw, min(y0, y1), mitte - r0, max(y0, y1)), box(mitte + r0, min(y0, y1), mitte + r0 + lw, max(y0, y1))]
+        yq = 1.2 if zapfen else lang - 1.2 - lw
+        u.append(box(mitte - r0 - lw, yq, mitte + r0 + lw, yq + lw))
+        u = unary_union(u).buffer(lw * 0.45, join_style=1).buffer(-lw * 0.45, join_style=1)
+        lin = cs(u).extrude(EINLAGE).translate((0, 0, VERT))
+        rille = cs(u).extrude(EINLAGE + VERT)
+        # Querschnitt-Polygone liegen in (x,y) des Betts: hier x quer, y längs -> passt direkt
+        m = m - rille
+        return m, lin
+    stk = []
+    x0 = 0
+    for zap, loch, lang in ((True, True, 4.0), (True, False, 4.0), (False, True, 11.0), (False, False, 11.0)):
+        m, l = kappe(lang, zap, loch)
+        stk.append((m.translate((x0, 0, 0)), l.translate((x0, 0, 0))))
+        x0 += 26
+    profil = mf.Manifold.batch_boolean([a for a, _ in stk], mf.OpType.Add)
+    linien = mf.Manifold.batch_boolean([b for _, b in stk], mf.OpType.Add)
+    return profil, linien
 
 def bogen_ecke(rc=60.0, a1=30.0, ziel_periode=None):
     """90°-Innenecke mit gewölbtem Innenteil: gerades Stück A (a1, Tasche) -> Viertelbogen (Wandradius rc)
@@ -272,10 +344,29 @@ def main():
     ap.add_argument('--duese', default='0.25')
     ap.add_argument('--ecke', type=float, default=0, help='Armlänge einer 90°-Innenecke (z. B. 60)')
     ap.add_argument('--bogen', type=float, default=0, help='Wandradius einer gewölbten Innenecke (z. B. 60)')
+    ap.add_argument('--teil', default='', help='aussenecke | clip | kappen')
     ap.add_argument('--knoten', type=int, default=0, help='1 = Bodenseite ohne Löcher, mit Keltenzopf-Einlage')
     a = ap.parse_args()
     z = Path(a.ziel); z.mkdir(parents=True, exist_ok=True)
     setze_duese(a.duese)
+    if a.teil == 'aussenecke':
+        t = ecke(60, True, True, aussen=True)
+        dat = {'profil': 'led_profil.stl', 'haut': 'led_futter.stl', 'zopf': 'led_zopf.stl', 'diffusor': 'led_diffusor.stl'}
+        for k, m in t.items():
+            tm = to_tri(m); tm.export(z / dat[k]); print(k, tm.extents.round(1), f'{tm.volume:.0f} mm³', tm.is_watertight)
+        return
+    if a.teil == 'clip':
+        m = clip(); tm = to_tri(m); tm.export(z / 'led_clip.stl'); print('clip', tm.extents.round(1), f'{tm.volume:.0f} mm³', tm.is_watertight)
+        # Passung: Leiste im Clip
+        leiste = prisma(querschnitt(), -5, 20)
+        print('Schnitt Clip/Leiste', round((m.rotate((90, 0, 0)).translate((0, 14, 0)) ^ leiste).volume(), 3) if False else 'siehe Bild')
+        return
+    if a.teil == 'kappen':
+        p_, l_ = kappen()
+        for nm, m in (('led_kappen.stl', p_), ('led_kappen_linien.stl', l_)):
+            tm = to_tri(m); tm.export(z / nm); print(nm, tm.extents.round(1), f'{tm.volume:.0f} mm³', tm.is_watertight)
+        print('Schnitt', round((p_ ^ l_).volume(), 3))
+        return
     if a.bogen:
         t, info = bogen_ecke(a.bogen)
         print(info)

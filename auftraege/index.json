@@ -279,6 +279,83 @@
   "datei": "LED_Profil_240"
  },
  {
+  "kopfwechsel": 2,
+  "koepfe_benutzt": [
+   3,
+   4
+  ],
+  "name": "ledleiste_kappen",
+  "drucker": "c5pro",
+  "drucker_name": "Flashforge Creator 5 Pro",
+  "datum": "2026-12-02",
+  "ordner": "2026-12-02_ledleiste_kappen_c5pro",
+  "gcode": "LED_Endkappen.gcode",
+  "zeit": "21m 6s",
+  "gramm": "0.00, 0.00, 6.12, 0.07",
+  "meter": "0.00 m, 0.00 m, 2.05 m, 0.02 m",
+  "duese": "210,210,210,215",
+  "bett": "60,60,60,60",
+  "schicht": "0.20",
+  "stufe": "Standard",
+  "infill": 20,
+  "duese_mm": "0.4",
+  "waende": 3,
+  "stuetzen": "aus",
+  "brim": "aus",
+  "gemischt": false,
+  "zusammen": true,
+  "slots": [
+   {
+    "slot": 1,
+    "material": "PLA",
+    "farbe": "leer"
+   },
+   {
+    "slot": 2,
+    "material": "PLA",
+    "farbe": "leer"
+   },
+   {
+    "slot": 3,
+    "material": "PLA",
+    "farbe": "schwarz"
+   },
+   {
+    "slot": 4,
+    "material": "PLA",
+    "farbe": "bordeaux"
+   }
+  ],
+  "teile": [
+   {
+    "datei": "led_kappen.stl",
+    "slot": 3
+   },
+   {
+    "datei": "led_kappen_linien.stl",
+    "slot": 4
+   }
+  ],
+  "quelle": "",
+  "teile_app": [
+   {
+    "datei": "led_kappen.stl",
+    "slot": 3
+   },
+   {
+    "datei": "led_kappen_linien.stl",
+    "slot": 4
+   }
+  ],
+  "vorschau": "vorschau.png",
+  "bild_im_gcode": true,
+  "projekt": "LED_Endkappen.3mf",
+  "gruppe": "ledleiste",
+  "nr": 10,
+  "titel": "Endkappen-Set (4 Stück)",
+  "datei": "LED_Endkappen"
+ },
+ {
   "kopfwechsel": 0,
   "koepfe_benutzt": [
    2
@@ -597,6 +674,213 @@
   "nr": 4,
   "titel": "Diffusor 24 cm",
   "datei": "LED_Diffusor_240"
+ },
+ {
+  "kopfwechsel": 0,
+  "koepfe_benutzt": [
+   3
+  ],
+  "name": "ledleiste_clips",
+  "drucker": "c5pro",
+  "drucker_name": "Flashforge Creator 5 Pro",
+  "datum": "2026-12-02",
+  "ordner": "2026-12-02_ledleiste_clips_c5pro",
+  "gcode": "LED_Clips_10.gcode",
+  "zeit": "31m 14s",
+  "gramm": "0.00, 0.00, 9.09",
+  "meter": "0.00 m, 0.00 m, 3.05 m",
+  "duese": "210,210,210",
+  "bett": "60,60,60",
+  "schicht": "0.20",
+  "stufe": "Standard",
+  "infill": 40,
+  "duese_mm": "0.4",
+  "waende": 4,
+  "stuetzen": "aus",
+  "brim": "an",
+  "gemischt": false,
+  "zusammen": false,
+  "slots": [
+   {
+    "slot": 1,
+    "material": "PLA",
+    "farbe": "leer"
+   },
+   {
+    "slot": 2,
+    "material": "PLA",
+    "farbe": "leer"
+   },
+   {
+    "slot": 3,
+    "material": "PLA",
+    "farbe": "schwarz"
+   }
+  ],
+  "teile": [
+   {
+    "datei": "led_clips10.stl",
+    "slot": 3
+   }
+  ],
+  "quelle": "",
+  "teile_app": [
+   {
+    "datei": "led_clips10.stl",
+    "slot": 3
+   }
+  ],
+  "vorschau": "vorschau.png",
+  "bild_im_gcode": true,
+  "projekt": "LED_Clips_10.3mf",
+  "gruppe": "ledleiste",
+  "nr": 11,
+  "titel": "Wandclips (10 Stück)",
+  "datei": "LED_Clips_10"
+ },
+ {
+  "kopfwechsel": 0,
+  "koepfe_benutzt": [
+   2
+  ],
+  "name": "ledleiste_aussenecke_diffusor",
+  "drucker": "c5pro",
+  "drucker_name": "Flashforge Creator 5 Pro",
+  "datum": "2026-12-02",
+  "ordner": "2026-12-02_ledleiste_aussenecke_diffusor_c5pro",
+  "gcode": "LED_Aussenecke_Diffusor.gcode",
+  "zeit": "5m 12s",
+  "gramm": "0.00, 3.02",
+  "meter": "0.00 m, 1.01 m",
+  "duese": "210,220",
+  "bett": "60,60",
+  "schicht": "0.20",
+  "stufe": "Standard",
+  "infill": 100,
+  "duese_mm": "0.4",
+  "waende": null,
+  "stuetzen": "aus",
+  "brim": "aus",
+  "gemischt": false,
+  "zusammen": false,
+  "slots": [
+   {
+    "slot": 1,
+    "material": "PLA",
+    "farbe": "leer"
+   },
+   {
+    "slot": 2,
+    "material": "PLA",
+    "farbe": "transparent"
+   }
+  ],
+  "teile": [
+   {
+    "datei": "led_diffusor.stl",
+    "slot": 2
+   }
+  ],
+  "quelle": "",
+  "teile_app": [
+   {
+    "datei": "led_diffusor.stl",
+    "slot": 2
+   }
+  ],
+  "vorschau": "vorschau.png",
+  "bild_im_gcode": true,
+  "projekt": "LED_Aussenecke_Diffusor.3mf",
+  "gruppe": "ledleiste",
+  "nr": 9,
+  "titel": "Diffusor Außenecke",
+  "datei": "LED_Aussenecke_Diffusor"
+ },
+ {
+  "kopfwechsel": 72,
+  "koepfe_benutzt": [
+   1,
+   3,
+   4
+  ],
+  "name": "ledleiste_aussenecke",
+  "drucker": "c5pro",
+  "drucker_name": "Flashforge Creator 5 Pro",
+  "datum": "2026-12-02",
+  "ordner": "2026-12-02_ledleiste_aussenecke_c5pro",
+  "gcode": "LED_Aussenecke.gcode",
+  "zeit": "52m 21s",
+  "gramm": "2.74, 0.00, 15.79, 0.34",
+  "meter": "0.92 m, 0.00 m, 5.29 m, 0.11 m",
+  "duese": "210,210,210,215",
+  "bett": "60,60,60,60",
+  "schicht": "0.20",
+  "stufe": "Standard",
+  "infill": 15,
+  "duese_mm": "0.4",
+  "waende": 3,
+  "stuetzen": "aus",
+  "brim": "aus",
+  "gemischt": false,
+  "zusammen": true,
+  "slots": [
+   {
+    "slot": 1,
+    "material": "PLA",
+    "farbe": "weiss"
+   },
+   {
+    "slot": 2,
+    "material": "PLA",
+    "farbe": "leer"
+   },
+   {
+    "slot": 3,
+    "material": "PLA",
+    "farbe": "schwarz"
+   },
+   {
+    "slot": 4,
+    "material": "PLA",
+    "farbe": "bordeaux"
+   }
+  ],
+  "teile": [
+   {
+    "datei": "led_futter.stl",
+    "slot": 1
+   },
+   {
+    "datei": "led_profil.stl",
+    "slot": 3
+   },
+   {
+    "datei": "led_zopf.stl",
+    "slot": 4
+   }
+  ],
+  "quelle": "",
+  "teile_app": [
+   {
+    "datei": "led_futter.stl",
+    "slot": 1
+   },
+   {
+    "datei": "led_profil.stl",
+    "slot": 3
+   },
+   {
+    "datei": "led_zopf.stl",
+    "slot": 4
+   }
+  ],
+  "vorschau": "vorschau.png",
+  "bild_im_gcode": true,
+  "projekt": "LED_Aussenecke.3mf",
+  "gruppe": "ledleiste",
+  "nr": 8,
+  "titel": "Außenecke 90°",
+  "datei": "LED_Aussenecke"
  },
  {
   "kopfwechsel": 340,
