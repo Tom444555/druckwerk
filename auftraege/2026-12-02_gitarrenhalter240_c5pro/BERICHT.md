@@ -10,9 +10,9 @@
 
 | Slot | Material | Farbe | Profil |
 |---|---|---|---|
-| 1 | PLA | schwarz | Flashforge PLA Basic @FF C5P |
+| 1 | PLA | leer | Flashforge PLA Basic @FF C5P |
 | 2 | PLA | weiss | Flashforge PLA Basic @FF C5P |
-| 3 | PLA | - | Flashforge PLA Basic @FF C5P |
+| 3 | PLA | schwarz | Flashforge PLA Basic @FF C5P |
 
 ## Einstellungen
 

@@ -35,17 +35,17 @@
   {
    "slot": 2,
    "material": "PLA",
-   "farbe": "schwarz"
+   "farbe": "leer"
   },
   {
    "slot": 3,
    "material": "PLA",
-   "farbe": "bordeaux"
+   "farbe": "schwarz"
   },
   {
    "slot": 4,
    "material": "PLA",
-   "farbe": ""
+   "farbe": "bordeaux"
   }
  ],
  "teile": [
