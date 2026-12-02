@@ -109,7 +109,7 @@ Alte `_kobrax`-Aufträge laufen nicht auf dem Creator 5 Pro – bei Bedarf aus d
 - Nach Änderung an index.html: lokal mit Playwright (390×844) prüfen, dann pushen.
 
 ## Meine Köpfe und Lager-Ordnung (seit 23.11.2026)
-- **Toms Köpfe, Stand 29.11.2026 (von ihm genannt): Kopf 1 grau · Kopf 2 weiß · Kopf 3 schwarz · Kopf 4 bordeaux – überall PLA, alle mit 0,25-mm-Düse.** (Bordeaux nach Kopf 4 verlegt, weil Kopf 2 teilweise verstopft war; Kopf 2 gereinigt, mit Weiß noch ungeprüft.) Neue Aufträge ohne andere Ansage so belegen
+- **Toms Köpfe, Stand 02.12.2026 (von ihm genannt): Kopf 1 grau · Kopf 2 silber (Silk-PLA Professional Lab, Etikett 190–220 °C → `--temp 2=215`; vorher weiß) · Kopf 3 schwarz · Kopf 4 bordeaux (`--temp 4=215`) – sonst PLA, alle mit 0,25-mm-Düse.** (Bordeaux nach Kopf 4 verlegt, weil Kopf 2 teilweise verstopft war; Kopf 2 gereinigt, mit Weiß noch ungeprüft.) Neue Aufträge ohne andere Ansage so belegen
   (Schwarz ist PLA, nicht mehr PETG). Die Belegung ändert sich mit jedem Spulenwechsel – bei mehrfarbigen Aufträgen kurz fragen, wenn der Stand älter als ein paar Tage ist, und hier nachtragen.
   In die App kommt sie über einen Link, den Tom antippt: `https://tom444555.github.io/druckwerk/#koepfe=1:PLA:grau,2:PLA:weiss,3:PLA:schwarz,4:PLA:bordeaux` (fragt nach, schreibt „Mein Lager“ auf dem Gerät; `index.html → kpMerk`).
 - **Meine Köpfe = eine Wahrheit:** Spulen mit Kopf-Zuordnung aus Wissen → Material → Mein Lager (`druckwerk_spulen`; Kopf-Zeile antippen → Spule wählen, `wissen.js → kopfBlatt`).
