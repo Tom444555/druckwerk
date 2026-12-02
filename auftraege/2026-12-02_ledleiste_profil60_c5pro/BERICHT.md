@@ -2,8 +2,8 @@
 
 **Drucker:** Flashforge Creator 5 Pro  
 **Datei für USB:** `LED_Test_Profil_60.gcode`  
-**Druckzeit (geschätzt):** 1h 27m 25s  
-**Filament:** 1.75, 0.00, 7.07, 0.09 g (0.59 m, 0.00 m, 2.37 m, 0.03 m)  
+**Druckzeit (geschätzt):** 1h 27m 41s  
+**Filament:** 1.69, 0.00, 7.25, 0.09 g (0.57 m, 0.00 m, 2.43 m, 0.03 m)  
 
 
 ## Spulen / Köpfe einlegen

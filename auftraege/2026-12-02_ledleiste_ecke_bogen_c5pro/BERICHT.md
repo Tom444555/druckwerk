@@ -2,8 +2,8 @@
 
 **Drucker:** Flashforge Creator 5 Pro  
 **Datei für USB:** `LED_Ecke_gewoelbt.gcode`  
-**Druckzeit (geschätzt):** 55m 23s  
-**Filament:** 3.13, 0.00, 17.80, 0.35 g (1.05 m, 0.00 m, 5.97 m, 0.12 m)  
+**Druckzeit (geschätzt):** 1h 3m 15s  
+**Filament:** 3.28, 0.00, 21.51, 0.41 g (1.10 m, 0.00 m, 7.21 m, 0.14 m)  
 
 
 ## Spulen / Köpfe einlegen

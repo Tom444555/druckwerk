@@ -2,8 +2,8 @@
 
 **Drucker:** Flashforge Creator 5 Pro  
 **Datei für USB:** `LED_Profil_240.gcode`  
-**Druckzeit (geschätzt):** 1h 13m 28s  
-**Filament:** 4.20, 0.00, 26.50, 0.54 g (1.41 m, 0.00 m, 8.89 m, 0.18 m)  
+**Druckzeit (geschätzt):** 1h 15m 7s  
+**Filament:** 3.91, 0.00, 27.28, 0.54 g (1.31 m, 0.00 m, 9.15 m, 0.18 m)  
 
 
 ## Spulen / Köpfe einlegen

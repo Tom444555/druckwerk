@@ -2,8 +2,8 @@
 
 **Drucker:** Flashforge Creator 5 Pro  
 **Datei für USB:** `LED_Ecke_Diffusor_gerade.gcode`  
-**Druckzeit (geschätzt):** 2m 55s  
-**Filament:** 0.00, 1.55 g (0.00 m, 0.52 m)  
+**Druckzeit (geschätzt):** 3m 28s  
+**Filament:** 0.00, 1.93 g (0.00 m, 0.65 m)  
 
 
 ## Spulen / Köpfe einlegen

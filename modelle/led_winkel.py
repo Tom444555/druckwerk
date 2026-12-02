@@ -21,7 +21,7 @@ from shapely.ops import unary_union
 S2 = math.sqrt(2)
 # ---- Maße (mm) ----
 T = 2.4          # Stärke Boden- und Wandschenkel
-C = 11.0         # LED-Fläche liegt bei x+z = C  (Sitzbreite (C-2T)*sqrt2 = 8,8 mm)
+C = 12.3         # LED-Fläche liegt bei x+z = C  (Sitzbreite (C-2T)*sqrt2 = 10,6 mm -> 10-mm-RGB-Streifen 5050 passt, 8 mm auch)
 D = 19.5         # Innenseite Diffusor bei x+z = D (Abstand LED-Diffusor (D-C)/sqrt2 = 6,0 mm)
 DT = 0.8         # Diffusor-Stärke
 SP = 0.15        # Spiel der Nut je Seite
