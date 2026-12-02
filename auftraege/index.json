@@ -362,7 +362,7 @@
   "zeit": "3h 18m 24s",
   "gramm": "0.00, 5.21, 10.29",
   "meter": "0.00 m, 1.75 m, 3.45 m",
-  "duese": "220,220,220",
+  "duese": "220,215,220",
   "bett": "55,55,55",
   "schicht": "0.12",
   "stufe": "Standard",
@@ -440,7 +440,8 @@
     }
    ],
    "zeit_vorher": "3h 14m 7s",
-   "gramm_vorher": "0.00, 5.21, 10.29"
+   "gramm_vorher": "0.00, 5.21, 10.29",
+   "k2": "was drin ist (silber Silk oder weiß), 215 °C"
   }
  },
  {
@@ -459,7 +460,7 @@
   "zeit": "25m 40s",
   "gramm": "0.67, 0.95, 0.09",
   "meter": "0.22 m, 0.32 m, 0.03 m",
-  "duese": "220,220,220",
+  "duese": "220,215,220",
   "bett": "55,55,55",
   "schicht": "0.08",
   "stufe": "Standard",
@@ -558,7 +559,8 @@
     }
    ],
    "zeit_vorher": "29m 5s",
-   "gramm_vorher": "1.10, 0.11, 0.63, 0.21"
+   "gramm_vorher": "1.10, 0.11, 0.63, 0.21",
+   "k2": "was drin ist (silber Silk oder weiß), 215 °C"
   }
  },
  {
@@ -577,7 +579,7 @@
   "zeit": "25m 40s",
   "gramm": "0.67, 0.95, 0.09",
   "meter": "0.22 m, 0.32 m, 0.03 m",
-  "duese": "220,220,220",
+  "duese": "220,215,220",
   "bett": "55,55,55",
   "schicht": "0.08",
   "stufe": "Standard",
@@ -671,7 +673,8 @@
     }
    ],
    "zeit_vorher": "29m 5s",
-   "gramm_vorher": "1.10, 0.11, 0.63, 0.21"
+   "gramm_vorher": "1.10, 0.11, 0.63, 0.21",
+   "k2": "was drin ist (silber Silk oder weiß), 215 °C"
   }
  },
  {
@@ -690,7 +693,7 @@
   "zeit": "6h 48m 4s",
   "gramm": "11.60, 25.43, 0.09",
   "meter": "3.89 m, 8.53 m, 0.03 m",
-  "duese": "220,220,220",
+  "duese": "220,215,220",
   "bett": "55,55,55",
   "schicht": "0.08",
   "stufe": "Standard",
@@ -813,7 +816,8 @@
     }
    ],
    "zeit_vorher": "9h 53m 32s",
-   "gramm_vorher": "27.73, 9.17, 10.92, 8.30"
+   "gramm_vorher": "27.73, 9.17, 10.92, 8.30",
+   "k2": "was drin ist (silber Silk oder weiß), 215 °C"
   }
  },
  {
@@ -897,7 +901,7 @@
   "zeit": "26m 31s",
   "gramm": "0.68, 1.10, 0.09",
   "meter": "0.23 m, 0.37 m, 0.03 m",
-  "duese": "220,220,220",
+  "duese": "220,215,220",
   "bett": "55,55,55",
   "schicht": "0.08",
   "stufe": "Standard",
@@ -996,7 +1000,8 @@
     }
    ],
    "zeit_vorher": "30m 3s",
-   "gramm_vorher": "1.25, 0.11, 0.64, 0.21"
+   "gramm_vorher": "1.25, 0.11, 0.64, 0.21",
+   "k2": "was drin ist (silber Silk oder weiß), 215 °C"
   }
  },
  {
@@ -1016,8 +1021,8 @@
   "zeit": "49m 4s",
   "gramm": "1.50, 0.27, 0.65, 0.41",
   "meter": "0.50 m, 0.09 m, 0.22 m, 0.14 m",
-  "duese": "220,220,220,215",
-  "bett": "55,55,55,55",
+  "duese": "220,215,220,215",
+  "bett": "55,60,55,55",
   "schicht": "0.08",
   "stufe": "Standard",
   "infill": 15,
@@ -1025,7 +1030,7 @@
   "waende": null,
   "stuetzen": "aus",
   "brim": "auto",
-  "gemischt": false,
+  "gemischt": true,
   "zusammen": true,
   "slots": [
    {
@@ -1035,8 +1040,8 @@
    },
    {
     "slot": 2,
-    "material": "PLA",
-    "farbe": "weiss"
+    "material": "PLA-SILK",
+    "farbe": "silber"
    },
    {
     "slot": 3,
@@ -1120,7 +1125,8 @@
     }
    ],
    "zeit_vorher": "45m 36s",
-   "gramm_vorher": "1.47, 0.48, 0.67, 0.19"
+   "gramm_vorher": "1.47, 0.48, 0.67, 0.19",
+   "k2": "PLA-Silk silber, 215 °C"
   }
  },
  {
@@ -1139,7 +1145,7 @@
   "zeit": "4h 23m 35s",
   "gramm": "7.53, 14.83, 0.09",
   "meter": "2.52 m, 4.97 m, 0.03 m",
-  "duese": "220,220,220",
+  "duese": "220,215,220",
   "bett": "55,55,55",
   "schicht": "0.08",
   "stufe": "Standard",
@@ -1254,7 +1260,8 @@
     }
    ],
    "zeit_vorher": "6h 12m 22s",
-   "gramm_vorher": "17.50, 2.98, 7.09, 6.28"
+   "gramm_vorher": "17.50, 2.98, 7.09, 6.28",
+   "k2": "was drin ist (silber Silk oder weiß), 215 °C"
   }
  },
  {
@@ -1274,8 +1281,8 @@
   "zeit": "6h 29m 58s",
   "gramm": "15.03, 0.81, 7.38, 3.18",
   "meter": "5.04 m, 0.27 m, 2.47 m, 1.07 m",
-  "duese": "220,220,220,215",
-  "bett": "55,55,55,55",
+  "duese": "220,215,220,215",
+  "bett": "55,60,55,55",
   "schicht": "0.08",
   "stufe": "Standard",
   "infill": 15,
@@ -1283,7 +1290,7 @@
   "waende": null,
   "stuetzen": "aus",
   "brim": "auto",
-  "gemischt": false,
+  "gemischt": true,
   "zusammen": true,
   "slots": [
    {
@@ -1293,8 +1300,8 @@
    },
    {
     "slot": 2,
-    "material": "PLA",
-    "farbe": "weiss"
+    "material": "PLA-SILK",
+    "farbe": "silber"
    },
    {
     "slot": 3,
@@ -1386,7 +1393,8 @@
     }
    ],
    "zeit_vorher": "6h 12m 2s",
-   "gramm_vorher": "15.05, 3.27, 7.35, 0.68"
+   "gramm_vorher": "15.05, 3.27, 7.35, 0.68",
+   "k2": "PLA-Silk silber, 215 °C"
   }
  },
  {
@@ -1406,8 +1414,8 @@
   "zeit": "21h 55m 6s",
   "gramm": "76.82, 1.76, 25.68, 14.64",
   "meter": "25.75 m, 0.59 m, 8.61 m, 4.91 m",
-  "duese": "220,220,220,215",
-  "bett": "55,55,55,55",
+  "duese": "220,215,220,215",
+  "bett": "55,60,55,55",
   "schicht": "0.08",
   "stufe": "Standard",
   "infill": 15,
@@ -1415,7 +1423,7 @@
   "waende": null,
   "stuetzen": "aus",
   "brim": "auto",
-  "gemischt": false,
+  "gemischt": true,
   "zusammen": true,
   "slots": [
    {
@@ -1425,8 +1433,8 @@
    },
    {
     "slot": 2,
-    "material": "PLA",
-    "farbe": "weiss"
+    "material": "PLA-SILK",
+    "farbe": "silber"
    },
    {
     "slot": 3,
@@ -1558,7 +1566,8 @@
     }
    ],
    "zeit_vorher": "21h 29m 54s",
-   "gramm_vorher": "76.99, 14.19, 25.69, 2.02"
+   "gramm_vorher": "76.99, 14.19, 25.69, 2.02",
+   "k2": "PLA-Silk silber, 215 °C"
   }
  },
  {
@@ -1578,8 +1587,8 @@
   "zeit": "5h 2m 21s",
   "gramm": "10.26, 0.67, 5.28, 2.36",
   "meter": "3.44 m, 0.22 m, 1.77 m, 0.79 m",
-  "duese": "220,220,220,215",
-  "bett": "55,55,55,55",
+  "duese": "220,215,220,215",
+  "bett": "55,60,55,55",
   "schicht": "0.08",
   "stufe": "Standard",
   "infill": 15,
@@ -1587,7 +1596,7 @@
   "waende": null,
   "stuetzen": "aus",
   "brim": "auto",
-  "gemischt": false,
+  "gemischt": true,
   "zusammen": true,
   "slots": [
    {
@@ -1597,8 +1606,8 @@
    },
    {
     "slot": 2,
-    "material": "PLA",
-    "farbe": "weiss"
+    "material": "PLA-SILK",
+    "farbe": "silber"
    },
    {
     "slot": 3,
@@ -1690,7 +1699,8 @@
     }
    ],
    "zeit_vorher": "4h 45m 28s",
-   "gramm_vorher": "10.27, 2.48, 5.23, 0.53"
+   "gramm_vorher": "10.27, 2.48, 5.23, 0.53",
+   "k2": "PLA-Silk silber, 215 °C"
   }
  },
  {
@@ -1709,8 +1719,8 @@
   "zeit": "22h 33m 12s",
   "gramm": "0.00, 21.02, 80.96, 5.01",
   "meter": "0.00 m, 7.05 m, 27.15 m, 1.68 m",
-  "duese": "220,220,220,215",
-  "bett": "55,55,55,55",
+  "duese": "220,215,220,215",
+  "bett": "55,60,55,55",
   "schicht": "0.08",
   "stufe": "Standard",
   "infill": 15,
@@ -1718,7 +1728,7 @@
   "waende": null,
   "stuetzen": "aus",
   "brim": "auto",
-  "gemischt": false,
+  "gemischt": true,
   "zusammen": true,
   "slots": [
    {
@@ -1728,8 +1738,8 @@
    },
    {
     "slot": 2,
-    "material": "PLA",
-    "farbe": "weiss"
+    "material": "PLA-SILK",
+    "farbe": "silber"
    },
    {
     "slot": 3,
@@ -1813,7 +1823,8 @@
     }
    ],
    "zeit_vorher": "1d 0h 56m 27s",
-   "gramm_vorher": "86.05, 6.66, 11.36, 14.97"
+   "gramm_vorher": "86.05, 6.66, 11.36, 14.97",
+   "k2": "PLA-Silk silber, 215 °C"
   }
  },
  {

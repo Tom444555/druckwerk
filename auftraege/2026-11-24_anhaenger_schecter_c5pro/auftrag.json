@@ -15,8 +15,8 @@
  "zeit": "49m 4s",
  "gramm": "1.50, 0.27, 0.65, 0.41",
  "meter": "0.50 m, 0.09 m, 0.22 m, 0.14 m",
- "duese": "220,220,220,215",
- "bett": "55,55,55,55",
+ "duese": "220,215,220,215",
+ "bett": "55,60,55,55",
  "schicht": "0.08",
  "stufe": "Standard",
  "infill": 15,
@@ -24,7 +24,7 @@
  "waende": null,
  "stuetzen": "aus",
  "brim": "auto",
- "gemischt": false,
+ "gemischt": true,
  "zusammen": true,
  "slots": [
   {
@@ -34,8 +34,8 @@
   },
   {
    "slot": 2,
-   "material": "PLA",
-   "farbe": "weiss"
+   "material": "PLA-SILK",
+   "farbe": "silber"
   },
   {
    "slot": 3,
@@ -119,6 +119,7 @@
    }
   ],
   "zeit_vorher": "45m 36s",
-  "gramm_vorher": "1.47, 0.48, 0.67, 0.19"
+  "gramm_vorher": "1.47, 0.48, 0.67, 0.19",
+  "k2": "PLA-Silk silber, 215 °C"
  }
 }

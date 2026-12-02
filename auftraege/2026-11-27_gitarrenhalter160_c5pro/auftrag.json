@@ -13,7 +13,7 @@
  "zeit": "3h 18m 24s",
  "gramm": "0.00, 5.21, 10.29",
  "meter": "0.00 m, 1.75 m, 3.45 m",
- "duese": "220,220,220",
+ "duese": "220,215,220",
  "bett": "55,55,55",
  "schicht": "0.12",
  "stufe": "Standard",
@@ -91,6 +91,7 @@
    }
   ],
   "zeit_vorher": "3h 14m 7s",
-  "gramm_vorher": "0.00, 5.21, 10.29"
+  "gramm_vorher": "0.00, 5.21, 10.29",
+  "k2": "was drin ist (silber Silk oder weiß), 215 °C"
  }
 }

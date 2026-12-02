@@ -11,7 +11,7 @@
 | Slot | Material | Farbe | Profil |
 |---|---|---|---|
 | 1 | PLA | leer | Flashforge PLA Basic @FF C5P |
-| 2 | PLA | weiss | Flashforge PLA Basic @FF C5P |
+| 2 | PLA-SILK | silber | Flashforge PLA Silk @FF C5P |
 | 3 | PLA | schwarz | Flashforge PLA Basic @FF C5P |
 | 4 | PLA | bordeaux | Flashforge PLA Basic @FF C5P |
 
@@ -22,20 +22,21 @@
 - Füllung: 15 %
 - Wände: Profil-Standard
 - Kopf 1: Hersteller-Filamentprofil für 0,25-mm-Düse (220 °C, höchstens 2.8 mm³/s).
-- Kopf 2: Hersteller-Filamentprofil für 0,25-mm-Düse (220 °C, höchstens 2.8 mm³/s).
+- Kopf 2: Hersteller-Filamentprofil für 0,25-mm-Düse (230 °C, höchstens 2.8 mm³/s).
+- Kopf 2: Düsentemperatur von Hand auf 215 °C gesetzt (--temp).
 - Kopf 3: Hersteller-Filamentprofil für 0,25-mm-Düse (220 °C, höchstens 2.8 mm³/s).
 - Kopf 4: Hersteller-Filamentprofil für 0,25-mm-Düse (220 °C, höchstens 2.8 mm³/s).
 - Kopf 4: Düsentemperatur von Hand auf 215 °C gesetzt (--temp).
 - Stützen: aus
 - Brim: auto
-- Düsentemperatur: 220,220,220,215 °C, Bett: 55,55,55,55 °C
+- Düsentemperatur: 220,215,220,215 °C, Bett: 55,60,55,55 °C
 
 ## Teile
 
 - `loopsmiths_amp_schwarz.stl` → Slot 3 (PLA)
 - `loopsmiths_amp_rot.stl` → Slot 4 (PLA)
-- `loopsmiths_amp_weiss.stl` → Slot 2 (PLA)
-- `loopsmiths_amp_gold.stl` → Slot 2 (PLA)
+- `loopsmiths_amp_weiss.stl` → Slot 2 (PLA-SILK)
+- `loopsmiths_amp_gold.stl` → Slot 2 (PLA-SILK)
 
 Kopfwechsel in der .gcode: 818, benutzte Köpfe: 2, 3, 4
 > ⚠ Kopf 1 wird nicht benutzt – Farbe/Slot prüfen.
@@ -48,6 +49,9 @@ Kopfwechsel in der .gcode: 818, benutzte Köpfe: 2, 3, 4
 - USB: .gcode auf FAT32-Stick, am Drucker unter Dateien/USB auswählen.
 - Vor dem Start: Druckplatte sauber und leer, richtige Spulen in den Slots.
 
+> ⚠ Unterschiedliche Materialien in einem Druck (PLA, PLA-SILK) – Haftung zwischen den Materialien und Temperaturen prüfen.
+
 ## Umgestellt am 02.12.2026
 - Auf Toms Köpfe 1 grau · 2 weiß · 3 schwarz · 4 bordeaux (alles PLA, Bordeaux 215 °C) und die neuen Werte (Rückzug 1,0 mm ab 1 mm, kleiner Wischturm, Auflösung 0,012).
-- Vorher: 1d 0h 56m 27s / 86.05, 6.66, 11.36, 14.97 g · Köpfe vorher: 1 PLA schwarz, 2 PLA rot, 3 PLA weiß, 4 PLA-SILK gold
+- **Kopf 2 = was gerade drin ist (silber Silk oder weiß)**, deshalb Kopf 2 immer mit 215 °C (hier als PLA-Silk silber gerechnet).
+- Vorher (vor dem 02.12.2026): 1d 0h 56m 27s / 86.05, 6.66, 11.36, 14.97 g · Köpfe vorher: 1 PLA schwarz, 2 PLA rot, 3 PLA weiß, 4 PLA-SILK gold

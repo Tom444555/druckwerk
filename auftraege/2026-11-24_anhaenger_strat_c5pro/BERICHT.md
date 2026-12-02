@@ -22,10 +22,11 @@
 - Wände: Profil-Standard
 - Kopf 1: Hersteller-Filamentprofil für 0,25-mm-Düse (220 °C, höchstens 2.8 mm³/s).
 - Kopf 2: Hersteller-Filamentprofil für 0,25-mm-Düse (220 °C, höchstens 2.8 mm³/s).
+- Kopf 2: Düsentemperatur von Hand auf 215 °C gesetzt (--temp).
 - Kopf 3: Hersteller-Filamentprofil für 0,25-mm-Düse (220 °C, höchstens 2.8 mm³/s).
 - Stützen: aus
 - Brim: auto
-- Düsentemperatur: 220,220,220 °C, Bett: 55,55,55 °C
+- Düsentemperatur: 220,215,220 °C, Bett: 55,55,55 °C
 
 ## Teile
 
@@ -46,4 +47,5 @@ Kopfwechsel in der .gcode: 33, benutzte Köpfe: 1, 2, 3
 
 ## Umgestellt am 02.12.2026
 - Auf Toms Köpfe 1 grau · 2 weiß · 3 schwarz · 4 bordeaux (alles PLA, Bordeaux 215 °C) und die neuen Werte (Rückzug 1,0 mm ab 1 mm, kleiner Wischturm, Auflösung 0,012).
-- Vorher: 30m 3s / 1.25, 0.11, 0.64, 0.21 g · Köpfe vorher: 1 PLA leer, 2 PLA leer, 3 PLA leer, 4 PLA leer
+- **Kopf 2 = was gerade drin ist (silber Silk oder weiß)**, deshalb Kopf 2 immer mit 215 °C.
+- Vorher (vor dem 02.12.2026): 30m 3s / 1.25, 0.11, 0.64, 0.21 g · Köpfe vorher: 1 PLA leer, 2 PLA leer, 3 PLA leer, 4 PLA leer
