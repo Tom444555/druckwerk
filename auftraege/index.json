@@ -104,6 +104,298 @@
   "datei": "Schecter_240_komplett"
  },
  {
+  "kopfwechsel": 106,
+  "koepfe_benutzt": [
+   1,
+   3,
+   4
+  ],
+  "name": "ledleiste_profil60",
+  "drucker": "c5pro",
+  "drucker_name": "Flashforge Creator 5 Pro",
+  "datum": "2026-12-02",
+  "ordner": "2026-12-02_ledleiste_profil60_c5pro",
+  "gcode": "LED_Test_Profil_60.gcode",
+  "zeit": "1h 17m 8s",
+  "gramm": "1.78, 0.00, 6.87, 0.22",
+  "meter": "0.60 m, 0.00 m, 2.30 m, 0.07 m",
+  "duese": "220,220,220,215",
+  "bett": "55,55,55,55",
+  "schicht": "0.14",
+  "stufe": "Standard",
+  "infill": 15,
+  "duese_mm": "0.25",
+  "waende": 3,
+  "stuetzen": "aus",
+  "brim": "aus",
+  "gemischt": false,
+  "zusammen": true,
+  "slots": [
+   {
+    "slot": 1,
+    "material": "PLA",
+    "farbe": "weiss"
+   },
+   {
+    "slot": 2,
+    "material": "PLA",
+    "farbe": "leer"
+   },
+   {
+    "slot": 3,
+    "material": "PLA",
+    "farbe": "schwarz"
+   },
+   {
+    "slot": 4,
+    "material": "PLA",
+    "farbe": "bordeaux"
+   }
+  ],
+  "teile": [
+   {
+    "datei": "led_futter.stl",
+    "slot": 1
+   },
+   {
+    "datei": "led_profil.stl",
+    "slot": 3
+   },
+   {
+    "datei": "led_zopf.stl",
+    "slot": 4
+   }
+  ],
+  "quelle": "",
+  "teile_app": [
+   {
+    "datei": "led_futter.stl",
+    "slot": 1
+   },
+   {
+    "datei": "led_profil.stl",
+    "slot": 3
+   },
+   {
+    "datei": "led_zopf.stl",
+    "slot": 4
+   }
+  ],
+  "vorschau": "vorschau.png",
+  "bild_im_gcode": true,
+  "projekt": "LED_Test_Profil_60.3mf",
+  "gruppe": "ledleiste",
+  "gruppe_titel": "LED-Leiste Keltenzopf",
+  "nr": 1,
+  "titel": "Test: Profil 6 cm",
+  "datei": "LED_Test_Profil_60"
+ },
+ {
+  "kopfwechsel": 106,
+  "koepfe_benutzt": [
+   1,
+   3,
+   4
+  ],
+  "name": "ledleiste_profil240",
+  "drucker": "c5pro",
+  "drucker_name": "Flashforge Creator 5 Pro",
+  "datum": "2026-12-02",
+  "ordner": "2026-12-02_ledleiste_profil240_c5pro",
+  "gcode": "LED_Profil_240.gcode",
+  "zeit": "3h 22m 23s",
+  "gramm": "3.52, 0.00, 22.79, 0.65",
+  "meter": "1.18 m, 0.00 m, 7.64 m, 0.22 m",
+  "duese": "220,220,220,215",
+  "bett": "55,55,55,55",
+  "schicht": "0.14",
+  "stufe": "Standard",
+  "infill": 15,
+  "duese_mm": "0.25",
+  "waende": 3,
+  "stuetzen": "aus",
+  "brim": "aus",
+  "gemischt": false,
+  "zusammen": true,
+  "slots": [
+   {
+    "slot": 1,
+    "material": "PLA",
+    "farbe": "weiss"
+   },
+   {
+    "slot": 2,
+    "material": "PLA",
+    "farbe": "leer"
+   },
+   {
+    "slot": 3,
+    "material": "PLA",
+    "farbe": "schwarz"
+   },
+   {
+    "slot": 4,
+    "material": "PLA",
+    "farbe": "bordeaux"
+   }
+  ],
+  "teile": [
+   {
+    "datei": "led_futter.stl",
+    "slot": 1
+   },
+   {
+    "datei": "led_profil.stl",
+    "slot": 3
+   },
+   {
+    "datei": "led_zopf.stl",
+    "slot": 4
+   }
+  ],
+  "quelle": "",
+  "teile_app": [
+   {
+    "datei": "led_futter.stl",
+    "slot": 1
+   },
+   {
+    "datei": "led_profil.stl",
+    "slot": 3
+   },
+   {
+    "datei": "led_zopf.stl",
+    "slot": 4
+   }
+  ],
+  "vorschau": "vorschau.png",
+  "bild_im_gcode": true,
+  "projekt": "LED_Profil_240.3mf",
+  "gruppe": "ledleiste",
+  "gruppe_titel": "LED-Leiste Keltenzopf",
+  "nr": 3,
+  "titel": "Profil 24 cm",
+  "datei": "LED_Profil_240"
+ },
+ {
+  "kopfwechsel": 0,
+  "koepfe_benutzt": [
+   2
+  ],
+  "name": "ledleiste_diffusor60",
+  "drucker": "c5pro",
+  "drucker_name": "Flashforge Creator 5 Pro",
+  "datum": "2026-12-02",
+  "ordner": "2026-12-02_ledleiste_diffusor60_c5pro",
+  "gcode": "LED_Test_Diffusor_60.gcode",
+  "zeit": "7m 54s",
+  "gramm": "0.00, 1.25",
+  "meter": "0.00 m, 0.42 m",
+  "duese": "220,220",
+  "bett": "55,55",
+  "schicht": "0.12",
+  "stufe": "Standard",
+  "infill": 100,
+  "duese_mm": "0.25",
+  "waende": null,
+  "stuetzen": "aus",
+  "brim": "aus",
+  "gemischt": false,
+  "zusammen": false,
+  "slots": [
+   {
+    "slot": 1,
+    "material": "PLA",
+    "farbe": "leer"
+   },
+   {
+    "slot": 2,
+    "material": "PLA",
+    "farbe": "transparent"
+   }
+  ],
+  "teile": [
+   {
+    "datei": "led_diffusor.stl",
+    "slot": 2
+   }
+  ],
+  "quelle": "",
+  "teile_app": [
+   {
+    "datei": "led_diffusor.stl",
+    "slot": 2
+   }
+  ],
+  "vorschau": "vorschau.png",
+  "bild_im_gcode": true,
+  "projekt": "LED_Test_Diffusor_60.3mf",
+  "gruppe": "ledleiste",
+  "gruppe_titel": "LED-Leiste Keltenzopf",
+  "nr": 2,
+  "titel": "Test: Diffusor 6 cm",
+  "datei": "LED_Test_Diffusor_60"
+ },
+ {
+  "kopfwechsel": 0,
+  "koepfe_benutzt": [
+   2
+  ],
+  "name": "ledleiste_diffusor240",
+  "drucker": "c5pro",
+  "drucker_name": "Flashforge Creator 5 Pro",
+  "datum": "2026-12-02",
+  "ordner": "2026-12-02_ledleiste_diffusor240_c5pro",
+  "gcode": "LED_Diffusor_240.gcode",
+  "zeit": "28m 41s",
+  "gramm": "0.00, 4.94",
+  "meter": "0.00 m, 1.66 m",
+  "duese": "220,220",
+  "bett": "55,55",
+  "schicht": "0.12",
+  "stufe": "Standard",
+  "infill": 100,
+  "duese_mm": "0.25",
+  "waende": null,
+  "stuetzen": "aus",
+  "brim": "aus",
+  "gemischt": false,
+  "zusammen": false,
+  "slots": [
+   {
+    "slot": 1,
+    "material": "PLA",
+    "farbe": "leer"
+   },
+   {
+    "slot": 2,
+    "material": "PLA",
+    "farbe": "transparent"
+   }
+  ],
+  "teile": [
+   {
+    "datei": "led_diffusor.stl",
+    "slot": 2
+   }
+  ],
+  "quelle": "",
+  "teile_app": [
+   {
+    "datei": "led_diffusor.stl",
+    "slot": 2
+   }
+  ],
+  "vorschau": "vorschau.png",
+  "bild_im_gcode": true,
+  "projekt": "LED_Diffusor_240.3mf",
+  "gruppe": "ledleiste",
+  "gruppe_titel": "LED-Leiste Keltenzopf",
+  "nr": 4,
+  "titel": "Diffusor 24 cm",
+  "datei": "LED_Diffusor_240"
+ },
+ {
   "kopfwechsel": 340,
   "koepfe_benutzt": [
    2,

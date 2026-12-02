@@ -1,0 +1,59 @@
+{
+ "kopfwechsel": 0,
+ "koepfe_benutzt": [
+  2
+ ],
+ "name": "ledleiste_diffusor60",
+ "drucker": "c5pro",
+ "drucker_name": "Flashforge Creator 5 Pro",
+ "datum": "2026-12-02",
+ "ordner": "2026-12-02_ledleiste_diffusor60_c5pro",
+ "gcode": "LED_Test_Diffusor_60.gcode",
+ "zeit": "7m 54s",
+ "gramm": "0.00, 1.25",
+ "meter": "0.00 m, 0.42 m",
+ "duese": "220,220",
+ "bett": "55,55",
+ "schicht": "0.12",
+ "stufe": "Standard",
+ "infill": 100,
+ "duese_mm": "0.25",
+ "waende": null,
+ "stuetzen": "aus",
+ "brim": "aus",
+ "gemischt": false,
+ "zusammen": false,
+ "slots": [
+  {
+   "slot": 1,
+   "material": "PLA",
+   "farbe": "leer"
+  },
+  {
+   "slot": 2,
+   "material": "PLA",
+   "farbe": "transparent"
+  }
+ ],
+ "teile": [
+  {
+   "datei": "led_diffusor.stl",
+   "slot": 2
+  }
+ ],
+ "quelle": "",
+ "teile_app": [
+  {
+   "datei": "led_diffusor.stl",
+   "slot": 2
+  }
+ ],
+ "vorschau": "vorschau.png",
+ "bild_im_gcode": true,
+ "projekt": "LED_Test_Diffusor_60.3mf",
+ "gruppe": "ledleiste",
+ "gruppe_titel": "LED-Leiste Keltenzopf",
+ "nr": 2,
+ "titel": "Test: Diffusor 6 cm",
+ "datei": "LED_Test_Diffusor_60"
+}

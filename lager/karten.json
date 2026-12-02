@@ -229,6 +229,22 @@
     "Schecter",
     "240"
    ]
+  },
+  "ledleiste": {
+   "bereich": "deko",
+   "stand": "gerechnet",
+   "herkunft": "",
+   "schlagworte": [
+    "led",
+    "leiste",
+    "diffusor",
+    "keltenknoten",
+    "steckbar"
+   ],
+   "modell": [
+    "modelle/led_winkel.py",
+    "modelle/keltenzopf.py"
+   ]
   }
  }
 }

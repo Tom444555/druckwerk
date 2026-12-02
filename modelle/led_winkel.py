@@ -34,6 +34,7 @@ SCHRAUBE = 3.2   # Bohrung für Senkkopf 3 mm
 KOPF = 6.0       # Senkung
 ZOPF_P = 30.0    # Musterlänge Keltenzopf (240/30 = 8 -> läuft über die Steckstelle weiter)
 EINLAGE = 0.6    # Tiefe der Zopf-Einlage
+FUTTER = 0.5     # Stärke der weißen Innenhaut
 
 O = np.array([D / 2, D / 2])
 tv = np.array([-1, 1]) / S2      # entlang Diffusor (Boden -> Wand)
@@ -119,7 +120,15 @@ def schraubloch(y, lage):
         b = b.mirror((1, 0, 0))
     return b.translate((0, y, xm))
 
-def bauen(laenge, knoten=False):
+def futter_q(q):
+    """Weiße Innenhaut (Reflektor): Teil des Querschnitts bis FUTTER mm hinter den Flächen des Lichtkanals."""
+    kanal = Polygon([(T - 0.3, C - T + 0.3), (C - T + 0.3, T - 0.3), (D - 0.4, T - 0.3), (T - 0.3, D - 0.4)])
+    kanal = kanal.intersection(Polygon([(0, C - 0.3), (C - 0.3, 0), (60, 0), (0, 60)]))
+    f = q.intersection(kanal.buffer(FUTTER - 0.3, join_style=1)).intersection(Polygon([(0, 0), (D - 1.6, 0), (0, D - 1.6)]))
+    f = f.buffer(-0.05).buffer(0.05)
+    return max(getattr(f, 'geoms', [f]), key=lambda g: g.area).simplify(0.01)
+
+def bauen(laenge, knoten=False, futter=False):
     q = querschnitt()
     profil = prisma(q, 0, laenge)
     # Tasche am Anfang (y=0), Zapfen am Ende
@@ -144,19 +153,27 @@ def bauen(laenge, knoten=False):
         einlage = mf.Manifold.batch_boolean([cs(p.simplify(0.005)).extrude(EINLAGE) for p in polys if p.area > 0.5], mf.OpType.Add)
         profil = profil - einlage
         einlage = einlage ^ prisma(querschnitt(), 0, laenge)
+    haut = None
+    if futter:
+        haut = prisma(futter_q(q), 0, laenge) ^ profil
+        profil = profil - haut
     # Diffusor: flach liegend gedruckt (Breite W, Stärke DT), 0,3 mm kürzer als das Stück
     diff = mf.Manifold.cube((W, laenge - 0.3, DT)).translate((25, 0.15, 0))
-    return profil, diff, q, einlage
+    return profil, diff, q, einlage, haut
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--ziel', required=True)
     ap.add_argument('--laenge', type=float, default=240)
     ap.add_argument('--bild')
+    ap.add_argument('--futter', type=int, default=0, help='1 = weiße Innenhaut als eigenes Teil')
     ap.add_argument('--knoten', type=int, default=0, help='1 = Bodenseite ohne Löcher, mit Keltenzopf-Einlage')
     a = ap.parse_args()
     z = Path(a.ziel); z.mkdir(parents=True, exist_ok=True)
-    profil, diff, q, einlage = bauen(a.laenge, bool(a.knoten))
+    profil, diff, q, einlage, haut = bauen(a.laenge, bool(a.knoten), bool(a.futter))
+    if haut is not None:
+        th = to_tri(haut); th.export(z / 'led_futter.stl')
+        print(f'Innenhaut {th.extents.round(2)} mm, {th.volume:.0f} mm³, dicht={th.is_watertight}')
     tp, td = to_tri(profil), to_tri(diff)
     tp.export(z / 'led_profil.stl'); td.export(z / 'led_diffusor.stl')
     if einlage is not None:
