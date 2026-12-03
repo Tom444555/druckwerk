@@ -434,7 +434,9 @@ def main():
     scheiben = vereint2([kreis(6.0, 6).rotate(15).translate(tuple(m_)) for m_ in mech])
     deckelchen = poly([(-6.5, 7.2), (6.5, 7.2), (4.2, 32), (0, 37), (-4.2, 32)]).offset(-1.5, RUND).offset(1.5, RUND).translate((0.6, 0))
     k_rot = ko.offset(-p(KR), RUND, 2.0, SEG) - CS.square((300, 14.5)).translate((-150, 0)) - scheiben - deckelchen.offset(FUGE, RUND)
-    kg = [prisma(ko, -KOPF_DICKE, -HS), prisma(ko - ko.offset(-p(KR), RUND, 2.0, SEG) + (ko ^ CS.square((300, 14.5)).translate((-150, 0))) - deckelchen.offset(FUGE, RUND) - scheiben, -HS - 0.4, 0)]
+    kopf_rk = ko - ko.offset(-p(KR), RUND, 2.0, SEG) - deckelchen.offset(FUGE, RUND) - scheiben          # Tom 03.12.: Umrandung vorn am Kopf ist schwarz
+    kg = [prisma(ko, -KOPF_DICKE, -HS), prisma((ko ^ CS.square((300, 14.5)).translate((-150, 0))) - kopf_rk.offset(FUGE, RUND) - deckelchen.offset(FUGE, RUND) - scheiben, -HS - 0.4, 0)]
+    kopf_rand = prisma(kopf_rk, -HS - 0.4, 0)
     kd = []
     if D25 and a.wolken:
         Wk = wolken_rauschen(k_rot.offset(-p(0.3), RUND), 7, 0.42, 9.0)
@@ -459,7 +461,8 @@ def main():
     Z_H = ZFB + 1.0
     def kippen(k): return k.translate((0, -5.5, 0)).rotate((-KOPF_WINKEL, 0, 0)).translate((0, Y(0) + 5.5, Z_H))
     ueber = kippen(M.cube((300, 400, 80)).translate((-150, 5.5, -HS - 0.6)))                             # Übergang bleibt unter der Kopf-Deckschicht
-    grau += [kippen(vereint(kg)), M.batch_hull([M.hull_points(np.vstack([schnitt(-5.5), schnitt(6)])), kippen(wurzel)]) - ueber]
+    schwarz.append(kippen(kopf_rand))
+    grau += [kippen(vereint(kg) - kopf_rand), M.batch_hull([M.hull_points(np.vstack([schnitt(-5.5), schnitt(6)])), kippen(wurzel)]) - ueber]
     rot.append(kippen(vereint(kr))); schwarz.append(kippen(vereint(ks + ks_extra)))
     if kd: dunkel.append(kippen(vereint(kd)))
 
@@ -495,7 +498,7 @@ def main():
             bohr.append(kippen(M.cylinder(KOPF_DICKE + 30, RL, RL, 14).translate((hq[0], hq[1], -KOPF_DICKE - 18))))
     bohr = vereint(bohr + kreuze)
     rot_k, schwarz_k, weiss_k = vereint(rot), vereint(schwarz) - zylinder(RSCH, f0 - 3 * ri3, f0 + 9.5 * ri3, 14), vereint(weiss)
-    grau.append(schaft_k - prisma(CS.square((900, 1200)).translate((-450, -100)), -50, z_slab))
+    schwarz.append(schaft_k - prisma(CS.square((900, 1200)).translate((-450, -100)), -50, z_slab))   # Tom 03.12.: Wahlschalter ganz schwarz
     grau_k = vereint([kern - vereint(schneider)] + grau)
     if D25 and a.kante > 0: schwarz_k = schwarz_k - (rand_k ^ vereint(grau))            # Seitenband weicht dem Hals (grau hat dort Vorrang)
     koerper = {"grau": grau_k, "rot": rot_k, "schwarz": schwarz_k, "weiss": weiss_k}

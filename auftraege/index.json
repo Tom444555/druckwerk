@@ -1,6 +1,6 @@
 [
  {
-  "kopfwechsel": 275,
+  "kopfwechsel": 260,
   "koepfe_benutzt": [
    1,
    2,
@@ -13,9 +13,9 @@
   "datum": "2026-12-03",
   "ordner": "2026-12-03_schecter240_c5pro",
   "gcode": "Schecter_240_komplett.gcode",
-  "zeit": "8h 35m 38s",
-  "gramm": "23.28, 1.03, 10.40, 4.42",
-  "meter": "7.81 m, 0.34 m, 3.49 m, 1.48 m",
+  "zeit": "8h 30m 37s",
+  "gramm": "22.97, 1.00, 10.37, 4.42",
+  "meter": "7.70 m, 0.34 m, 3.48 m, 1.48 m",
   "duese": "220,215,220,215",
   "bett": "55,60,55,55",
   "schicht": "0.08",
