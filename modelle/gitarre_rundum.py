@@ -167,9 +167,12 @@ def main():
     ap.add_argument("--breite", type=float, default=320.0, help="größte Korpusbreite in echten mm")
     ap.add_argument("--kante", type=float, default=0.0, help="Rundung der Decken-Kante in echten mm (Tom 24.11.: wie bei der Strat, nur kleiner – 5 nimmt die scharfe Kante weg; 0 = alte schmale Kante 0,30 im Druckmaß). Rot läuft bis in die Rundung, Schwarz sitzt als schmales Band an der Seite (Rundung von Rot nach Schwarz).")
     ap.add_argument("--buchse", default="voll", help="klein = Buchse an der Zarge nur als flache Linse mit silbernem Punkt (für Anhänger)")
+    ap.add_argument("--dicke", type=float, default=44.5, help="Korpusdicke in echten mm (Tom 03.12.: 44,5 wirkt im Druck zu klobig → 38)")
     ap.add_argument("--bauch", type=int, default=1, help="Bauch-Ausfräsung auf der Rückseite (braucht Stützen)")
     ap.add_argument("--pruef", action="store_true"); ap.add_argument("--ziel", default=str(HIER)); ap.add_argument("--name", default="gitarre_rundum")
     a = ap.parse_args()
+    global T_B, ZF, ZFB
+    T_B = a.dicke; ZF = T_B + 9.0; ZFB = ZF - 6.0                                      # Hals sitzt auf der Decke → wandert mit
     D = json.load(open(HIER / "gitarre_rundum_daten.json"))
     # Quermaß des Korpus: aus dem Bild 316 mm, Maßblatt 320 mm, Vergleichs-CAD einer T-Form 324 mm → auf 320 mm gestellt (Hals und Mittelteile bleiben)
     QX = a.breite / 316.0
@@ -545,7 +548,7 @@ def main():
         lang = (KOPF_DICKE + 12.6) * f; steig = (WR_H - WR_V) / lang                   # Lochlänge im Druck und Kegelsteigung
         r0 = WR_H + 0.05 + steig * 0.6                                                  # 0,05 Übermaß: der Wirbel sitzt fest, bevor das Rad am Gehäuse anliegt
         RR = min(3.2, ABST - r0 - 0.2) if KLEIN else 3.2                                # Rändelrad: klein so groß, dass es am Stift des Nachbarn vorbeigeht
-        KH = max(2.6, 13.0 * F0) if KLEIN else 5.0; QL = 0.25 if KLEIN else 0.38        # Höhe des Saitenstifts über der Kopfplatte, Radius Querloch
+        KH = max(2.6, 13.0 * F0); QL = 0.25 if KLEIN else 0.38   # Höhe des Saitenstifts über der Kopfplatte (Tom 03.12.: 5 mm war viel zu hoch), Radius Querloch
         def wirbel_bau(tief):
             zahn = np.array([[(RR - (0.28 if j % 2 else 0)) * math.cos(j * math.pi / 30), (RR - (0.28 if j % 2 else 0)) * math.sin(j * math.pi / 30)] for j in range(60)])
             rad = CS([zahn], NZ).extrude(2.6) + M.cylinder(0.5, min(2.6, RR - 0.3), r0 + 0.25, 40).translate((0, 0, 2.59))

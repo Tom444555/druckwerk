@@ -22,6 +22,8 @@
 
 **LED-Leiste Zubehör (02.12. 22:45, 0,4-Düse, nichts gedruckt):** `led_winkel.py --teil aussenecke|clip|kappen --duese 0.4`. Außenecke 90° als Gehrung (Arme 60 ab Wandkante, Wand innen; gewölbt ginge nur mit ~55 mm Abstand zur Mauerkante → Streifen an Außenecken schneiden und mit 4-adrigem Kabel überbrücken), 52 min + Diffusor-Trapeze 5 min. Wandclip (Platte 2 mm hinter dem Wandschenkel → Leiste 2 mm vor der Wand, Auflage 0,65 unter der Unterkante, Rastlippe über der Oberkanten-Fase, Senkloch 3 mm verdeckt; stehend gedruckt): 10 Stück 31 min, Passung nur gerechnet, Rastung ungetestet. Endkappen-Set (Anfang mit Zapfen 4 mm, Ende mit Tasche 11 mm, je mit/ohne Kabelloch; Rahmenlinien schließen als U): 21 min.
 
+**Schecter 240 nach erstem Druck (03.12.):** Tom: Druck passt, aber zu dick und Saitenstifte viel zu hoch → `gitarre_rundum.py --dicke 38` (neu, Standard bleibt 44,5; Hals wandert mit: ZF/ZFB aus T_B) und Stifthöhe `KH = max(2.6, 13·F0)` auch im Groß-Modus (240: 3,2 statt 5 mm). Neu gerechnet als `2026-12-03_schecter240_c5pro` (`--wie` vom alten, Teile +62/+8, Wirbel an alte Stelle): 8 h 36, 39 g. Breite von oben stimmt mit dem Original (0,33). Nichts davon gedruckt.
+
 **Als Nächstes:** Toms Druck der Schecter 240 (Fotos: Buchse, Wirbel, Silber-Details) · Bordeaux-Spule trocknen · Testpaket Temperatur-Turm je Spule + 0,08 vs. 0,12 am Buddha-Kopf · Strom: Shelly Plug S Gen3 empfohlen, Abfrage über `bruecke.py` einbauen, sobald Tom ihn hat · Brücke am Mac weiter ungetestet.
 
 ## STAND 28.11.–29.11.2026 (Verlauf, abgelöst)

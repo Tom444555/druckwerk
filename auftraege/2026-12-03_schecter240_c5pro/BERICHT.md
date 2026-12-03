@@ -2,8 +2,8 @@
 
 **Drucker:** Flashforge Creator 5 Pro  
 **Datei für USB:** `Schecter_240_komplett.gcode`  
-**Druckzeit (geschätzt):** 9h 29m 44s  
-**Filament:** 25.79, 1.04, 11.42, 4.66 g (8.65 m, 0.35 m, 3.83 m, 1.56 m)  
+**Druckzeit (geschätzt):** 8h 35m 38s  
+**Filament:** 23.28, 1.03, 10.40, 4.42 g (7.81 m, 0.34 m, 3.49 m, 1.48 m)  
 
 
 ## Spulen / Köpfe einlegen
@@ -33,13 +33,13 @@
 
 ## Teile
 
-- `schecter240_grau.stl` → Slot 1 (PLA)
-- `schecter240_weiss.stl` → Slot 2 (PLA-SILK)
-- `schecter240_schwarz.stl` → Slot 3 (PLA)
-- `schecter240_rot.stl` → Slot 4 (PLA)
-- `schecter240_wirbel_platte.stl` → Slot 3 (PLA)
+- `b_grau.stl` → Slot 1 (PLA)
+- `b_weiss.stl` → Slot 2 (PLA-SILK)
+- `b_schwarz.stl` → Slot 3 (PLA)
+- `b_rot.stl` → Slot 4 (PLA)
+- `b_wirbel.stl` → Slot 3 (PLA)
 
-Kopfwechsel in der .gcode: 295, benutzte Köpfe: 1, 2, 3, 4
+Kopfwechsel in der .gcode: 275, benutzte Köpfe: 1, 2, 3, 4
 
 ## Am Drucker
 

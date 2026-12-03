@@ -1,5 +1,109 @@
 [
  {
+  "kopfwechsel": 275,
+  "koepfe_benutzt": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "name": "schecter240",
+  "drucker": "c5pro",
+  "drucker_name": "Flashforge Creator 5 Pro",
+  "datum": "2026-12-03",
+  "ordner": "2026-12-03_schecter240_c5pro",
+  "gcode": "Schecter_240_komplett.gcode",
+  "zeit": "8h 35m 38s",
+  "gramm": "23.28, 1.03, 10.40, 4.42",
+  "meter": "7.81 m, 0.34 m, 3.49 m, 1.48 m",
+  "duese": "220,215,220,215",
+  "bett": "55,60,55,55",
+  "schicht": "0.08",
+  "stufe": "Standard",
+  "infill": 15,
+  "duese_mm": "0.25",
+  "waende": null,
+  "stuetzen": "aus",
+  "brim": "auto",
+  "gemischt": true,
+  "zusammen": true,
+  "slots": [
+   {
+    "slot": 1,
+    "material": "PLA",
+    "farbe": "grau"
+   },
+   {
+    "slot": 2,
+    "material": "PLA-SILK",
+    "farbe": "silber"
+   },
+   {
+    "slot": 3,
+    "material": "PLA",
+    "farbe": "schwarz"
+   },
+   {
+    "slot": 4,
+    "material": "PLA",
+    "farbe": "bordeaux"
+   }
+  ],
+  "teile": [
+   {
+    "datei": "b_grau.stl",
+    "slot": 1
+   },
+   {
+    "datei": "b_weiss.stl",
+    "slot": 2
+   },
+   {
+    "datei": "b_schwarz.stl",
+    "slot": 3
+   },
+   {
+    "datei": "b_rot.stl",
+    "slot": 4
+   },
+   {
+    "datei": "b_wirbel.stl",
+    "slot": 3
+   }
+  ],
+  "quelle": "",
+  "teile_app": [
+   {
+    "datei": "b_grau.app.stl",
+    "slot": 1
+   },
+   {
+    "datei": "b_weiss.stl",
+    "slot": 2
+   },
+   {
+    "datei": "b_schwarz.app.stl",
+    "slot": 3
+   },
+   {
+    "datei": "b_rot.app.stl",
+    "slot": 4
+   },
+   {
+    "datei": "b_wirbel.stl",
+    "slot": 3
+   }
+  ],
+  "vorschau": "vorschau.png",
+  "bild_im_gcode": true,
+  "projekt": "Schecter_240_komplett.3mf",
+  "gruppe": "schecter240",
+  "gruppe_titel": "Schecter 240 mm",
+  "nr": 1,
+  "titel": "Gitarre + Wirbel (ein Druck)",
+  "datei": "Schecter_240_komplett"
+ },
+ {
   "kopfwechsel": 295,
   "koepfe_benutzt": [
    1,
