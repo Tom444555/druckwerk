@@ -168,6 +168,17 @@ details.fein>summary::-webkit-details-marker{display:none}details.fein>summary::
 // Druckwerk-Brücke: Adresse merken (Link #bruecke=… von der Brücken-Seite) oder von Hand eintragen
 const brMerk = () => { try { const m = location.hash.match(/^#bruecke=(.+)$/); if (m) { const u = decodeURIComponent(m[1]); if (/^http:\/\/[\w.\-]+(:\d+)?\/?$/.test(u)) { localStorage.setItem("druckwerk_bruecke", u); alert("Brücke gemerkt: " + u); } history.replaceState(null, "", "#projekte"); } } catch (e) {} };
 brMerk(); addEventListener("hashchange", brMerk);
+// Strom je Druck: die Brücke misst mit der Shelly-Steckdose und schickt das Ergebnis per Link #strom=ordner|Wh|ct|Ende|Dauer
+const stMerk = () => { try { const m = location.hash.match(/^#strom=(.+)$/); if (!m) return; const [o, wh, ct, t, dauer] = decodeURIComponent(m[1]).split("|");
+  if (/^[\w.\-]+$/.test(o) && [wh, ct, t, dauer].every(x => isFinite(+x) && +x >= 0)) { const S = JSON.parse(localStorage.getItem("druckwerk_strom") || "{}");
+    S[o] = (S[o] || []).filter(e => e.t !== +t).concat({wh: +wh, ct: +ct, t: +t, dauer: +dauer}).sort((a, b) => a.t - b.t).slice(-20);
+    localStorage.setItem("druckwerk_strom", JSON.stringify(S)); history.replaceState(null, "", "#auftrag:" + o); dispatchEvent(new HashChangeEvent("hashchange")); }
+  else history.replaceState(null, "", "#projekte"); } catch (e) {} };
+stMerk(); addEventListener("hashchange", stMerk);
+const stromKarte = o => { let L = []; try { L = (JSON.parse(localStorage.getItem("druckwerk_strom") || "{}")[o] || []); } catch (e) {} if (!L.length) return "";
+  const z = (n, k) => n.toLocaleString("de-DE", {minimumFractionDigits: k, maximumFractionDigits: k}), d = s => { s = Math.round(s / 60); return s >= 60 ? Math.floor(s / 60) + " h " + (s % 60) + " min" : s + " min"; };
+  return `<h2>Strom gemessen</h2><div class="card">${L.slice().reverse().map(e => `<div class="row"><div class="grow">${new Date(e.t * 1000).toLocaleDateString("de-DE")}<div class="small">${d(e.dauer)} · ${z(e.wh / 1000, e.wh < 1000 ? 3 : 2)} kWh</div></div><span class="val">${z(e.ct / 100, 2)} €</span></div>`).join("")}</div>
+  <p class="hint">Gemessen mit der Shelly-Steckdose über die Druckwerk-Brücke (ganzer Drucker samt Aufheizen).</p>`; };
 // Köpfe per Link setzen (Claude schickt ihn im Chat): #koepfe=1:PLA:grau,2:PLA:bordeaux,3:PLA:schwarz,4:PLA:weiss → „Mein Lager“ auf diesem Gerät
 const kpMerk = () => { try { const m = location.hash.match(/^#koepfe=(.+)$/); if (!m) return;
   const W = decodeURIComponent(m[1]).split(",").map(x => x.split(":")).filter(x => x.length === 3 && /^[1-4]$/.test(x[0]) && /^[\w .\-äöüÄÖÜß]{1,24}$/.test(x[1]) && /^[\w .\-äöüÄÖÜß#]{1,24}$/.test(x[2]))
@@ -363,6 +374,7 @@ function detail(ordner){
     <div class="stat"><span class="small">Filament</span><b>${dez(summeGramm(a))} g</b></div>
     <div class="stat"><span class="small">Schicht (mm)</span><b>${esc(String(a.schicht).replace(".", ","))}</b></div>
   </div>
+  ${stromKarte(a.ordner)}
   <h2>Drucker</h2>
   <div class="card"><div class="row"><div class="grow">${esc(a.drucker_name)}<div class="small">erstellt am ${deDatum(a.datum)}</div></div>
     ${druckerKurz(a)}</div></div>

@@ -71,6 +71,13 @@ Alte `_kobrax`-Aufträge laufen nicht auf dem Creator 5 Pro – bei Bedarf aus d
   **Auf GitHub gefunden (25.11., nicht eingebaut, nicht ausprobiert):** `Parallel-7/FlashForgeWebUI` (fertige Web-Oberfläche für Mac/Raspberry Pi/Docker, Creator 5 „neu“, vom Autor der API-Doku; jetzt auf GitLab) – Alternative fürs reine Überwachen/Steuern, falls ein Dauer-Rechner da ist;
   `varavut/FlashforgeCreator5WebUI` (kleines Python-Dashboard, gleiche Bauart wie unsere Brücke); `GhsVilela/FF-3MF-Converter` (wandelt Orca/Bambu-3MF in Flash-Studio-Projekte für den Creator 5 – **bei Gelegenheit mit `fs_3mf.py` vergleichen**); `ben0551/orca-flashforge-c5` (Senden aus OrcaSlicer);
   `ghzserg/zmod`, OpenCreator (fremde Firmware – nicht ohne Toms ausdrücklichen Wunsch). Immer-an-Lösung: dieselbe `bruecke.py` läuft auch auf einem Raspberry Pi. Von unterwegs geht nichts (bewusst: Platte muss ohnehin leer sein).
+- **Strom je Druck (seit 04.12.2026, in `werkzeug/bruecke.py` – nur gegen nachgestellte Steckdose geprüft, bei Tom UNGETESTET):** Shelly-Steckdose mit Messung vor dem Drucker (Tom hat einen „Shelly Plug S“; Gen2/Gen3 über
+  `http://<ip>/rpc/Switch.GetStatus?id=0` → `apower` W, `aenergy.total` Wh; alter Plug S Gen1 über `/meter/0` → `total` in Watt-Minuten; Bauart erkennt die Brücke an `/shelly`). Die Brücke liest den Zählerstand am Anfang und am Ende
+  (Differenz = Wh, × Preis = Kosten; nichts wird aufsummiert, ein Neustart der Brücke mitten im Druck schadet nicht). Ist der Drucker eingerichtet, beginnt/endet die Messung von selbst (`waechter()`, alle 15 s, Ende erst nach zwei Ruhe-Meldungen,
+  Pause zählt als Druck); sonst Knöpfe „Messung starten / beenden“ auf der Brücken-Seite (Karte „Strom“). Einrichten dort: Adresse der Steckdose + Strompreis ct/kWh (`shelly`, `preis` in `~/.druckwerk/drucker.json`; ohne Preis rechnet sie mit 35 ct als Annahme).
+  Ergebnisse in `~/.druckwerk/strom.json` (nie im Lager). Passt der Dateiname zu einem Auftrag im Lager, zeigt die Zeile „In die App“: Link `#strom=<ordner>|<Wh>|<ct>|<Ende>|<Dauer s>` → App merkt es in `druckwerk_strom` und zeigt im Auftrag „Strom gemessen“.
+  Prüfen: `python3 werkzeug/bruecke_stromtest.py [--bild x.png]`. Grenzen: schläft der Mac, endet die Messung erst beim Aufwachen (Leerlauf des Druckers zählt dann mit → `caffeinate -i python3 bruecke.py`); Steckdose mit Passwort geht nicht;
+  Zustands-Namen des echten Druckers (`RUHT`) unbestätigt. Shelly-Steckdose hält 12 A / 2500 W – reicht für den Creator 5 Pro; nie über die Steckdose mitten im Druck ausschalten.
 - **Mac ↔ Flash Studio (seit 18.11.2026):** Am Rechner (nicht iPhone/iPad) zeigt die Projektseite „Direkt in Flash Studio öffnen“ und das Teil den Knopf „In Flash Studio öffnen“:
   Link `orcaslicer://open?file=<Adresse der .3mf auf Pages, URL-kodiert>` (`projekte.js → studioLink`). Das Schema steht in der Info.plist des öffentlichen Flash-Studio-Quelltexts
   (FlashForge/Orca-Flashforge: `orcaslicer`, `orcasliceropen`, `bambustudioopen`); Flash Studio braucht einen Download-Ordner in den Einstellungen. **Auf Toms Mac ungetestet**
@@ -86,7 +93,7 @@ Alte `_kobrax`-Aufträge laufen nicht auf dem Creator 5 Pro – bei Bedarf aus d
 - Jede Ansicht hat eine Adresse (`#projekte`, `#projekt:<gruppe>`, `#auftrag:<ordner>`, `#werkstatt:…`, `#kiweg:<schritt>`); Zurück/Vor funktionieren.
 - **Sicherung** (`sicherung.js`): alle `druckwerk_*`-Schlüssel + IndexedDB (eigene Modelle, Tagebuch-Fotos) als eine Datei; `druckwerk_gesichert` = Datum.
 - **Offline/PWA**: `manifest.webmanifest`, `symbol-*.png`, `sw.js` (immer zuerst Netz, Zwischenspeicher nur ohne Netz; .gcode/STL nie).
-  **Bei jeder Änderung an App-Dateien `CACHE` in `sw.js` hochzählen** (Stand `druckwerk-v34`) und neue Dateien dort eintragen.
+  **Bei jeder Änderung an App-Dateien `CACHE` in `sw.js` hochzählen** (Stand `druckwerk-v35`) und neue Dateien dort eintragen.
 - „Aus dem Lager hinzufügen“ heißt in der App jetzt „Weitere Aufträge von Claude“. Überall „Kopf 1–4“, nie „Spule“; Werkstatt-Slicen sendet `c5pro`.
 - Aufträge sind wie die Ideen im Looper **pro Gerät gespeichert** (localStorage `druckwerk_meine`): neue Besucher
   sehen eine leere Liste. Tom speichert einen Auftrag über den Link `https://tom444555.github.io/druckwerk/#hinzu=<ordner>`

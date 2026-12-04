@@ -11,6 +11,12 @@ http://<Drucker> im Heimnetz reden. Dieses Programm darf es.
 Schnittstelle des Druckers: HTTP auf Port 8898 (Beschreibung: Parallel-7/flashforge-api-docs).
 Zugangsdaten liegen NUR auf diesem Rechner in ~/.druckwerk/drucker.json – nie im Lager.
 Stand 25.11.2026: nur gegen einen nachgestellten Drucker geprüft, am echten Gerät ungetestet.
+
+Strom je Druck (seit 04.12.2026): eine Shelly-Steckdose mit Messung (Plug S Gen3, auch Plus Plug S und der
+alte Plug S) vor dem Drucker. Die Brücke liest den Zähler der Steckdose am Anfang und am Ende eines Drucks und
+rechnet kWh und Kosten aus. Mit eingerichtetem Drucker startet und beendet sie die Messung von selbst, sonst
+über die Knöpfe „Messung starten / beenden“. Ergebnisse: ~/.druckwerk/strom.json. Nur gegen eine nachgestellte
+Steckdose geprüft.
 """
 import argparse, http.client, json, os, re, socket, sys, tempfile, threading, time, urllib.parse, urllib.request, uuid, webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -24,6 +30,12 @@ PAGES = os.environ.get("DRUCKWERK_PAGES", "https://tom444555.github.io/druckwerk
 LAGER = {"t": 0, "liste": []}
 NETZ = {"an": False, "port": 8787}
 LAUF = {}      # id -> {stufe, anteil, text, fertig, fehler, name}
+STROM_DATEI = ORDNER / "strom.json"
+STROM = {"jetzt": None, "fehler": "", "gen": {}, "ruhe": 0}     # letzter Messwert der Steckdose
+SPERRE = threading.RLock()
+TAKT = float(os.environ.get("DRUCKWERK_TAKT", 15))             # Sekunden zwischen zwei Abfragen
+PREIS = 35.0                                                   # ct/kWh, solange Tom keinen eigenen Preis einträgt
+RUHT = re.compile(r"ready|idle|completed|cancel|error|^$", re.I)
 
 
 def lade():
@@ -96,6 +108,154 @@ def adressen():
     except OSError:
         pass
     return aus
+
+
+# ---------------------------------------------------------------- Strom (Shelly-Steckdose)
+def shelly_hole(ip, pfad):
+    with urllib.request.urlopen(f"http://{ip}{pfad}", timeout=4) as a:
+        return json.loads(a.read())
+
+
+def shelly():
+    """Aktuelle Leistung (W) und Zählerstand (Wh) der Steckdose. Gen2/Gen3 über RPC, alter Plug S über /meter/0."""
+    ip = lade().get("shelly", "")
+    if not ip:
+        return None
+    if ip not in STROM["gen"]:
+        STROM["gen"][ip] = int(shelly_hole(ip, "/shelly").get("gen") or 1)
+    if STROM["gen"][ip] >= 2:
+        d = shelly_hole(ip, "/rpc/Switch.GetStatus?id=0")
+        if "aenergy" not in d:
+            raise RuntimeError("Diese Steckdose misst keinen Strom.")
+        return {"w": float(d.get("apower") or 0), "wh": float(d["aenergy"].get("total") or 0), "an": bool(d.get("output", True)), "t": time.time()}
+    d = shelly_hole(ip, "/meter/0")                              # Gen1: total in Watt-Minuten
+    return {"w": float(d.get("power") or 0), "wh": float(d.get("total") or 0) / 60, "an": True, "t": time.time()}
+
+
+def strom_lade():
+    try:
+        d = json.loads(STROM_DATEI.read_text())
+    except Exception:
+        d = {}
+    d.setdefault("drucke", [])
+    d.setdefault("laufend", None)
+    return d
+
+
+def strom_merke(d):
+    ORDNER.mkdir(parents=True, exist_ok=True)
+    STROM_DATEI.write_text(json.dumps(d, indent=1))
+
+
+def preis():
+    try:
+        return float(lade().get("preis") or PREIS)
+    except (TypeError, ValueError):
+        return PREIS
+
+
+def passend(name):
+    """Sucht zur Druckdatei den Auftrag im Lager (für Titel und den Link in die App)."""
+    try:
+        return next((x for x in lager() if x["gcode"] == name or x["gcode"].rsplit(".", 1)[0] == name.rsplit(".", 1)[0]), None)
+    except Exception:
+        return None
+
+
+def strom_start(name, art, ordner=""):
+    with SPERRE:
+        m = shelly()
+        if not m:
+            raise RuntimeError("Die Steckdose ist noch nicht eingerichtet.")
+        d = strom_lade()
+        if d["laufend"]:
+            raise RuntimeError("Es läuft schon eine Messung.")
+        a = next((x for x in lager_still() if x["ordner"] == ordner), None) if ordner else passend(name)
+        d["laufend"] = {"id": uuid.uuid4().hex[:8], "name": name or (a["titel"] if a else "Druck"), "titel": a["titel"] if a else "",
+                        "ordner": a["ordner"] if a else "", "start": time.time(), "wh0": m["wh"], "max_w": m["w"], "art": art}
+        strom_merke(d)
+        return d["laufend"]
+
+
+def lager_still():
+    try:
+        return lager()
+    except Exception:
+        return []
+
+
+def strom_ende(grund=""):
+    with SPERRE:
+        d = strom_lade()
+        l = d["laufend"]
+        if not l:
+            raise RuntimeError("Es läuft keine Messung.")
+        m = shelly()
+        wh = m["wh"] - l["wh0"]
+        e = {k: l[k] for k in ("id", "name", "titel", "ordner", "start", "art")}
+        e.update(ende=time.time(), wh=round(max(wh, 0), 1), max_w=round(max(l["max_w"], m["w"])), preis=preis(), grund=grund)
+        e["ct"] = round(e["wh"] / 1000 * e["preis"], 1)
+        if wh < 0:
+            e["unsicher"] = "Der Zähler der Steckdose wurde während des Drucks zurückgesetzt."
+        d["drucke"].insert(0, e)
+        d["drucke"] = d["drucke"][:300]
+        d["laufend"] = None
+        strom_merke(d)
+        return e
+
+
+def strom_stand():
+    c = lade()
+    if not c.get("shelly"):
+        return {"ok": False, "leer": True, "text": "Noch keine Steckdose eingerichtet – unten „Einrichten“ ausfüllen.", "preis": preis()}
+    d = strom_lade()
+    m, l = STROM["jetzt"], d["laufend"]
+    a = {"ok": bool(m) and not STROM["fehler"], "text": STROM["fehler"], "jetzt": m, "preis": preis(), "preis_fest": bool(c.get("preis")),
+         "drucker": bool(c.get("ip")), "drucke": d["drucke"][:40], "laufend": None}
+    if l:
+        wh = max((m["wh"] if m else l["wh0"]) - l["wh0"], 0)
+        a["laufend"] = dict(l, wh=round(wh, 1), ct=round(wh / 1000 * preis(), 1))
+    return a
+
+
+def waechter():
+    """Fragt Steckdose und Drucker regelmäßig ab; beginnt und beendet die Messung mit dem Druck."""
+    while True:
+        try:
+            c = lade()
+            if c.get("shelly"):
+                try:
+                    m = shelly()
+                    STROM.update(jetzt=m, fehler="")
+                except Exception as e:
+                    m = None
+                    STROM["gen"].pop(c["shelly"], None)
+                    STROM["fehler"] = f"Steckdose nicht erreichbar ({e})."
+                with SPERRE:
+                    d = strom_lade()
+                    l = d["laufend"]
+                    if l and m and m["w"] > l.get("max_w", 0):
+                        l["max_w"] = m["w"]
+                        strom_merke(d)
+                if m and c.get("ip"):
+                    try:
+                        s = status()
+                    except Exception:
+                        s = None                                  # Drucker aus oder nicht erreichbar: nichts ändern
+                    if s and s.get("ok"):
+                        druckt = bool(s["datei"]) and not RUHT.search(s["zustand"] or "")
+                        if druckt:
+                            STROM["ruhe"] = 0
+                            if not l:
+                                strom_start(s["datei"], "auto")
+                        elif l and l["art"] == "auto":
+                            STROM["ruhe"] += 1
+                            if STROM["ruhe"] >= 2:                # zweimal hintereinander fertig gemeldet
+                                strom_ende(s["zustand"] or "")
+                                STROM["ruhe"] = 0
+        except Exception:
+            pass
+        time.sleep(TAKT)
 
 
 FEHLER = {-2: "Der Drucker lehnt ab: „Nur LAN“-Modus am Drucker einschalten (Netzwerk-Einstellungen).",
@@ -217,6 +377,9 @@ button.z{background:#e5e5ea;color:#1c1c1e}button.r{background:#ff3b30}button:dis
 <button id="aDruck" disabled>Jetzt drucken</button></div></div>
 <div class="k"><h2>Drucker</h2><div id="sText">…</div><div class="b"><i id="sBalken"></i></div><div class="t" id="sTemp"></div>
 <div id="sKnopf" hidden><button class="z" data-a="pause">Pause</button><button class="z" data-a="continue">Weiter</button><button class="r" data-a="cancel">Abbrechen</button></div></div>
+<div class="k"><h2>Strom</h2><div id="wText">…</div><div id="wLauf" class="h"></div>
+<div id="wHand"><button class="z" id="wStart">Messung starten</button><button class="z" id="wEnde" hidden>Messung beenden</button></div>
+<div id="wListe"></div><div id="wSumme" class="h"></div></div>
 <div class="k"><h2>Kamera</h2><button class="z" id="kAn" style="margin-top:0">Kamera zeigen</button><img id="kBild" hidden style="width:100%;border-radius:10px;margin-top:8px" alt=""></div>
 <div class="k"><h2>Aus dem Lager</h2><input type="text" id="lSuch" placeholder="Suchen …"><div id="lager" class="h">…</div></div>
 <div class="k"><h2>Auf dem Drucker</h2><div id="liste" class="h">…</div></div>
@@ -225,7 +388,11 @@ button.z{background:#e5e5ea;color:#1c1c1e}button.r{background:#ff3b30}button:dis
 <label>Adresse des Druckers (IP)</label><input type="text" id="eIp" placeholder="192.168.178.50">
 <label>Seriennummer</label><input type="text" id="eSn"><label>Check Code</label><input type="text" id="eCc">
 <button id="eOk">Speichern und prüfen</button><div id="eText" class="h"></div>
-<p class="h">Alle drei stehen am Drucker in den Netzwerk-Einstellungen. Sie bleiben nur auf diesem Rechner.</p></details>
+<p class="h">Alle drei stehen am Drucker in den Netzwerk-Einstellungen. Sie bleiben nur auf diesem Rechner.</p>
+<label>Adresse der Shelly-Steckdose (IP)</label><input type="text" id="eSh" placeholder="192.168.178.60">
+<label>Strompreis in Cent je kWh</label><input type="text" id="ePr" inputmode="decimal" placeholder="35">
+<button id="eShOk">Steckdose speichern und prüfen</button><div id="eShText" class="h"></div>
+<p class="h">Die Adresse steht in der Shelly-App beim Gerät unter Einstellungen → Geräteinformationen. Am Router eine feste Adresse vergeben, sonst ändert sie sich.</p></details>
 </main><script>
 const $=i=>document.getElementById(i),P=new URLSearchParams(location.search);
 const ruf=(p,d)=>fetch(p,{method:d?"POST":"GET",headers:{"Content-Type":"application/json"},body:d?JSON.stringify(d):undefined}).then(r=>r.json());
@@ -267,7 +434,31 @@ document.querySelectorAll("#sKnopf button").forEach(b=>b.onclick=async()=>{if(b.
 $("eOk").onclick=async()=>{const a=await ruf("/api/einrichten",{ip:$("eIp").value.trim(),serial:$("eSn").value.trim(),check:$("eCc").value.trim()});
  $("eText").textContent=a.text;$("eText").className="h "+(a.ok?"g":"f");stand();liste()};
 ruf("/api/einrichtung").then(e=>{$("eIp").value=e.ip||"";$("eSn").value=e.serial||"";if(!e.ip)$("ein").open=true});
-stand();liste();setInterval(stand,4000);
+const kwh=w=>(w/1000).toLocaleString("de-DE",{minimumFractionDigits:w<1000?3:2,maximumFractionDigits:w<1000?3:2})+" kWh";
+const eur=c=>(c/100).toLocaleString("de-DE",{minimumFractionDigits:2,maximumFractionDigits:2})+" €";
+const tag=t=>new Date(t*1000).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
+async function strom(){try{const s=await ruf("/api/strom");const w=$("wText"),z=$("wListe");
+ if(s.leer){w.textContent=s.text;$("wHand").hidden=true;return}
+ $("wHand").hidden=false;
+ if(!s.ok||!s.jetzt){w.innerHTML='<span class="f"></span>';w.firstChild.textContent=s.text||"Steckdose antwortet noch nicht."}
+ else w.textContent="Jetzt "+Math.round(s.jetzt.w)+" W"+(s.jetzt.an?"":" · Steckdose ist aus")+" · "+String(s.preis).replace(".",",")+" ct/kWh"+(s.preis_fest?"":" (angenommen – unter „Einrichten“ ändern)");
+ const l=s.laufend;$("wStart").hidden=!!l;$("wEnde").hidden=!l;
+ $("wLauf").textContent=l?"Messung läuft: "+(l.titel||l.name)+" · seit "+zeit(Date.now()/1000-l.start)+" · "+kwh(l.wh)+" · "+eur(l.ct)+(l.art=="auto"?" · endet von selbst mit dem Druck":"")
+  :(s.drucker?"Beginnt von selbst, sobald der Drucker druckt.":"Ohne eingerichteten Drucker: Messung von Hand starten und beenden.");
+ z.textContent="";let sw=0,sc=0;s.drucke.forEach(d=>{sw+=d.wh;sc+=d.ct;const e=document.createElement("div");e.className="z2";e.style.cursor="default";
+  const t=document.createElement("div");t.style.flex="1";const b=document.createElement("b");b.textContent=(d.titel||d.name)+" · "+eur(d.ct);
+  t.append(b,document.createTextNode(tag(d.start)+" · "+zeit(d.ende-d.start)+" · "+kwh(d.wh)+" · höchstens "+d.max_w+" W"+(d.unsicher?" · unsicher: "+d.unsicher:"")));e.append(t);
+  if(d.ordner){const a=document.createElement("a");a.textContent="In die App";a.className="h";a.target="_blank";a.rel="noopener";
+   a.href="https://tom444555.github.io/druckwerk/#strom="+encodeURIComponent([d.ordner,d.wh,d.ct,Math.round(d.ende),Math.round(d.ende-d.start)].join("|"));e.append(a)}
+  const x=document.createElement("button");x.className="z";x.textContent="✕";x.style.cssText="margin:0;padding:4px 9px";x.onclick=async()=>{if(confirm("Diese Messung löschen?")){await ruf("/api/strom/loeschen",{id:d.id});strom()}};e.append(x);z.append(e)});
+ $("wSumme").textContent=s.drucke.length?s.drucke.length+" Drucke zusammen: "+kwh(sw)+" · "+eur(sc):"";
+}catch(e){$("wText").textContent="Brücke antwortet nicht."}}
+$("wStart").onclick=async()=>{const n=prompt("Was wird gedruckt?",$("aName").textContent||"");if(n===null)return;const a=await ruf("/api/strom/start",{name:n.trim(),ordner});if(!a.ok)alert(a.text);strom()};
+$("wEnde").onclick=async()=>{const a=await ruf("/api/strom/ende",{});if(!a.ok)alert(a.text);strom()};
+$("eShOk").onclick=async()=>{const a=await ruf("/api/strom/einrichten",{shelly:$("eSh").value.trim(),preis:$("ePr").value.trim()});
+ $("eShText").textContent=a.text;$("eShText").className="h "+(a.ok?"g":"f");strom()};
+ruf("/api/einrichtung").then(e=>{$("eSh").value=e.shelly||"";$("ePr").value=e.preis||""});
+stand();liste();strom();setInterval(stand,4000);setInterval(strom,5000);
 </script></html>"""
 
 
@@ -299,7 +490,10 @@ class Anfrage(BaseHTTPRequestHandler):
                 return self.antwort(SEITE, art="text/html")
             if u.path == "/api/einrichtung":
                 c = lade()
-                return self.antwort({"ip": c.get("ip", ""), "serial": c.get("serial", ""), "check": bool(c.get("check"))})
+                return self.antwort({"ip": c.get("ip", ""), "serial": c.get("serial", ""), "check": bool(c.get("check")),
+                                     "shelly": c.get("shelly", ""), "preis": str(c.get("preis") or "").replace(".", ",")})
+            if u.path == "/api/strom":
+                return self.antwort(strom_stand())
             if u.path == "/api/status":
                 if not lade().get("ip"):
                     return self.antwort({"ok": False, "leer": True, "text": "Noch nicht eingerichtet – unten „Einrichten“ ausfüllen."})
@@ -334,6 +528,43 @@ class Anfrage(BaseHTTPRequestHandler):
                 merke(c)
                 s = status()
                 return self.antwort({"ok": s["ok"], "text": f"Verbunden mit {s['name']} (Firmware {s['firmware']})." if s["ok"] else s["text"]})
+            if p == "/api/strom/einrichten":
+                ip = re.sub(r"^https?://|/.*$", "", d.get("shelly", "").strip())
+                if ip and not re.fullmatch(r"[\w.\-]+(:\d+)?", ip):
+                    return self.antwort({"ok": False, "text": "Das ist keine Adresse (Beispiel: 192.168.178.60)."})
+                try:
+                    pr = float(str(d.get("preis") or "0").replace(",", "."))
+                except ValueError:
+                    return self.antwort({"ok": False, "text": "Strompreis bitte als Zahl in Cent, z. B. 34,5."})
+                if pr and not 1 <= pr <= 200:
+                    return self.antwort({"ok": False, "text": "Strompreis in Cent je kWh angeben (z. B. 34,5)."})
+                c = lade()
+                c.update(shelly=ip, preis=pr or None)
+                merke(c)
+                STROM.update(jetzt=None, fehler="")
+                if not ip:
+                    return self.antwort({"ok": True, "text": "Steckdose entfernt."})
+                try:
+                    m = shelly()
+                    STROM["jetzt"] = m
+                    return self.antwort({"ok": True, "text": f"Steckdose gefunden: gerade {m['w']:.0f} W, Zähler {m['wh'] / 1000:.2f} kWh."})
+                except Exception as e:
+                    STROM["gen"].pop(ip, None)
+                    return self.antwort({"ok": False, "text": f"Steckdose nicht erreichbar ({e}). Adresse und WLAN prüfen."})
+            if p in ("/api/strom/start", "/api/strom/ende", "/api/strom/loeschen"):
+                try:
+                    if p.endswith("start"):
+                        strom_start(str(d.get("name", ""))[:80], "hand", str(d.get("ordner", "")))
+                    elif p.endswith("ende"):
+                        strom_ende("von Hand")
+                    else:
+                        with SPERRE:
+                            s = strom_lade()
+                            s["drucke"] = [x for x in s["drucke"] if x.get("id") != d.get("id")]
+                            strom_merke(s)
+                    return self.antwort({"ok": True})
+                except Exception as e:
+                    return self.antwort({"ok": False, "text": str(e)})
             if p == "/api/hochladen":
                 if not lade().get("ip"):
                     return self.antwort({"ok": False, "text": "Erst den Drucker einrichten."})
@@ -375,6 +606,7 @@ def main():
         print(f"  iPad / iPhone im selben WLAN: {x}")
     if not a.netz:
         print("  Nur an diesem Rechner. Für iPad und iPhone mit --netz starten.")
+    threading.Thread(target=waechter, daemon=True).start()
     if not a.still:
         threading.Timer(0.6, lambda: webbrowser.open(f"http://localhost:{a.port}")).start()
     try:
