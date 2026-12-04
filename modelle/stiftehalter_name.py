@@ -26,7 +26,9 @@ ap.add_argument('--tiefe', type=float, default=0.6)        # Einlage-Tiefe
 ap.add_argument('--laenge', type=float, default=55.0)      # Länge des Schriftzugs
 ap.add_argument('--rand', type=float, default=0.25)        # Fenster-Aufmaß beim Wegnehmen der Lamellen
 ap.add_argument('--seite', default='bogen', choices=['bogen', 'lang'])   # bogen = Bogenfeld vorn · lang = hohe Seite, Fenster rundum geschlossen
-ap.add_argument('--fenster', type=float, default=22.0)     # Wunschbreite des Fensters (lang); rastet auf die Lamellen-Lücken
+ap.add_argument('--fenster', type=float, default=0)        # Wunschbreite des Fensters (lang); rastet auf die Lamellen-Lücken (0 = 22 hoch / 38 quer)
+ap.add_argument('--lage', default='hoch', choices=['hoch', 'quer'])     # Schrift gedreht (liest nach oben) oder waagerecht (wenige Schichten mit Kopfwechsel)
+ap.add_argument('--weite', type=float, default=0.0)        # Hülle um so viele mm je Seite weiten (Spiel zum Einsatz; Original ~0,12)
 A = ap.parse_args(); os.makedirs(A.ziel, exist_ok=True)
 
 def M(t): return m3.Manifold(m3.Mesh(np.asarray(t.vertices, np.float32), np.asarray(t.faces, np.uint32)))
@@ -45,6 +47,9 @@ def prisma(g, y0, y1):
     return m3.Manifold.batch_boolean(ms, m3.OpType.Add) if len(ms) > 1 else ms[0]
 
 ein, hue = lade(A.einsatz), trimesh.load(A.huelle, force='mesh')   # Hülle unverändert laden (83 sich berührende Körper)
+if A.weite:                                                           # gleichmäßig um die Mitte vergrößern (Bodenwinkel bleibt)
+    fk = 1 + 2 * A.weite / ein.extents[1]; mi = (hue.bounds[0] + hue.bounds[1]) / 2
+    hue.apply_translation(-mi); hue.apply_scale(fk); hue.apply_translation(mi); print(f'Hülle × {fk:.4f} (+{A.weite} mm je Seite)')
 
 # --- Bodenebene (größte nach unten zeigende Fläche) → Druckrichtung „oben“ ----------------------------------------
 n = ein.face_normals; ar = ein.area_faces; unten = n[:, 2] < -0.5
@@ -82,31 +87,40 @@ if A.seite == 'lang':
     lm = min(luecke, key=lambda v: abs(v - ym))
     xx = np.arange(hue.bounds[0][0] - 1, hue.bounds[0][0] + 16, 0.02); xo = xx[np.argmax(hue.contains(np.c_[xx, np.full_like(xx, lm), np.full_like(xx, zm)]))]
     paare = [(u, o) for u in luecke for o in luecke if o > u and abs((u + o) / 2 - ym) < 0.6]
-    yu, yo = min(paare, key=lambda q: abs((q[1] - q[0]) - A.fenster)); bw = yo - yu; yc = (yu + yo) / 2
+    wunsch = A.fenster or (22.0 if A.lage == 'hoch' else 38.0)
+    yu, yo = min(paare, key=lambda q: abs((q[1] - q[0]) - wunsch)); bw = yo - yu; yc = (yu + yo) / 2
     print(f'Einsatz-Wand {wand:.2f} mm → Einlage {tiefe:.2f} · Hüllen-Wand außen x {xo:.2f}, Rippen bis {hue.bounds[0][0]:.2f} · Fenster {bw:.2f} breit (y {yu:.2f}…{yo:.2f}), nimmt {sum(yu < v < yo for v in rippen)} Rippen')
-    # Schrift (gedreht) und Fenster (Langloch) in (r, z), r = −y
+    # Schrift und Fenster (Langloch) in (r, z), r = −y
     tp = TextPath((0, 0), A.name, size=10, prop=FontProperties(fname=A.font))
     ps = sorted([Polygon(p) for p in tp.to_polygons() if len(p) > 3], key=lambda q: -q.area); aus = []
     for q in ps:
         for i, o in enumerate(aus):
             if o.contains(q): aus[i] = o.difference(q); break
         else: aus.append(q)
-    g = unary_union(aus); b0 = g.bounds; f = A.laenge / (b0[2] - b0[0])
-    g = affinity.rotate(affinity.scale(g, f, f, origin=(0, 0)), 90, origin=(0, 0)); b0 = g.bounds
-    schrift2 = affinity.translate(g, -yc - (b0[0] + b0[2]) / 2, zm - (b0[1] + b0[3]) / 2)
-    hl = A.laenge / 2 + 6.5 - bw / 2
-    W = LineString([(-yc, zm - hl), (-yc, zm + hl)]).buffer(bw / 2, 48)
-    assert W.buffer(-2.5).contains(schrift2), 'Schrift passt nicht ins Fenster'
-    print(f'Fenster {bw:.1f} × {2*hl+bw:.1f} mm, Mitte z {zm:.1f} · Schrift {schrift2.bounds[2]-schrift2.bounds[0]:.1f} × {A.laenge:.1f}')
+    g = unary_union(aus); b0 = g.bounds
+    if A.lage == 'hoch':
+        f = A.laenge / (b0[2] - b0[0]); g = affinity.rotate(affinity.scale(g, f, f, origin=(0, 0)), 90, origin=(0, 0))
+        hl = A.laenge / 2 + 6.5 - bw / 2; W = LineString([(-yc, zm - hl), (-yc, zm + hl)]).buffer(bw / 2, 48)
+    else:
+        lg = min(A.laenge, bw - 5.5); f = lg / (b0[2] - b0[0]); g = affinity.scale(g, f, f, origin=(0, 0))
+        hh = (g.bounds[3] - g.bounds[1]) / 2 + 3.8; W = box(-yc - bw / 2, zm - hh, -yc + bw / 2, zm + hh).buffer(-2.5).buffer(2.5, 16)   # Rechteck mit kleinen Ecken: alle Rippen enden auf gleicher Höhe
+        eb = ein.section(plane_origin=[0, 0, zm], plane_normal=[0, 0, 1]).vertices; eb = eb[eb[:, 0] < xw + 0.1][:, 1]
+        assert eb.min() + 1.0 < -yc - lg / 2 and -yc + lg / 2 < eb.max() - 1.0, 'Schrift länger als die ebene Wand des Einsatzes'
+    b0 = g.bounds; schrift2 = affinity.translate(g, -yc - (b0[0] + b0[2]) / 2, zm - (b0[1] + b0[3]) / 2)
+    assert W.buffer(-2.0).contains(schrift2), 'Schrift passt nicht ins Fenster'
+    wb = W.bounds; sb = schrift2.bounds
+    print(f'Fenster {wb[2]-wb[0]:.1f} × {wb[3]-wb[1]:.1f} mm, Mitte z {zm:.1f} · Schrift {sb[2]-sb[0]:.1f} × {sb[3]-sb[1]:.1f} mm')
     einsatz = M(ein) - prisma_x(schrift2.buffer(0.02), xw - 0.5, xw + tiefe)
     schrift = prisma_x(schrift2, xw, xw + tiefe)
     # Hülle: Wand als Langloch öffnen, Rippen im Fenster weg, darüber und darunter 45° (Trichter)
     xa = hue.bounds[0][0] - 2; tief = xo - xa
-    gerade = prisma_x(W, xe[0] + 0.02, xa)
-    rahmen = prisma_x(box(-yo, zm - hl - bw, -yu, zm + hl + bw), xo + 0.01, xa)
+    gerade = prisma_x(W, xe[0] + 0.02, xo - 0.01) if A.lage == 'quer' else prisma_x(W, xe[0] + 0.02, xa)
     def scher(sgn):
         return prisma_x(W, xo, xa).transform(np.array([[1, 0, 0, 0], [0, 1, 0, 0], [-sgn, 0, 1, sgn * xo]], np.float64))
-    trichter = (scher(1) + scher(-1) + prisma_x(box(-yo, zm - hl, -yu, zm + hl), xo, xa)) ^ prisma_x(box(-yo, zm - hl - bw / 2 - tief - 1, -yu, zm + hl + bw / 2 + tief + 1), xo + 0.01, xa)
+    WT = W
+    if A.lage == 'quer': W, WT = box(*wb), W                           # Trichter aus dem vollen Rechteck, Wandöffnung mit runden Ecken
+    kern = box(wb[0], wb[1] + bw / 2, wb[2], wb[3] - bw / 2) if A.lage == 'hoch' else box(*wb)
+    trichter = (scher(1) + scher(-1) + prisma_x(W.union(kern), xo, xa)) ^ prisma_x(box(wb[0], wb[1] - tief - 1, wb[2], wb[3] + tief + 1), xo + 0.01, xa)
     huelle = M(hue) - (gerade + trichter)
 else:
     # --- Bogenfeld: vorderste ebene Fläche des Einsatzes (kleinstes y) ------------------------------------------------
@@ -158,7 +172,8 @@ R[:3, :3] = [[c, 0, -s], [0, 1, 0], [s, 0, c]]
 teile = {'einsatz': T(einsatz), 'schrift': T(schrift), 'huelle': T(huelle)}
 for t in teile.values(): t.apply_transform(R)
 lo = np.min([t.bounds[0] for t in teile.values()], axis=0); hi = np.max([t.bounds[1] for t in teile.values()], axis=0)
-for t in teile.values(): t.apply_translation([128 - (lo[0] + hi[0]) / 2, 128 - (lo[1] + hi[1]) / 2, -lo[2]])
+ze = min(teile['einsatz'].bounds[0][2], teile['schrift'].bounds[0][2])        # Einsatz und Hülle sind getrennte Drucke: jedes für sich aufs Bett
+for nme, t in teile.items(): t.apply_translation([128 - (lo[0] + hi[0]) / 2, 128 - (lo[1] + hi[1]) / 2, -(teile['huelle'].bounds[0][2] if nme == 'huelle' else ze)])
 for nme, t in teile.items():
     t.export(f'{A.ziel}/{nme}.stl')
     print(f'{nme:8s} dicht {t.is_watertight}  Körper {t.body_count:3d}  Vol {t.volume/1000:6.1f} cm³  Maß {np.round(t.extents,1)}  z ab {t.bounds[0][2]:.2f}')
