@@ -11,6 +11,7 @@ Aufbau als Radiusfeld r(θ, z) auf einem regelmäßigen Raster (stehend gedruckt
 füllt nur echte Überhänge). Zwei Körper: Futter (Wand + Boden + Grund) und Strang (alles über dem Grund).
 
   python3 modelle/stiftehalter_knoten.py --ziel /tmp/sh [--bild /tmp/sh/v.png] [--raster 0.22]
+  mit Namen (Fußring schreibt ihn in einem Zug, bisher nur „Hannah“ gesetzt): … --name Hannah --hoehe 102
 """
 import argparse, math
 from pathlib import Path
@@ -25,7 +26,9 @@ P0 = dict(hoehe=96.0, r0=40.0, rt=36.5, zt=42.0,        # Becher: Höhe, Fußrad
           fuss=0.3, saum=0.9,                            # Abstand Strang–Sockel, Futter-Saum über den Buchten
           sockel_h=1.2, sockel_r=1.8, sockel_t=1.8,      # Sockelwulst am Fuß (gehört zum Futter): gerade Höhe, Rundung darüber, Ausladung
           wand=2.0, boden=2.4, wurzel=0.5, haut=0.15, kern=0.65,   # Futterwand, Boden, Strangkern greift so tief ins Futter, Grenze Strang/Futter über dem Grund, Mindeststärke des Strangs (druckbar)
-          winkel=50.0)                                   # zulässiger Überhang
+          winkel=50.0,                                   # zulässiger Überhang
+          name='', s_xh=7.0, s_asc=1.6, s_breite=1.9, s_relief=1.3, s_z=3.2, s_winkel=270.0, s_neigung=0.18)
+          # Name (bisher nur „Hannah“ gesetzt): Mittelhöhe der Kleinbuchstaben, Oberlänge (× Mittelhöhe), Kordelbreite, Relief, Grundlinie über dem Bett, Lage (270° = vorn, −Y), Neigung
 
 
 def radius(z, p):
@@ -39,7 +42,10 @@ def strang(p, ds=0.06):
     assert math.gcd(L, B) == 1, 'Züge und Buchten müssen teilerfremd sein (sonst mehrere Stränge)'
     rref = float(radius(p['hoehe'] / 2, p)); U = 2 * math.pi * rref; P = U * L / B; hp = P / 2
     w, rho = p['breite'], p['bogen']
-    zmin = p['sockel_h'] + p['sockel_r'] + w / 2 + p['fuss']; zmax = p['hoehe'] - p['saum'] - w / 2
+    zmin = p['sockel_h'] + p['sockel_r'] + w / 2 + p['fuss']
+    if p['name']:                                         # Schriftband am Fuß: der Knoten beginnt über den Oberlängen
+        zmin = p['s_z'] + p['s_asc'] * p['s_xh'] + p['s_breite'] / 2 + 0.9 + w / 2
+    zmax = p['hoehe'] - p['saum'] - w / 2
     Ar, zm = (zmax - zmin) / 2, (zmax + zmin) / 2
     A = Ar
     for _ in range(40):                                   # Spitze der ungerundeten Welle so, dass die gerundete genau zmax erreicht
@@ -63,6 +69,58 @@ def strang(p, ds=0.06):
     lev = np.where(xi > L - 1, sig * (-1.0) ** L * np.cos(np.pi * (xi - (L - 1)) / 2), lev)
     lev = np.where(xi < 1, sig_v * (-1.0) ** L * np.cos(np.pi * (xi + 1) / 2), lev)
     return dict(u=s % U, z=z, t=t, lev=lev, typ=(~steigt).astype(int), s=s, U=U, P=P, rref=rref, ds=ds, alpha=math.degrees(al))
+
+
+def _cr(P, n=16):
+    """Glatte Kurve durch die Punkte (zentripetaler Catmull-Rom-Spline)."""
+    P = np.asarray(P, float); Q = np.vstack([2 * P[0] - P[1], P, 2 * P[-1] - P[-2]]); out = []
+    for i in range(1, len(Q) - 2):
+        p0, p1, p2, p3 = Q[i - 1], Q[i], Q[i + 1], Q[i + 2]
+        t0 = 0.0; t1 = t0 + np.linalg.norm(p1 - p0) ** 0.5; t2 = t1 + np.linalg.norm(p2 - p1) ** 0.5; t3 = t2 + np.linalg.norm(p3 - p2) ** 0.5
+        t = np.linspace(t1, t2, n, endpoint=False)[:, None]
+        A1 = (t1 - t) / (t1 - t0) * p0 + (t - t0) / (t1 - t0) * p1; A2 = (t2 - t) / (t2 - t1) * p1 + (t - t1) / (t2 - t1) * p2; A3 = (t3 - t) / (t3 - t2) * p2 + (t - t2) / (t3 - t2) * p3
+        B1 = (t2 - t) / (t2 - t0) * A1 + (t - t0) / (t2 - t0) * A2; B2 = (t3 - t) / (t3 - t1) * A2 + (t - t1) / (t3 - t1) * A3
+        out.append((t2 - t) / (t2 - t1) * B1 + (t - t1) / (t2 - t1) * B2)
+    return np.vstack(out + [P[-1:]])
+
+
+def zuege_hannah(asc):
+    """„Hannah“ als EIN durchgehender Zug (eigene Schreibschrift, Mittelhöhe = 1, Grundlinie y = 0): die Linie kommt links vom
+    Fußring, schreibt den Namen und läuft rechts wieder in den Ring. Liste von Linienzügen; Rücken und Wiederholungen decken sich."""
+    def bogen(x):                                          # n-Bogen ab Stamm x, Breite 0,68, bis zum rechten Stammfuß
+        return [(x, 0.42), (x + 0.05, 0.76), (x + 0.23, 0.985), (x + 0.45, 0.95), (x + 0.64, 0.72), (x + 0.68, 0.45), (x + 0.68, 0.28)]
+    def hoch(x, xn, y=1.0):                                # vom Stammfuß x unten herum und schräg hinauf zum nächsten Stamm xn
+        return [(x + 0.04, 0.10), (x + 0.17, 0.0), (x + 0.37, 0.07), (x + 0.57, 0.40), (xn - 0.05, y - 0.15), (xn, y)]
+    def flach(x, xn):                                      # vom Stammfuß x auf die Grundlinie und flach bis xn
+        return [(x + 0.035, 0.11), (x + 0.14, 0.015), (x + 0.35, 0.0), (xn, 0.0)]
+    def oval(cx):
+        t = np.linspace(0, 2 * np.pi, 49); return np.c_[cx + 0.39 * np.cos(t), 0.5 + 0.5 * np.sin(t)]
+    z = [_cr([(-2.2, 0), (-0.40, 0.0), (-0.15, 0.035), (-0.03, 0.16), (0.0, 0.40), (0.0, 0.7)]), np.array([(0.0, 0.7), (0.0, asc)]),      # Ring → linker H-Stamm
+         _cr([(0.0, 0.96), (0.28, 1.02), (0.57, 0.92), (0.85, 0.98)]),                                                                      # H-Querstrich
+         np.array([(0.85, asc), (0.85, 0.6)]), _cr([(0.85, 0.6), (0.85, 0.28)] + flach(0.85, 1.78)),                                        # rechter H-Stamm → a
+         oval(1.78), _cr([(2.17, 1.0), (2.17, 0.6), (2.17, 0.28)] + hoch(2.17, 2.97)),                                                      # a → n
+         np.array([(2.97, 1.0), (2.97, 0.0)]), _cr(bogen(2.97) + hoch(3.65, 4.45)),                                                         # n → n
+         np.array([(4.45, 1.0), (4.45, 0.0)]), _cr(bogen(4.45) + flach(5.13, 6.06)),                                                        # n → a
+         oval(6.06), _cr([(6.45, 1.0), (6.45, 0.6), (6.45, 0.28)] + hoch(6.45, 7.23)),                                                      # a → h
+         np.array([(7.23, asc), (7.23, 0.0)]), _cr(bogen(7.23) + flach(7.91, 9.4))]                                                         # h → Ring
+    return z, (-2.2, 9.4), 4.17
+
+
+def schrift(p, U, k):
+    """Abtastpunkte (u, z) der Namenskordel samt Fußring; k staucht u so, dass die Buchstaben am Fuß in echter Größe stehen."""
+    assert p['name'] == 'Hannah', 'bisher ist nur „Hannah“ als Schriftzug gesetzt'
+    zg, (xa, xe), xm = zuege_hannah(p['s_asc']); xh, sn = p['s_xh'], p['s_neigung']; uc = U * p['s_winkel'] / 360
+    def ab(P_):
+        P_ = np.asarray(P_, float); return np.c_[uc + (P_[:, 0] + sn * P_[:, 1] - xm - sn * 0.5) * xh * k, p['s_z'] + P_[:, 1] * xh]
+    teile = [ab(z_) for z_ in zg]
+    ua, ue = ab([(xa, 0)])[0, 0], ab([(xe, 0)])[0, 0]
+    teile.append(np.c_[np.linspace(ue, ua + U, 400), np.full(400, p['s_z'])])            # Fußring außen herum
+    out = []
+    for t_ in teile:                                                                     # dicht nachtasten (0,05 mm)
+        d_ = np.r_[0, np.cumsum(np.linalg.norm(np.diff(t_, axis=0), axis=1))]; n_ = max(2, int(d_[-1] / 0.05))
+        s_ = np.linspace(0, d_[-1], n_); out.append(np.c_[np.interp(s_, d_, t_[:, 0]), np.interp(s_, d_, t_[:, 1])])
+    q = np.vstack(out); q[:, 0] %= U
+    return q, teile
 
 
 def profil(q, w, n):
@@ -102,13 +160,17 @@ def feld(p, raster):
         weg = echt & (np.abs(an['q']) < w / 2 + p['fuge']) & (an['lev'] > me['lev'])
         hs.append(np.where(me['ok'] & ~weg, h, 0.0))
     h = np.maximum(*hs).reshape(nth, nz)
+    if p['name']:                                          # Namenskordel + Fußring (gleiche Farbe wie der Strang)
+        qs, _ = schrift(p, U, S['rref'] / float(radius(p['s_z'] + p['s_xh'], p)))
+        d_, _ = cKDTree(np.vstack([qs + [kk * U, 0] for kk in (-1, 0, 1)])).query(pts, distance_upper_bound=p['s_breite'])
+        h = np.maximum(h, (p['s_relief'] * np.sqrt(np.clip(1 - (np.where(np.isfinite(d_), d_, 1e3) / (p['s_breite'] / 2)) ** 2, 0, None))).reshape(nth, nz))
     dmin = np.minimum(np.abs(a['q']), np.abs(b['q'])).reshape(nth, nz)
     # Kronenrand: obere Hüllkurve des Strangs + Saum, Täler leicht gerundet
     band = dmin <= w / 2 + p['saum']
     roh = np.array([z[np.where(band[i])[0].max()] if band[i].any() else 0 for i in range(nth)])
     ztop = np.maximum(roh, gaussian_filter1d(roh, 1.0 / raster, mode='wrap'))
     x_ = np.clip((z - p['sockel_h']) / p['sockel_r'], 0, 1)
-    Rz = radius(z, p) + p['sockel_t'] * np.sqrt(1 - x_ * x_); r = Rz[None, :] + h   # Grund = Becher + Sockelwulst
+    Rz = radius(z, p) + (0 if p['name'] else p['sockel_t']) * np.sqrt(1 - x_ * x_); r = Rz[None, :] + h   # Grund = Becher + Sockelwulst (mit Namen: Fußring statt Wulst)
     sch = math.tan(math.radians(p['winkel'])) * raster; kk = max(1, int(round(sch / (U / nth))))
     for j in range(nz - 2, -1, -1):                        # stützfrei: jede Schicht trägt die nächste (seitlich und radial um sch versetzt)
         r[:, j] = np.maximum(r[:, j], minimum_filter1d(r[:, j + 1], 2 * kk + 1, mode='wrap') - sch)
@@ -201,7 +263,10 @@ def main():
           f"Stranglänge {p['zuege'] * S['U'] / math.cos(math.radians(S['alpha'])) / 1000:.2f} m")
     futter, st = koerper(F, p)
     tf, ts = tri(futter), tri(st)
-    if a.bild:
+    if a.bild and p['name']:                                                            # Name steht vorn (−Y)
+        bild([dict(fu=tf, st=ts, text='Stiftehalter „Endlosknoten“ mit Namen', kamera=((120, -300, 232), (0, 0, 55)), stifte=True),
+              dict(fu=tf, st=ts, text='Fuß von vorn: die Kordel schreibt den Namen', kamera=((0, -232, 34), (0, -39, 17)))], a.bild)
+    elif a.bild:
         bild([dict(fu=tf, st=ts, text='Stiftehalter „Endlosknoten“', kamera=((200, -232, 240), (0, 0, 52)), stifte=True),
               dict(fu=tf, st=ts, text='von der Seite', kamera=((330, -70, 62), (0, 0, 47)))], a.bild)
     for t_ in (tf, ts): t_.apply_translation((128, 128, 0))                               # Bett-Koordinaten (für druck.py --zusammen)

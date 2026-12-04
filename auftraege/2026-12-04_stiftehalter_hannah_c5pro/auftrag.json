@@ -1,0 +1,75 @@
+{
+ "kopfwechsel": 494,
+ "koepfe_benutzt": [
+  3,
+  4
+ ],
+ "name": "stiftehalter_hannah",
+ "drucker": "c5pro",
+ "drucker_name": "Flashforge Creator 5 Pro",
+ "datum": "2026-12-04",
+ "ordner": "2026-12-04_stiftehalter_hannah_c5pro",
+ "gcode": "Stiftehalter_Hannah_Duese_04.gcode",
+ "zeit": "9h 39m 22s",
+ "gramm": "0.00, 0.00, 46.98, 74.58",
+ "meter": "0.00 m, 0.00 m, 15.75 m, 25.01 m",
+ "duese": "210,210,210,215",
+ "bett": "60,60,60,60",
+ "schicht": "0.20",
+ "stufe": "Standard",
+ "infill": 15,
+ "duese_mm": "0.4",
+ "waende": 3,
+ "stuetzen": "aus",
+ "brim": "aus",
+ "gemischt": false,
+ "zusammen": true,
+ "slots": [
+  {
+   "slot": 1,
+   "material": "PLA",
+   "farbe": "leer"
+  },
+  {
+   "slot": 2,
+   "material": "PLA",
+   "farbe": "leer"
+  },
+  {
+   "slot": 3,
+   "material": "PLA",
+   "farbe": "schwarz"
+  },
+  {
+   "slot": 4,
+   "material": "PLA",
+   "farbe": "bordeaux"
+  }
+ ],
+ "teile": [
+  {
+   "datei": "stiftehalter_futter.stl",
+   "slot": 4
+  },
+  {
+   "datei": "stiftehalter_strang.stl",
+   "slot": 3
+  }
+ ],
+ "quelle": "",
+ "teile_app": [
+  {
+   "datei": "stiftehalter_futter.app.stl",
+   "slot": 4
+  },
+  {
+   "datei": "stiftehalter_strang.app.stl",
+   "slot": 3
+  }
+ ],
+ "vorschau": "vorschau.png",
+ "bild_im_gcode": true,
+ "projekt": "Stiftehalter_Hannah_Duese_04.3mf",
+ "titel": "Stiftehalter Hannah",
+ "datei": "Stiftehalter_Hannah_Duese_04"
+}

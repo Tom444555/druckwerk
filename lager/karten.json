@@ -245,6 +245,21 @@
     "modelle/led_winkel.py",
     "modelle/keltenzopf.py"
    ]
+  },
+  "stiftehalter_hannah": {
+   "bereich": "deko",
+   "stand": "gerechnet",
+   "herkunft": "",
+   "schlagworte": [
+    "stiftehalter",
+    "schreibtisch",
+    "keltenknoten",
+    "name",
+    "geschenk"
+   ],
+   "modell": [
+    "modelle/stiftehalter_knoten.py"
+   ]
   }
  }
 }

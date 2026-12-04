@@ -41,6 +41,8 @@ kurz eintragen, was die Idee getragen hat, was Tom geändert haben wollte und we
   Der Gedanke kehrt wieder: die Umkehr-Buchten des Strangs sind der Kronenrand, das Futter innen ist die zweite Farbe (außen schwarz, innen bordeaux wie Schecter und Leiste).
 - Vier Varianten nebeneinander gerechnet (5 × 7, 7 × 10 mit drei und zwei Kordeln, 9 × 13): wenige Züge = lange, ruhige Schwünge; 12 × 17 wirkte wie ein Korb aus kurzen Stücken.
   Der untere Strang muss vor der Kreuzung sichtbar abtauchen, sonst sieht er abgehackt aus.
+- Runde 2, „der Name Hannah müsste noch integriert werden“: kein Schild und kein Aufdruck – der Gedanke „Linie“ trägt auch den Namen: eine einzelne Kordel läuft als
+  Fußring um den Becher und schreibt vorn „Hannah“ in einem Zug (eigene Schreibschrift, Linie kommt aus dem Ring und läuft wieder hinein). Erst in 2D auf Lesbarkeit prüfen, dann ins Relief.
 - Liegen geblieben: durchbrochen ohne Futter (echter Korb) · Kordeln mit Tau-Drehung (0,25-mm-Düse) · einfarbig in Marble „wie aus Stein gehauen“ ·
   derselbe Knoten flach als Rosette im Boden · passende Ablageschale im gleichen Knoten.
 
