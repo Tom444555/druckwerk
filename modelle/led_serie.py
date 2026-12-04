@@ -42,6 +42,12 @@ DIFF = ['--farben', 'leer,transparent', '--infill', '100', '--stuetzen', 'aus', 
 D04 = DIFF + ['--schicht', '0.20', '--brim', 'aus']
 
 
+NP = int(__import__('os').environ.get('LED_NP', 4))            # Profile je volle Platte (5 gehen auch, sparen aber keine Platte; 6 scheitern, siehe TURM)
+
+# Versuch 04.12.2026 (Toms Frage „da ist noch Platz“): Orca schiebt die Teile an den linken Rand und lässt den Wischturm bei x 165 stehen.
+# 5 Profile (160 mm) gehen, 6 (183–193 mm) geben Code -101 – auch mit --extra wipe_tower_x=222. 21 Bahnen brauchen bei 4 wie bei 5 je Platte fünf Drucke.
+TURM = []
+
 def plan():
     f = ROOT / 'modelle' / 'led_plan.json'
     return json.loads(f.read_text()) if f.exists() else {'a': 30.0, 'passstuecke': {}, 'stueck_240': 4, 'platten': {'voll': 1, 'rest_240': 0, 'diffusor6': 1}}
@@ -77,17 +83,18 @@ def test25():
     slice_('ledleiste_diffusor60', 21, 'Test 0,25: Diffusor 6 cm', 'LED_Test_Diffusor_60', [f'{TMP}/t25/led_diffusor.stl:PLA:2'], *DIFF, '--duese', '0.25', '--schicht', '0.12', '--brim', 'aus')
 
 
-RAST = 33.0      # Abstand der Profile auf der Platte (28 mm breit + 5 mm Gasse)
+RAST = float(__import__('os').environ.get('LED_RAST', 33.0))      # Abstand der Profile auf der Platte (28 mm breit + 5 mm Gasse)
 
 
 def platten():
     pl = bau_gerade(); pp = pl['platten']
     pas = [int(L) for L, anz in pl['passstuecke'].items() for _ in range(anz)]
-    # Platte A: 4 Profile 24 cm
+    # Platte A: NP Profile 24 cm
+    voll, rest = divmod(pl['stueck_240'], NP); pp = dict(pp, voll=voll, rest_240=rest)
     for f in ('led_futter.stl', 'led_profil.stl', 'led_zopf.stl'):
-        lege('pl4', f, [('s240', f, i * RAST, 0) for i in range(4)])
+        lege('plv', f, [('s240', f, i * RAST, 0) for i in range(NP)])
         lege('plr', f, [('s240', f, i * RAST, 0) for i in range(pp['rest_240'])] + [(f'p{L}', f, (pp['rest_240'] + i) * RAST, 0) for i, L in enumerate(pas)])
-    slice_('ledleiste_platte_profil4', 3, f"Platte: 4 × Profil 24 cm ({pp['voll']}× drucken)", 'LED_Platte_4_Profile', drei('pl4'), *P04)
+    slice_(f'ledleiste_platte_profil{NP}', 3, f"Platte: {NP} × Profil 24 cm ({pp['voll']}× drucken)", f'LED_Platte_{NP}_Profile', drei('plv'), *P04, *TURM)
     rest_t = ' + '.join(x for x in (f"{pp['rest_240']} × Profil 24 cm" if pp['rest_240'] else '', f'{len(pas)} × Passstück' if pas else '') if x)
     if rest_t:
         slice_('ledleiste_platte_profil_rest', 4, f'Platte: {rest_t} (1× drucken)', 'LED_Platte_Profile_Rest', drei('plr'), *P04)
