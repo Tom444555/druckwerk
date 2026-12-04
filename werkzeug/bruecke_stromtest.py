@@ -116,16 +116,35 @@ def main():
         ruf("/api/strom/start", {"name": "Rücksetzer"}); Z.update(wh=3.0); ruf("/api/strom/ende", {})
         assert "unsicher" in ruf("/api/strom")["drucke"][0]
         assert ruf("/api/strom/loeschen", {"id": ruf("/api/strom")["drucke"][0]["id"]})["ok"] and len(ruf("/api/strom")["drucke"]) == 3
+        # 4) Verlauf: Punkte kommen im Takt, die Kurve eines fertigen Drucks bleibt erhalten und verschwindet beim Löschen
+        a = ruf("/api/strom/verlauf?h=1")["punkte"]
+        assert len(a) > 5 and all(len(p) == 2 for p in a), a[:3]
+        ruf("/api/strom/start", {"name": "Kurve"}); Z.update(w=200.0); time.sleep(0.7); Z.update(w=50.0, wh=40.0); time.sleep(0.7)
+        assert len(ruf("/api/strom/verlauf?lauf=1")["punkte"]) >= 4
+        ruf("/api/strom/ende", {}); kid = ruf("/api/strom")["drucke"][0]["id"]
+        k = ruf("/api/strom/verlauf?id=" + kid)["punkte"]
+        assert {200.0, 50.0} <= {p[1] for p in k}, k
+        assert ruf("/api/strom/verlauf?id=../../x")["punkte"] == [] and ruf("/api/strom/verlauf")["ok"]
+        ruf("/api/strom/loeschen", {"id": kid}); assert ruf("/api/strom/verlauf?id=" + kid)["punkte"] == []
         print("Strom-Messung: alle Prüfungen bestanden")
         if "--bild" in sys.argv:
             from playwright.sync_api import sync_playwright
-            ruf("/api/strom/start", {"name": "Schecter 240"}); Z.update(w=285.0, wh=1400.0); time.sleep(0.6)
+            ruf("/api/strom/start", {"name": "Schecter 240"})
+            for w in (285, 240, 120, 95, 160, 110, 90, 150, 100, 85, 140, 95):
+                Z.update(w=float(w), wh=Z["wh"] + 120); time.sleep(0.25)
+            Z.update(wh=1400.0 if Z["wh"] < 1400 else Z["wh"])
             with sync_playwright() as p:
                 br = p.chromium.launch(); s = br.new_page(viewport={"width": 390, "height": 844})
                 fehler = []; s.on("pageerror", lambda e: fehler.append(str(e)))
                 s.goto("http://127.0.0.1:8791/"); s.wait_for_timeout(1500)
                 assert s.evaluate("document.documentElement.scrollWidth") == 390 and not fehler, fehler
                 assert "Messung läuft: Schecter 240" in s.inner_text("#wLauf") and "In die App" in s.inner_text("#wListe")
+                assert s.locator("#wBild path").count() == 2 and "Hoch " in s.inner_text("#wWerte") and s.inner_text("#wTitel") == "Laufende Messung", s.inner_text("#wWerte")
+                kasten = s.locator("#wBild").bounding_box(); s.mouse.move(kasten["x"] + kasten["width"] * 0.7, kasten["y"] + 60)
+                assert " W" in s.locator("#wBild g text").text_content()
+                s.locator("#wWahl button[data-r='24']").click(); s.wait_for_timeout(400); assert s.inner_text("#wTitel") == "Letzte 24 Stunden"
+                s.locator("#wListe .z2 div").first.click(); s.wait_for_timeout(400); assert "·" in s.inner_text("#wTitel")
+                s.locator("#wWahl button[data-r='lauf']").click(); s.wait_for_timeout(400); s.mouse.move(kasten["x"] + kasten["width"] * 0.7, kasten["y"] + 60)
                 s.locator("#wText").scroll_into_view_if_needed()
                 s.screenshot(path=sys.argv[sys.argv.index("--bild") + 1], full_page=True); br.close()
             print("Seite geprüft (390 breit, keine Fehler)")

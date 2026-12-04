@@ -32,6 +32,9 @@ NETZ = {"an": False, "port": 8787}
 LAUF = {}      # id -> {stufe, anteil, text, fertig, fehler, name}
 STROM_DATEI = ORDNER / "strom.json"
 STROM = {"jetzt": None, "fehler": "", "gen": {}, "ruhe": 0}     # letzter Messwert der Steckdose
+VERLAUF_DATEI = ORDNER / "strom_verlauf.json"                  # Watt über die Zeit, letzte 48 Stunden
+KURVEN = ORDNER / "kurven"                                     # je fertigem Druck eine Kurve (<id>.json)
+VERLAUF = []                                                   # [Zeit, Watt]
 SPERRE = threading.RLock()
 TAKT = float(os.environ.get("DRUCKWERK_TAKT", 15))             # Sekunden zwischen zwei Abfragen
 PREIS = 35.0                                                   # ct/kWh, solange Tom keinen eigenen Preis einträgt
@@ -132,6 +135,28 @@ def shelly():
     return {"w": float(d.get("power") or 0), "wh": float(d.get("total") or 0) / 60, "an": True, "t": time.time()}
 
 
+def verlauf(von, bis, n=360):
+    """Messpunkte zwischen von und bis, auf höchstens n Punkte gemittelt."""
+    pts = [p for p in list(VERLAUF) if von <= p[0] <= bis]
+    if len(pts) <= n:
+        return pts
+    schritt, aus, i = (pts[-1][0] - pts[0][0]) / n or 1, [], 0
+    while i < len(pts):
+        grenze, t, w, k = pts[i][0] + schritt, 0, 0, 0
+        while i < len(pts) and pts[i][0] < grenze:
+            t, w, k, i = t + pts[i][0], w + pts[i][1], k + 1, i + 1
+        aus.append([round(t / k), round(w / k, 1)])
+    return aus
+
+
+def verlauf_merke():
+    try:
+        ORDNER.mkdir(parents=True, exist_ok=True)
+        VERLAUF_DATEI.write_text(json.dumps(VERLAUF))
+    except OSError:
+        pass
+
+
 def strom_lade():
     try:
         d = json.loads(STROM_DATEI.read_text())
@@ -201,6 +226,12 @@ def strom_ende(grund=""):
         d["drucke"] = d["drucke"][:300]
         d["laufend"] = None
         strom_merke(d)
+        try:                                                      # Kurve dieses Drucks aufheben (der Verlauf selbst reicht nur 48 h zurück)
+            KURVEN.mkdir(parents=True, exist_ok=True)
+            (KURVEN / f"{e['id']}.json").write_text(json.dumps(verlauf(e["start"] - 60, e["ende"] + 60)))
+            verlauf_merke()
+        except OSError:
+            pass
         return e
 
 
@@ -220,6 +251,11 @@ def strom_stand():
 
 def waechter():
     """Fragt Steckdose und Drucker regelmäßig ab; beginnt und beendet die Messung mit dem Druck."""
+    try:
+        VERLAUF.extend(p for p in json.loads(VERLAUF_DATEI.read_text()) if p[0] > time.time() - 48 * 3600)
+    except Exception:
+        pass
+    runde = 0
     while True:
         try:
             c = lade()
@@ -227,6 +263,12 @@ def waechter():
                 try:
                     m = shelly()
                     STROM.update(jetzt=m, fehler="")
+                    VERLAUF.append([round(m["t"]), round(m["w"], 1)])
+                    runde += 1
+                    if runde % 8 == 0:                            # alle zwei Minuten sichern, Altes abschneiden
+                        while VERLAUF and VERLAUF[0][0] < time.time() - 48 * 3600:
+                            VERLAUF.pop(0)
+                        verlauf_merke()
                 except Exception as e:
                     m = None
                     STROM["gen"].pop(c["shelly"], None)
@@ -367,7 +409,9 @@ button.z{background:#e5e5ea;color:#1c1c1e}button.r{background:#ff3b30}button:dis
 .b{height:8px;background:#e5e5ea;border-radius:4px;overflow:hidden;margin:8px 0}.b i{display:block;height:100%;background:#0a84ff;width:0}
 .t{display:flex;gap:8px;flex-wrap:wrap;font-size:14px}.t span{background:#f2f2f7;border-radius:8px;padding:5px 8px}
 .z2{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid #e5e5ea;cursor:pointer}.z2 img{width:54px;height:42px;object-fit:contain;background:#f2f2f7;border-radius:8px}.z2 b{display:block;color:#1c1c1e;font-size:15px}
-.h{font-size:13px;color:#6b6b70;margin:6px 0 0}.f{color:#c0271d}.g{color:#1c7c3a}
+.h{font-size:13px;color:#6b6b70;margin:6px 0 0}
+.w{display:flex;gap:6px;margin:12px 0 6px}.w button{margin:0;padding:6px 12px;font-size:14px;background:#e5e5ea;color:#1c1c1e}.w button.an{background:#1c1c1e;color:#fff}
+#wBild{display:block;width:100%;height:170px;touch-action:pan-y}#wBild text{font:11px -apple-system,system-ui,sans-serif;fill:#6b6b70}.f{color:#c0271d}.g{color:#1c7c3a}
 </style><main><h1>Druckwerk-Brücke</h1>
 <div class="k" id="auftrag" hidden><h2>Druckdatei</h2><div id="aName" style="font-weight:600"></div><div id="aKopf" class="h"></div>
 <div class="b"><i id="aBalken"></i></div><div id="aText" class="h"></div>
@@ -379,6 +423,9 @@ button.z{background:#e5e5ea;color:#1c1c1e}button.r{background:#ff3b30}button:dis
 <div id="sKnopf" hidden><button class="z" data-a="pause">Pause</button><button class="z" data-a="continue">Weiter</button><button class="r" data-a="cancel">Abbrechen</button></div></div>
 <div class="k"><h2>Strom</h2><div id="wText">…</div><div id="wLauf" class="h"></div>
 <div id="wHand"><button class="z" id="wStart">Messung starten</button><button class="z" id="wEnde" hidden>Messung beenden</button></div>
+<div class="w" id="wWahl"><button data-r="lauf">Druck</button><button data-r="1">1 h</button><button data-r="6">6 h</button><button data-r="24">24 h</button></div>
+<div id="wTitel" style="font-weight:600;font-size:14px"></div><div id="wWerte" class="h" style="margin:2px 0 4px"></div>
+<svg id="wBild" role="img" aria-label="Leistung in Watt über die Zeit"></svg><div id="wLeer" class="h" hidden></div>
 <div id="wListe"></div><div id="wSumme" class="h"></div></div>
 <div class="k"><h2>Kamera</h2><button class="z" id="kAn" style="margin-top:0">Kamera zeigen</button><img id="kBild" hidden style="width:100%;border-radius:10px;margin-top:8px" alt=""></div>
 <div class="k"><h2>Aus dem Lager</h2><input type="text" id="lSuch" placeholder="Suchen …"><div id="lager" class="h">…</div></div>
@@ -442,17 +489,46 @@ async function strom(){try{const s=await ruf("/api/strom");const w=$("wText"),z=
  $("wHand").hidden=false;
  if(!s.ok||!s.jetzt){w.innerHTML='<span class="f"></span>';w.firstChild.textContent=s.text||"Steckdose antwortet noch nicht."}
  else w.textContent="Jetzt "+Math.round(s.jetzt.w)+" W"+(s.jetzt.an?"":" · Steckdose ist aus")+" · "+String(s.preis).replace(".",",")+" ct/kWh"+(s.preis_fest?"":" (angenommen – unter „Einrichten“ ändern)");
- const l=s.laufend;$("wStart").hidden=!!l;$("wEnde").hidden=!l;
+ const l=s.laufend;$("wStart").hidden=!!l;$("wEnde").hidden=!l;if(!!l!=lief||!wahl){const neu=!!l&&!lief;lief=!!l;if(neu||!wahl||wahl.r=="lauf")wahl=null;kurve()}
  $("wLauf").textContent=l?"Messung läuft: "+(l.titel||l.name)+" · seit "+zeit(Date.now()/1000-l.start)+" · "+kwh(l.wh)+" · "+eur(l.ct)+(l.art=="auto"?" · endet von selbst mit dem Druck":"")
   :(s.drucker?"Beginnt von selbst, sobald der Drucker druckt.":"Ohne eingerichteten Drucker: Messung von Hand starten und beenden.");
  z.textContent="";let sw=0,sc=0;s.drucke.forEach(d=>{sw+=d.wh;sc+=d.ct;const e=document.createElement("div");e.className="z2";e.style.cursor="default";
-  const t=document.createElement("div");t.style.flex="1";const b=document.createElement("b");b.textContent=(d.titel||d.name)+" · "+eur(d.ct);
+  const t=document.createElement("div");t.style.flex="1";t.style.cursor="pointer";t.title="Verlauf dieses Drucks zeigen";t.onclick=()=>{wahl={id:d.id,titel:(d.titel||d.name)+" · "+tag(d.start)};kurve();$("wWahl").scrollIntoView({behavior:"smooth",block:"nearest"})};const b=document.createElement("b");b.textContent=(d.titel||d.name)+" · "+eur(d.ct);
   t.append(b,document.createTextNode(tag(d.start)+" · "+zeit(d.ende-d.start)+" · "+kwh(d.wh)+" · höchstens "+d.max_w+" W"+(d.unsicher?" · unsicher: "+d.unsicher:"")));e.append(t);
   if(d.ordner){const a=document.createElement("a");a.textContent="In die App";a.className="h";a.target="_blank";a.rel="noopener";
    a.href="https://tom444555.github.io/druckwerk/#strom="+encodeURIComponent([d.ordner,d.wh,d.ct,Math.round(d.ende),Math.round(d.ende-d.start)].join("|"));e.append(a)}
   const x=document.createElement("button");x.className="z";x.textContent="✕";x.style.cssText="margin:0;padding:4px 9px";x.onclick=async()=>{if(confirm("Diese Messung löschen?")){await ruf("/api/strom/loeschen",{id:d.id});strom()}};e.append(x);z.append(e)});
  $("wSumme").textContent=s.drucke.length?s.drucke.length+" Drucke zusammen: "+kwh(sw)+" · "+eur(sc):"";
 }catch(e){$("wText").textContent="Brücke antwortet nicht."}}
+// Verlauf: Watt über die Zeit (eine Linie, Fadenkreuz beim Darüberfahren)
+let wahl=null,PT=[],MASS=null,lief=false;const uhr=t=>new Date(t*1000).toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"});
+const NS="http://www.w3.org/2000/svg",el=(n,a,txt)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e};
+function zeichne(){const s=$("wBild"),B=s.clientWidth||340,H=170,l=48,r=8,o=10,u=22;s.setAttribute("viewBox","0 0 "+B+" "+H);s.textContent="";MASS=null;
+ $("wLeer").hidden=PT.length>1;s.style.display=PT.length>1?"block":"none";
+ if(PT.length<2){$("wWerte").textContent="";$("wLeer").textContent=wahl&&wahl.id?"Zu diesem Druck gibt es keinen Verlauf (vor dem Einbau gemessen)."
+  :"Noch zu wenige Werte – der Verlauf beginnt mit dem Start der Brücke, alle 15 Sekunden kommt ein Punkt dazu.";return}
+ const ws=PT.map(p=>p[1]),hoch=Math.max(...ws),tief=Math.min(...ws);let fl=0,dau=0;for(let i=1;i<PT.length;i++){const dt=PT[i][0]-PT[i-1][0];if(dt<=LUECKE()){fl+=(PT[i][1]+PT[i-1][1])/2*dt;dau+=dt}}
+ $("wWerte").textContent="Hoch "+Math.round(hoch)+" W · Tief "+Math.round(tief)+" W · Mittel "+Math.round(dau?fl/dau:ws[0])+" W";
+ const stufe=[50,100,200,300,400,600,800,1000,1500,2000,3000].find(x=>x>=hoch)||Math.ceil(hoch/1000)*1000,t0=PT[0][0],t1=PT[PT.length-1][0];
+ const X=t=>l+(t-t0)/(t1-t0||1)*(B-l-r),Y=w=>o+(1-w/stufe)*(H-o-u);
+ [0,.5,1].forEach(a=>{const y=Y(stufe*a);s.append(el("line",{x1:l,x2:B-r,y1:y,y2:y,stroke:"#e5e5ea","stroke-width":1}),el("text",{x:l-6,y:y+4,"text-anchor":"end"},Math.round(stufe*a)+(a==1?" W":"")))});
+ [[t0,"start"],[(t0+t1)/2,"middle"],[t1,"end"]].forEach(([t,a])=>s.append(el("text",{x:X(t),y:H-6,"text-anchor":a},uhr(t))));
+ let d="",fla="",an=null;PT.forEach((p,i)=>{const neu=i==0||p[0]-PT[i-1][0]>LUECKE();if(neu&&an!=null)fla+="L"+X(PT[i-1][0])+" "+Y(0)+"Z";
+  if(neu){d+="M";fla+="M"+X(p[0])+" "+Y(0)+"L";an=i}else{d+="L";fla+="L"}d+=X(p[0])+" "+Y(p[1]);fla+=X(p[0])+" "+Y(p[1])});fla+="L"+X(t1)+" "+Y(0)+"Z";
+ s.append(el("path",{d:fla,fill:"#0a84ff","fill-opacity":.12}),el("path",{d,fill:"none",stroke:"#0a84ff","stroke-width":2,"stroke-linejoin":"round","stroke-linecap":"round"}));
+ const g=el("g",{visibility:"hidden"});g.append(el("line",{y1:o,y2:H-u,stroke:"#8e8e93","stroke-width":1}),el("circle",{r:4,fill:"#0a84ff",stroke:"#fff","stroke-width":2}),el("rect",{y:0,height:18,rx:5,fill:"#1c1c1e"}),el("text",{y:13,"text-anchor":"middle",style:"fill:#fff;font-weight:600"}));s.append(g);MASS={X,Y,g,B,l,r}}
+function LUECKE(){const a=[];for(let i=1;i<PT.length;i++)a.push(PT[i][0]-PT[i-1][0]);a.sort((x,y)=>x-y);return Math.max(90,(a[a.length>>1]||15)*4)}
+function zeig(e){if(!MASS)return;const b=$("wBild").getBoundingClientRect(),x=(e.clientX-b.left)*MASS.B/b.width;let n=PT[0],ab=1e9;PT.forEach(p=>{const a=Math.abs(MASS.X(p[0])-x);if(a<ab){ab=a;n=p}});
+ const g=MASS.g,px=MASS.X(n[0]),txt=uhr(n[0])+" · "+Math.round(n[1])+" W",br=txt.length*6.6+12,tx=Math.min(Math.max(px,MASS.l+br/2),MASS.B-MASS.r-br/2);
+ g.children[0].setAttribute("x1",px);g.children[0].setAttribute("x2",px);g.children[1].setAttribute("cx",px);g.children[1].setAttribute("cy",MASS.Y(n[1]));
+ g.children[2].setAttribute("x",tx-br/2);g.children[2].setAttribute("width",br);g.children[3].setAttribute("x",tx);g.children[3].textContent=txt;g.setAttribute("visibility","visible")}
+$("wBild").addEventListener("pointermove",zeig);$("wBild").addEventListener("pointerdown",zeig);$("wBild").addEventListener("pointerleave",()=>MASS&&MASS.g.setAttribute("visibility","hidden"));
+async function kurve(){try{if(!wahl)wahl=lief?{r:"lauf"}:{r:"1"};if(wahl.r=="lauf"&&!lief)wahl={r:"1"};
+ document.querySelectorAll("#wWahl button").forEach(b=>{b.classList.toggle("an",b.dataset.r==wahl.r);if(b.dataset.r=="lauf")b.hidden=!lief});
+ $("wTitel").textContent=wahl.id?wahl.titel:wahl.r=="lauf"?"Laufende Messung":"Letzte "+(wahl.r=="1"?"Stunde":wahl.r+" Stunden");
+ const a=await ruf("/api/strom/verlauf?"+(wahl.id?"id="+wahl.id:wahl.r=="lauf"?"lauf=1":"h="+wahl.r));PT=a.punkte||[];zeichne()}catch(e){}}
+document.querySelectorAll("#wWahl button").forEach(b=>b.onclick=()=>{wahl={r:b.dataset.r};kurve()});
+addEventListener("resize",zeichne);setInterval(()=>{if(wahl&&!wahl.id&&!(MASS&&MASS.g.getAttribute("visibility")=="visible"))kurve()},15000);
 $("wStart").onclick=async()=>{const n=prompt("Was wird gedruckt?",$("aName").textContent||"");if(n===null)return;const a=await ruf("/api/strom/start",{name:n.trim(),ordner});if(!a.ok)alert(a.text);strom()};
 $("wEnde").onclick=async()=>{const a=await ruf("/api/strom/ende",{});if(!a.ok)alert(a.text);strom()};
 $("eShOk").onclick=async()=>{const a=await ruf("/api/strom/einrichten",{shelly:$("eSh").value.trim(),preis:$("ePr").value.trim()});
@@ -494,6 +570,23 @@ class Anfrage(BaseHTTPRequestHandler):
                                      "shelly": c.get("shelly", ""), "preis": str(c.get("preis") or "").replace(".", ",")})
             if u.path == "/api/strom":
                 return self.antwort(strom_stand())
+            if u.path == "/api/strom/verlauf":
+                kid, jetzt = q.get("id", [""])[0], time.time()
+                if kid:
+                    if not re.fullmatch(r"[0-9a-f]{8}", kid):
+                        return self.antwort({"ok": False, "punkte": []})
+                    try:
+                        return self.antwort({"ok": True, "punkte": json.loads((KURVEN / f"{kid}.json").read_text())})
+                    except Exception:
+                        return self.antwort({"ok": True, "punkte": []})
+                if q.get("lauf"):
+                    l = strom_lade()["laufend"]
+                    return self.antwort({"ok": True, "punkte": verlauf(l["start"] - 60, jetzt) if l else []})
+                try:
+                    h = min(max(float(q.get("h", ["1"])[0]), 0.1), 48)
+                except ValueError:
+                    h = 1
+                return self.antwort({"ok": True, "punkte": verlauf(jetzt - h * 3600, jetzt)})
             if u.path == "/api/status":
                 if not lade().get("ip"):
                     return self.antwort({"ok": False, "leer": True, "text": "Noch nicht eingerichtet – unten „Einrichten“ ausfüllen."})
@@ -562,6 +655,8 @@ class Anfrage(BaseHTTPRequestHandler):
                             s = strom_lade()
                             s["drucke"] = [x for x in s["drucke"] if x.get("id") != d.get("id")]
                             strom_merke(s)
+                            if re.fullmatch(r"[0-9a-f]{8}", str(d.get("id", ""))):
+                                (KURVEN / f"{d['id']}.json").unlink(missing_ok=True)
                     return self.antwort({"ok": True})
                 except Exception as e:
                     return self.antwort({"ok": False, "text": str(e)})
