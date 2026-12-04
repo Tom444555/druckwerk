@@ -505,6 +505,7 @@ So kam `modelle/gitarre_rundum.py` zustande; für ähnliche Vorhaben (Instrument
   Der Rest des Maßes geht in die Arme der gewölbten Ecke (`led_winkel.py --bogen 68 --a1 a --a2 a`; Streifen biegt sich dort seitlich mit 87 mm), die Kette ist 4 mm kürzer als das lichte Maß.
 - Toms Dachzimmer: U aus 3450 mm am Balken + je 1000 mm die Schräge hinauf. Angenommener Einbau: Lochschenkel aufs Holz, Knotenseite als Blende zum Raum, Licht nach hinten auf den Putz – **von Tom noch nicht bestätigt**.
 - **Fehler vom 04.12.2026 (erster Druck, Platte mit 4 Profilen):** Bordeaux-Linien lagen im Modell 0,4 mm über dem Bett über einer leeren Rille → Fadengewirr. Seitdem laufen alle Linien ab dem Bett (bündig mit den Strängen), nur der Grund ist noch 0,4 vertieft. **Regel für alle Einlagen auf der Bettseite: unter jeder Farbe muss Material oder das Bett sein; nach dem Slicen mit awk prüfen, ab welcher Höhe jeder Kopf druckt.**
+- **Am Gerät bestätigt 04.12.2026 (6-cm-Test, Foto der Unterseite):** Bordeaux-Linien 0,6 mm ab dem Bett kommen scharf, der 0,4 mm vertiefte Grund druckt als kurze Brücke sauber; Tom ist mit der Sichtseite zufrieden.
 - Lehren: je Druck ~32 min Sockelzeit (Kopfwechsel in jeder Schicht wegen der Innenhaut) → mehrere Stücke je Platte lohnen · dünne stehende Schalen (Bogen-Diffusor) nur mit `wall_generator=arachne` ·
   Ecke als geraden Rohling bauen und den Mittelteil mit `warp_batch` biegen, dann läuft das Muster durch · `pruefen.py` meldet „Details < 0,45“/„Wand < 0,8“ an Zopf-Rillen und Nut – hier kein Fehler.
 
