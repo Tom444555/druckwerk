@@ -1,7 +1,7 @@
 {
  "kopfwechsel": 112,
  "koepfe_benutzt": [
-  1,
+  2,
   3,
   4
  ],
@@ -12,8 +12,8 @@
  "ordner": "2026-12-04_ledleiste_aussenecke_c5pro",
  "gcode": "LED_Aussenecke.gcode",
  "zeit": "1h 12m 28s",
- "gramm": "5.26, 0.00, 21.68, 0.36",
- "meter": "1.76 m, 0.00 m, 7.27 m, 0.12 m",
+ "gramm": "0.00, 5.26, 21.68, 0.36",
+ "meter": "0.00 m, 1.76 m, 7.27 m, 0.12 m",
  "duese": "210,210,210,215",
  "bett": "60,60,60,60",
  "schicht": "0.20",
@@ -29,12 +29,12 @@
   {
    "slot": 1,
    "material": "PLA",
-   "farbe": "weiss"
+   "farbe": "leer"
   },
   {
    "slot": 2,
    "material": "PLA",
-   "farbe": "leer"
+   "farbe": "weiss"
   },
   {
    "slot": 3,
@@ -50,7 +50,7 @@
  "teile": [
   {
    "datei": "led_futter.stl",
-   "slot": 1
+   "slot": 2
   },
   {
    "datei": "led_profil.stl",
@@ -65,7 +65,7 @@
  "teile_app": [
   {
    "datei": "led_futter.stl",
-   "slot": 1
+   "slot": 2
   },
   {
    "datei": "led_profil.stl",

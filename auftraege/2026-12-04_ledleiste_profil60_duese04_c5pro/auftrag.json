@@ -1,7 +1,7 @@
 {
  "kopfwechsel": 112,
  "koepfe_benutzt": [
-  1,
+  2,
   3,
   4
  ],
@@ -12,8 +12,8 @@
  "ordner": "2026-12-04_ledleiste_profil60_duese04_c5pro",
  "gcode": "LED_Test_Profil_60_Duese_04.gcode",
  "zeit": "49m 47s",
- "gramm": "3.55, 0.00, 11.17, 0.17",
- "meter": "1.19 m, 0.00 m, 3.75 m, 0.06 m",
+ "gramm": "0.00, 3.55, 11.17, 0.17",
+ "meter": "0.00 m, 1.19 m, 3.75 m, 0.06 m",
  "duese": "210,210,210,215",
  "bett": "60,60,60,60",
  "schicht": "0.20",
@@ -29,12 +29,12 @@
   {
    "slot": 1,
    "material": "PLA",
-   "farbe": "weiss"
+   "farbe": "leer"
   },
   {
    "slot": 2,
    "material": "PLA",
-   "farbe": "leer"
+   "farbe": "weiss"
   },
   {
    "slot": 3,
@@ -50,7 +50,7 @@
  "teile": [
   {
    "datei": "led_futter.stl",
-   "slot": 1
+   "slot": 2
   },
   {
    "datei": "led_profil.stl",
@@ -65,7 +65,7 @@
  "teile_app": [
   {
    "datei": "led_futter.stl",
-   "slot": 1
+   "slot": 2
   },
   {
    "datei": "led_profil.stl",

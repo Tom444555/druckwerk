@@ -3,15 +3,15 @@
 **Drucker:** Flashforge Creator 5 Pro  
 **Datei für USB:** `LED_Aussenecke.gcode`  
 **Druckzeit (geschätzt):** 1h 12m 28s  
-**Filament:** 5.26, 0.00, 21.68, 0.36 g (1.76 m, 0.00 m, 7.27 m, 0.12 m)  
+**Filament:** 0.00, 5.26, 21.68, 0.36 g (0.00 m, 1.76 m, 7.27 m, 0.12 m)  
 
 
 ## Spulen / Köpfe einlegen
 
 | Slot | Material | Farbe | Profil |
 |---|---|---|---|
-| 1 | PLA | weiss | Flashforge PLA Basic @FF C5P |
-| 2 | PLA | leer | Flashforge PLA Basic @FF C5P |
+| 1 | PLA | leer | Flashforge PLA Basic @FF C5P |
+| 2 | PLA | weiss | Flashforge PLA Basic @FF C5P |
 | 3 | PLA | schwarz | Flashforge PLA Basic @FF C5P |
 | 4 | PLA | bordeaux | Flashforge PLA Basic @FF C5P |
 
@@ -28,12 +28,12 @@
 
 ## Teile
 
-- `led_futter.stl` → Slot 1 (PLA)
+- `led_futter.stl` → Slot 2 (PLA)
 - `led_profil.stl` → Slot 3 (PLA)
 - `led_zopf.stl` → Slot 4 (PLA)
 
-Kopfwechsel in der .gcode: 112, benutzte Köpfe: 1, 3, 4
-> ⚠ Kopf 2 wird nicht benutzt – Farbe/Slot prüfen.
+Kopfwechsel in der .gcode: 112, benutzte Köpfe: 2, 3, 4
+> ⚠ Kopf 1 wird nicht benutzt – Farbe/Slot prüfen.
 
 ## Am Drucker
 

@@ -33,10 +33,10 @@ def slice_(name, nr, titel, datei, teile, *args):
 
 
 def drei(d):
-    return [f'{TMP / d}/led_futter.stl:PLA:1', f'{TMP / d}/led_profil.stl:PLA:3', f'{TMP / d}/led_zopf.stl:PLA:4']
+    return [f'{TMP / d}/led_futter.stl:PLA:2', f'{TMP / d}/led_profil.stl:PLA:3', f'{TMP / d}/led_zopf.stl:PLA:4']
 
 
-PROFIL = ['--zusammen', '--farben', 'weiss,leer,schwarz,bordeaux', '--infill', '15', '--waende', '3', '--stuetzen', 'aus', '--brim', 'aus', '--temp', '4=215']
+PROFIL = ['--zusammen', '--farben', 'leer,weiss,schwarz,bordeaux', '--infill', '15', '--waende', '3', '--stuetzen', 'aus', '--brim', 'aus', '--temp', '4=215']
 P04 = PROFIL + ['--schicht', '0.20', '--extra', 'wall_generator=arachne']
 DIFF = ['--farben', 'leer,transparent', '--infill', '100', '--stuetzen', 'aus', '--temp', '2=220']
 D04 = DIFF + ['--schicht', '0.20', '--brim', 'aus']

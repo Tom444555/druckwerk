@@ -3,15 +3,15 @@
 **Drucker:** Flashforge Creator 5 Pro  
 **Datei für USB:** `LED_Test_Profil_60_Duese_04.gcode`  
 **Druckzeit (geschätzt):** 49m 47s  
-**Filament:** 3.55, 0.00, 11.17, 0.17 g (1.19 m, 0.00 m, 3.75 m, 0.06 m)  
+**Filament:** 0.00, 3.55, 11.17, 0.17 g (0.00 m, 1.19 m, 3.75 m, 0.06 m)  
 
 
 ## Spulen / Köpfe einlegen
 
 | Slot | Material | Farbe | Profil |
 |---|---|---|---|
-| 1 | PLA | weiss | Flashforge PLA Basic @FF C5P |
-| 2 | PLA | leer | Flashforge PLA Basic @FF C5P |
+| 1 | PLA | leer | Flashforge PLA Basic @FF C5P |
+| 2 | PLA | weiss | Flashforge PLA Basic @FF C5P |
 | 3 | PLA | schwarz | Flashforge PLA Basic @FF C5P |
 | 4 | PLA | bordeaux | Flashforge PLA Basic @FF C5P |
 
@@ -28,12 +28,12 @@
 
 ## Teile
 
-- `led_futter.stl` → Slot 1 (PLA)
+- `led_futter.stl` → Slot 2 (PLA)
 - `led_profil.stl` → Slot 3 (PLA)
 - `led_zopf.stl` → Slot 4 (PLA)
 
-Kopfwechsel in der .gcode: 112, benutzte Köpfe: 1, 3, 4
-> ⚠ Kopf 2 wird nicht benutzt – Farbe/Slot prüfen.
+Kopfwechsel in der .gcode: 112, benutzte Köpfe: 2, 3, 4
+> ⚠ Kopf 1 wird nicht benutzt – Farbe/Slot prüfen.
 
 ## Am Drucker
 
