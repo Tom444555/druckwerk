@@ -35,6 +35,15 @@ kurz eintragen, was die Idee getragen hat, was Tom geändert haben wollte und we
 - Rahmen: „zweifarbig, denk dir was aus“. Idee aus dem, was schon da war: das eingelassene Lochfeld wird zur goldenen Lautsprecher-Blende, der Halter zum kleinen Verstärker (Toms Farben schwarz/gold). Die zweite Farbe ist kein Aufkleber, sondern ein Bauteil – und hält durch die Form (Nut), weil Schwarz nur als PETG da ist.
 - Liegen geblieben: goldener Keder entlang der Rückenlinie; Auflage im Kanal aus TPU.
 
+## Stiftehalter „Endlosknoten“ (04.12.2026, `modelle/stiftehalter_knoten.py` – gerechnet, nicht gedruckt)
+- Rahmen: nur „kreativ, elegant“. Die Idee kam aus dem, was Tom gerade selbst gewählt hatte (Keltenzopf am Türrahmen und an der LED-Leiste), und aus der Aufgabe
+  des Gegenstands: ein Stift zieht eine Linie → der Becher IST eine Linie (Türkischer Bund 7 × 10 = ein einziger endloser Strang, rundum geflochten).
+  Der Gedanke kehrt wieder: die Umkehr-Buchten des Strangs sind der Kronenrand, das Futter innen ist die zweite Farbe (außen schwarz, innen bordeaux wie Schecter und Leiste).
+- Vier Varianten nebeneinander gerechnet (5 × 7, 7 × 10 mit drei und zwei Kordeln, 9 × 13): wenige Züge = lange, ruhige Schwünge; 12 × 17 wirkte wie ein Korb aus kurzen Stücken.
+  Der untere Strang muss vor der Kreuzung sichtbar abtauchen, sonst sieht er abgehackt aus.
+- Liegen geblieben: durchbrochen ohne Futter (echter Korb) · Kordeln mit Tau-Drehung (0,25-mm-Düse) · einfarbig in Marble „wie aus Stein gehauen“ ·
+  derselbe Knoten flach als Rosette im Boden · passende Ablageschale im gleichen Knoten.
+
 ## Ideen-Speicher (noch nicht gebaut – bei Gelegenheit vorschlagen)
 - **Sternenhimmel eines Datums:** die Sterne im Lichtbild nicht zufällig, sondern wie am Abend eines bestimmten Tages über einem Ort; Mondphase dieses Tages.
 - **Datum als Jahresringe** oder als Kerben in der Borke statt als Schrift.

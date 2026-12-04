@@ -26,6 +26,8 @@
 
 **Deckentest Schecter (04.12.):** `modelle/schecter_deckentest.py <ordner> --ziel <d> --dicke 0.72` schneidet aus den Farb-STL nur den Korpus und die obersten 0,72 mm der Decke heraus (alles darüber weg). Zwei Aufträge im Projekt schecter240: Nr. 5 „Test Decke“ (monoton, 1 h 45, 6 g) und Nr. 6 „Test Decke gebügelt“ (`ironing_type=topmost`, 2 h 47). Tom vergleicht die Optik, dann entscheiden wir fürs Gitarren-Druck.
 
+**Stiftehalter „Endlosknoten“ (04.12., Entwurf, Bild bei Tom, noch kein Auftrag):** `modelle/stiftehalter_knoten.py --ziel <d> --bild <png>` → `stiftehalter_futter.stl` (Kopf 4 bordeaux) + `stiftehalter_strang.stl` (Kopf 3 schwarz), schon in Bett-Koordinaten. Türkischer Bund 7 × 10 (ein Strang, 3 Kordeln, Relief 2,2 mm, 60 Kreuzungen) auf tailliertem Becher Ø 86 × 96 mm, Kronenrand aus den Buchten, Sockelwulst, Futter 2 mm. Als Radiusfeld r(θ, z) gebaut; Stützfrei-Regel seitlich + radial (45°-Stränge bleiben unangetastet); Strang überall ≥ 0,65 mm stark (als Einlage ins Futter). **Lehre:** zwei Höhenfeld-Körper auf demselben Raster schneiden gibt tausende Null-Dreiecke → zweites Raster um eine halbe Zelle versetzen. Probe-Slices 0,4/0,20 ohne Stützen: zweifarbig `--schoen` 9 h 23 / 116 g, ohne `--schoen` (Arachne) 6 h 56, einfarbig `--schoen` 9 h 47 / 100 g. Offen: Toms Ja zu Form, Düse (0,4 gerechnet) und Tempo, dann Auftrag `stiftehalter_knoten` (`--bereich deko`).
+
 **Als Nächstes:** Toms Druck der Schecter 240 (Fotos: Buchse, Wirbel, Silber-Details) · Bordeaux-Spule trocknen · Testpaket Temperatur-Turm je Spule + 0,08 vs. 0,12 am Buddha-Kopf · Strom: Shelly Plug S Gen3 empfohlen, Abfrage über `bruecke.py` einbauen, sobald Tom ihn hat · Brücke am Mac weiter ungetestet.
 
 ## STAND 28.11.–29.11.2026 (Verlauf, abgelöst)
