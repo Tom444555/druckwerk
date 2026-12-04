@@ -1,5 +1,177 @@
 [
  {
+  "kopfwechsel": 18,
+  "koepfe_benutzt": [
+   1,
+   3,
+   4
+  ],
+  "name": "schecter240_deckentest_gebuegelt",
+  "drucker": "c5pro",
+  "drucker_name": "Flashforge Creator 5 Pro",
+  "datum": "2026-12-04",
+  "ordner": "2026-12-04_schecter240_deckentest_gebuegelt_c5pro",
+  "gcode": "Test_Decke_gebuegelt.gcode",
+  "zeit": "2h 47m 13s",
+  "gramm": "1.12, 0.00, 1.88, 2.79",
+  "meter": "0.38 m, 0.00 m, 0.63 m, 0.93 m",
+  "duese": "220,220,220,215",
+  "bett": "55,55,55,55",
+  "schicht": "0.08",
+  "stufe": "Standard",
+  "infill": 15,
+  "duese_mm": "0.25",
+  "waende": null,
+  "stuetzen": "aus",
+  "brim": "auto",
+  "gemischt": false,
+  "zusammen": true,
+  "slots": [
+   {
+    "slot": 1,
+    "material": "PLA",
+    "farbe": "grau"
+   },
+   {
+    "slot": 2,
+    "material": "PLA",
+    "farbe": "silber"
+   },
+   {
+    "slot": 3,
+    "material": "PLA",
+    "farbe": "schwarz"
+   },
+   {
+    "slot": 4,
+    "material": "PLA",
+    "farbe": "bordeaux"
+   }
+  ],
+  "teile": [
+   {
+    "datei": "decke_grau.stl",
+    "slot": 1
+   },
+   {
+    "datei": "decke_schwarz.stl",
+    "slot": 3
+   },
+   {
+    "datei": "decke_rot.stl",
+    "slot": 4
+   }
+  ],
+  "quelle": "",
+  "teile_app": [
+   {
+    "datei": "decke_grau.app.stl",
+    "slot": 1
+   },
+   {
+    "datei": "decke_schwarz.app.stl",
+    "slot": 3
+   },
+   {
+    "datei": "decke_rot.app.stl",
+    "slot": 4
+   }
+  ],
+  "vorschau": "vorschau.png",
+  "bild_im_gcode": true,
+  "projekt": "Test_Decke_gebuegelt.3mf",
+  "gruppe": "schecter240",
+  "nr": 6,
+  "titel": "Test Decke gebügelt",
+  "datei": "Test_Decke_gebuegelt"
+ },
+ {
+  "kopfwechsel": 18,
+  "koepfe_benutzt": [
+   1,
+   3,
+   4
+  ],
+  "name": "schecter240_deckentest",
+  "drucker": "c5pro",
+  "drucker_name": "Flashforge Creator 5 Pro",
+  "datum": "2026-12-04",
+  "ordner": "2026-12-04_schecter240_deckentest_c5pro",
+  "gcode": "Test_Decke.gcode",
+  "zeit": "1h 45m 10s",
+  "gramm": "1.12, 0.00, 1.87, 2.72",
+  "meter": "0.37 m, 0.00 m, 0.63 m, 0.91 m",
+  "duese": "220,220,220,215",
+  "bett": "55,55,55,55",
+  "schicht": "0.08",
+  "stufe": "Standard",
+  "infill": 15,
+  "duese_mm": "0.25",
+  "waende": null,
+  "stuetzen": "aus",
+  "brim": "auto",
+  "gemischt": false,
+  "zusammen": true,
+  "slots": [
+   {
+    "slot": 1,
+    "material": "PLA",
+    "farbe": "grau"
+   },
+   {
+    "slot": 2,
+    "material": "PLA",
+    "farbe": "silber"
+   },
+   {
+    "slot": 3,
+    "material": "PLA",
+    "farbe": "schwarz"
+   },
+   {
+    "slot": 4,
+    "material": "PLA",
+    "farbe": "bordeaux"
+   }
+  ],
+  "teile": [
+   {
+    "datei": "decke_grau.stl",
+    "slot": 1
+   },
+   {
+    "datei": "decke_schwarz.stl",
+    "slot": 3
+   },
+   {
+    "datei": "decke_rot.stl",
+    "slot": 4
+   }
+  ],
+  "quelle": "",
+  "teile_app": [
+   {
+    "datei": "decke_grau.app.stl",
+    "slot": 1
+   },
+   {
+    "datei": "decke_schwarz.app.stl",
+    "slot": 3
+   },
+   {
+    "datei": "decke_rot.app.stl",
+    "slot": 4
+   }
+  ],
+  "vorschau": "vorschau.png",
+  "bild_im_gcode": true,
+  "projekt": "Test_Decke.3mf",
+  "gruppe": "schecter240",
+  "nr": 5,
+  "titel": "Test Decke (wie Gitarre)",
+  "datei": "Test_Decke"
+ },
+ {
   "kopfwechsel": 260,
   "koepfe_benutzt": [
    1,

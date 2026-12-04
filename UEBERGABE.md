@@ -24,6 +24,8 @@
 
 **Schecter 240 nach erstem Druck (03.12.):** Tom: Druck passt, aber zu dick und Saitenstifte viel zu hoch → `gitarre_rundum.py --dicke 38` (neu, Standard bleibt 44,5; Hals wandert mit: ZF/ZFB aus T_B) und Stifthöhe `KH = max(2.6, 13·F0)` auch im Groß-Modus (240: 3,2 statt 5 mm). Neu gerechnet als `2026-12-03_schecter240_c5pro` (`--wie` vom alten, Teile so verschoben, dass alle zusammen bei x 22,4 / y 8 beginnen, Wirbel an alte Stelle). 12:40 dazu: Kopf-Umrandung vorn schwarz (vorher grau), Wahlschalter-Schaft schwarz, Deckfläche `--extra top_surface_pattern=monotonicline --extra infill_direction=45` (gleichmäßigere Optik): 8 h 31, 39 g. Breite von oben stimmt mit dem Original (0,33). Nichts davon gedruckt.
 
+**Deckentest Schecter (04.12.):** `modelle/schecter_deckentest.py <ordner> --ziel <d> --dicke 0.72` schneidet aus den Farb-STL nur den Korpus und die obersten 0,72 mm der Decke heraus (alles darüber weg). Zwei Aufträge im Projekt schecter240: Nr. 5 „Test Decke“ (monoton, 1 h 45, 6 g) und Nr. 6 „Test Decke gebügelt“ (`ironing_type=topmost`, 2 h 47). Tom vergleicht die Optik, dann entscheiden wir fürs Gitarren-Druck.
+
 **Als Nächstes:** Toms Druck der Schecter 240 (Fotos: Buchse, Wirbel, Silber-Details) · Bordeaux-Spule trocknen · Testpaket Temperatur-Turm je Spule + 0,08 vs. 0,12 am Buddha-Kopf · Strom: Shelly Plug S Gen3 empfohlen, Abfrage über `bruecke.py` einbauen, sobald Tom ihn hat · Brücke am Mac weiter ungetestet.
 
 ## STAND 28.11.–29.11.2026 (Verlauf, abgelöst)
