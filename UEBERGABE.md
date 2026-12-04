@@ -1,6 +1,21 @@
 # Übergabe druckwerk
 
-## STAND 02.12.2026, 14:15 Uhr – hier einsteigen (Schecter 240 + Halter, alles auf neue Köpfe/Werte)
+## STAND 04.12.2026, 17:30 Uhr – hier einsteigen (LED-Leiste als Platten, Stiftehalter Hannah, Schecter 240 dünner)
+
+**Toms Drucker jetzt:** alle vier Köpfe mit **0,4-mm-Düse** (seit 04.12., von ihm genannt). Für die LED-Leiste: Kopf 1 weiß · 2 transparent (Smart Print PLA, 220 °C) · 3 schwarz · 4 bordeaux (215 °C). Die 0,25er-Aufträge (Gitarren, Anhänger, Buddha) passen bis zum Rücktausch nicht – vor jedem neuen Auftrag kurz nach Düse und Spulen fragen.
+
+**Was gerade läuft (alles gerechnet, nichts davon gedruckt):**
+- **LED-Leiste Keltenzopf** (Projekt `ledleiste`, Nr. = Druck-Reihenfolge, 0,4/0,20): Test 6 cm (1/2) → Platte 4 × Profil 24 cm (3, 4× drucken) → Platte 3 × Profil + 2 × Passstück 12 cm (4) → Ecke gewölbt 163 × 163 (5, 2×) → Platte 6 × Diffusor (6, 4×) → Rest-Diffusoren (7) → 2 × Bogen-Diffusor (8) → Endkappen (9); 10–14 Ersatz/Clips/Außenecke. Rund 34 h in 16 Drucken, Schwarz ~790 g. Tom hat die ZIP `LED-Leiste_Druckdateien.zip` (9 Dateien + LIESMICH). Einbau im Dachzimmer: U aus 3450 mm am Balken + je 1000 mm die Schräge hinauf; angenommen ist Lochschenkel aufs Holz, Knotenseite als Blende zum Raum, Licht nach hinten auf den Putz (**von Tom nicht ausdrücklich bestätigt**, er sagte nur „mach alles so fertig“). Werkzeuge und Regeln: CLAUDE.md → „LED-Leiste Keltenzopf“. Kommt eine Maßänderung: `led_plan.py --breite … --arm … --summe --bild …` → `led_serie.py platten ecken` → alte Ordner entfernen → neue ZIP.
+- **Stiftehalter „Hannah“** (`2026-12-04_stiftehalter_hannah_c5pro`, 0,4/0,20 `--schoen`, schwarz Kopf 3 + bordeaux Kopf 4, 9 h 39): geliefert, Toms Urteil zur Schrift im Fußring steht aus.
+- **Schecter 240** (`2026-12-03_schecter240_c5pro`, 0,25er-Auftrag): nach erstem Druck dünner (`--dicke 38`), Saitenstifte niedriger, Kopf-Umrandung und Wahlschalter schwarz, Decke mit `monotonicline`; dazu zwei Decken-Tests (normal / gebügelt). Braucht die 0,25-mm-Düsen.
+
+**Offen bei Tom:** LED-Test drucken (klipst der 0,4-mm-Diffusor, hängt er durch, wird die Leiste auf voller Helligkeit warm – PLA ab ~55 °C weich, Dachzimmer) · Platte 3 beim ersten Mal beobachten (2,2 mm zwischen viertem Profil und Wischturm) · vor den Ecken das Maß 3450 auf den Millimeter nachmessen · sein Streifen: 5,37 m nötig, eine 5-m-Rolle reicht nicht ganz · Fotos der Decken-Tests · Schrift am Stiftehalter.
+
+**Ideen, die bereitliegen:** Zopf-Abschluss am Leistenende (Stränge kehren um), Einspeisung/Kabelauslass mitten im Lauf, Diffusor 0,6 mm als Ausweichmaß (`led_winkel.py --diffusor 0.6` + `led_serie.py alles`).
+
+**Arbeitsweise (Tom, Plan Pro seit Dezember):** sparsam – direkt selbst arbeiten, keine Helfer für Einzelaufträge; kurz und handytauglich antworten; immer sagen, was nur gerechnet ist; genau das tun, was er sagt. Nach einer Chat-Zusammenfassung sind Toms Fotos noch unter `/mnt/user-data/uploads/` zu finden – dort nachsehen statt raten.
+
+## STAND 02.12.–04.12.2026 (Einzelheiten zu den Punkten oben, weiter gültig)
 
 **Toms Köpfe jetzt:** 1 grau · **2 silber (Silk-PLA Professional Lab, 190–220 °C → `--temp 2=215`)** · 3 schwarz · 4 bordeaux (`--temp 4=215`); alle 0,25-mm-Düse, alles PLA. Kopf 2 wurde am 29.11. gereinigt (war teilweise zu) – mit neuer Spule noch ungeprüft.
 
