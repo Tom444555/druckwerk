@@ -1,0 +1,87 @@
+{
+ "kopfwechsel": 112,
+ "koepfe_benutzt": [
+  1,
+  3,
+  4
+ ],
+ "name": "ledleiste_ecke_bogen",
+ "drucker": "c5pro",
+ "drucker_name": "Flashforge Creator 5 Pro",
+ "datum": "2026-12-04",
+ "ordner": "2026-12-04_ledleiste_ecke_bogen_c5pro",
+ "gcode": "LED_Ecke_gewoelbt.gcode",
+ "zeit": "1h 48m 37s",
+ "gramm": "8.31, 0.00, 42.21, 0.62",
+ "meter": "2.79 m, 0.00 m, 14.15 m, 0.21 m",
+ "duese": "210,210,210,215",
+ "bett": "60,60,60,60",
+ "schicht": "0.20",
+ "stufe": "Standard",
+ "infill": 15,
+ "duese_mm": "0.4",
+ "waende": 3,
+ "stuetzen": "aus",
+ "brim": "aus",
+ "gemischt": false,
+ "zusammen": true,
+ "slots": [
+  {
+   "slot": 1,
+   "material": "PLA",
+   "farbe": "weiss"
+  },
+  {
+   "slot": 2,
+   "material": "PLA",
+   "farbe": "leer"
+  },
+  {
+   "slot": 3,
+   "material": "PLA",
+   "farbe": "schwarz"
+  },
+  {
+   "slot": 4,
+   "material": "PLA",
+   "farbe": "bordeaux"
+  }
+ ],
+ "teile": [
+  {
+   "datei": "led_futter.stl",
+   "slot": 1
+  },
+  {
+   "datei": "led_profil.stl",
+   "slot": 3
+  },
+  {
+   "datei": "led_zopf.stl",
+   "slot": 4
+  }
+ ],
+ "quelle": "",
+ "teile_app": [
+  {
+   "datei": "led_futter.stl",
+   "slot": 1
+  },
+  {
+   "datei": "led_profil.app.stl",
+   "slot": 3
+  },
+  {
+   "datei": "led_zopf.stl",
+   "slot": 4
+  }
+ ],
+ "vorschau": "vorschau.png",
+ "bild_im_gcode": true,
+ "projekt": "LED_Ecke_gewoelbt.3mf",
+ "gruppe": "ledleiste",
+ "gruppe_titel": "LED-Leiste Keltenzopf",
+ "nr": 9,
+ "titel": "Ecke gewölbt 16,3 cm",
+ "datei": "LED_Ecke_gewoelbt"
+}

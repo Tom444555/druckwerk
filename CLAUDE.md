@@ -485,6 +485,17 @@ So kam `modelle/gitarre_rundum.py` zustande; für ähnliche Vorhaben (Instrument
 - Unterseite (strukturierte Platte), Bodenrundung, Deckel-Einlage und Saitenlöcher hinten kamen sauber. Decke fehlt wegen Abbruch (Füllmuster sichtbar).
 - Lehren fürs Vorgehen: erster Druck eines neuen Aufbaus = kleines Teil (Anhänger 45 min, Kalibrier-Teile), nicht 7 h vierfarbig; Wirbel als eigenen kleinen Druck anbieten; Tom nach dem Sende-Dialog fragen.
 
+## LED-Leiste Keltenzopf (`modelle/led_winkel.py`, `led_serie.py`, `led_plan.py`; Stand 04.12.2026 – nur gerechnet)
+- L-Winkel 28 × 28 mm (Schenkel `SCH`, Wand 2,4), LED-Sitz 10,6 mm auf 45° (Toms RGB-5050, 10 mm), Klipp-Diffusor 0,4 mm transparent (Nut + Rastlippe), 240-mm-Stücke mit Rautenzapfen/Tasche,
+  Sichtseite = Unterseite des Bodenschenkels ohne Löcher mit vertieftem Keltenzopf (`keltenzopf.py`, Periode 30 mm → Stücklängen immer Vielfache von 30), weiße Innenhaut 0,5 mm.
+  Köpfe: 1 weiß · 2 transparent (`--temp 2=220`) · 3 schwarz · 4 bordeaux (`--temp 4=215`). Test in 0,25 und 0,4 (Dateiname „…_Duese_04“), Serie nur für die 0,4-mm-Düse.
+- **Nach jeder Maßänderung das ganze Projekt neu:** `python3 modelle/led_serie.py alles` (Blöcke test | serie | pass | ecken | zubehoer | aussen, je Block unter 1 Min.); ältere Ordner gleichen Namens mit `git rm -r` entfernen.
+- **Stückplan für einen Raum:** `python3 modelle/led_plan.py --breite <lichtes Maß> --arm <mm> --summe --bild /tmp/plan.png` → `modelle/led_plan.json`, danach `led_serie.py pass ecken`.
+  Der Rest des Maßes geht in die Arme der gewölbten Ecke (`led_winkel.py --bogen 68 --a1 a --a2 a`; Streifen biegt sich dort seitlich mit 87 mm), die Kette ist 4 mm kürzer als das lichte Maß.
+- Toms Dachzimmer: U aus 3450 mm am Balken + je 1000 mm die Schräge hinauf. Angenommener Einbau: Lochschenkel aufs Holz, Knotenseite als Blende zum Raum, Licht nach hinten auf den Putz – **von Tom noch nicht bestätigt**.
+- Lehren: je Druck ~32 min Sockelzeit (Kopfwechsel in jeder Schicht wegen der Innenhaut) → mehrere Stücke je Platte lohnen · dünne stehende Schalen (Bogen-Diffusor) nur mit `wall_generator=arachne` ·
+  Ecke als geraden Rohling bauen und den Mittelteil mit `warp_batch` biegen, dann läuft das Muster durch · `pruefen.py` meldet „Details < 0,45“/„Wand < 0,8“ an Zopf-Rillen und Nut – hier kein Fehler.
+
 ## Herstellerwerte Creator 5 Pro (Recherche 23.11.2026) – in `druck.py` eingebaut, nichts davon gedruckt
 - **Quelle:** Flash-Studio-Profile im Zweig `release_0817` von FlashForge/Orca-Flashforge (neuer als unsere Orca-2.5-Profile), Flashforge-Wiki (FAQ, Filament-Leitfaden, Stützmaterial-PDF), Handbuch, Tests (Notebookcheck, Anton Mansson).
 - **0,25-mm-Filamentprofile** (`drucker/fs_025/*.json`, 1:1 vom Hersteller): `druck.py` legt sie automatisch über das Filament, sobald der Kopf eine 0,25er-Düse hat. PLA 220 °C, PLA-Silk 230, HS-PETG 235 / Bett 70, PA 0,1, Fluss 0,98, **höchstens 2,8 mm³/s (PETG 2)** – vorher galten die 0,4er-Werte (210 °C, 18 mm³/s → Innenwände/Füllung konnten zu wenig Material bekommen). Neue Profile nachziehen: Datei aus `resources/profiles/Flashforge/filament/<Name> @FF C5P 0.25 nozzle.json` kopieren.

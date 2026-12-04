@@ -56,6 +56,8 @@ kurz eintragen, was die Idee getragen hat, was Tom geändert haben wollte und we
 - **0,25-mm-Düse:** dieselbe Vorlage mit Strich 0,35 mm und feineren Blattadern.
 - **Zylinder statt Bogen:** rundum laufendes Bild als Windlicht.
 
+- **Zopf-Abschluss für die LED-Leiste (04.12.2026):** am freien Leistenende kehren die vier Stränge in Schlaufen um, statt an der Endkappe abgeschnitten zu enden – wie ein echter keltischer Bordüren-Abschluss; dazu ein „Bund“-Feld ohne Zopf als Passstück, das sich vor Ort kürzen lässt.
+
 ## Nach jedem Druck nachtragen
 - Was kam so heraus wie gerechnet, was nicht (Foto im Tageslicht und mit Licht dahinter)?
 - Welche Stärke leuchtet wirklich (Himmel 1,5 mm, dünn 0,85 mm sind Schätzwerte)?

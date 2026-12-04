@@ -1,0 +1,88 @@
+{
+ "kopfwechsel": 158,
+ "koepfe_benutzt": [
+  1,
+  3,
+  4
+ ],
+ "name": "ledleiste_profil60",
+ "drucker": "c5pro",
+ "drucker_name": "Flashforge Creator 5 Pro",
+ "datum": "2026-12-04",
+ "ordner": "2026-12-04_ledleiste_profil60_c5pro",
+ "gcode": "LED_Test_Profil_60.gcode",
+ "zeit": "2h 7m 14s",
+ "gramm": "3.18, 0.00, 10.16, 0.09",
+ "meter": "1.07 m, 0.00 m, 3.41 m, 0.03 m",
+ "duese": "220,220,220,215",
+ "bett": "55,55,55,55",
+ "schicht": "0.14",
+ "stufe": "Standard",
+ "infill": 15,
+ "duese_mm": "0.25",
+ "waende": 3,
+ "stuetzen": "aus",
+ "brim": "aus",
+ "gemischt": false,
+ "zusammen": true,
+ "detail": true,
+ "slots": [
+  {
+   "slot": 1,
+   "material": "PLA",
+   "farbe": "weiss"
+  },
+  {
+   "slot": 2,
+   "material": "PLA",
+   "farbe": "leer"
+  },
+  {
+   "slot": 3,
+   "material": "PLA",
+   "farbe": "schwarz"
+  },
+  {
+   "slot": 4,
+   "material": "PLA",
+   "farbe": "bordeaux"
+  }
+ ],
+ "teile": [
+  {
+   "datei": "led_futter.stl",
+   "slot": 1
+  },
+  {
+   "datei": "led_profil.stl",
+   "slot": 3
+  },
+  {
+   "datei": "led_zopf.stl",
+   "slot": 4
+  }
+ ],
+ "quelle": "",
+ "teile_app": [
+  {
+   "datei": "led_futter.stl",
+   "slot": 1
+  },
+  {
+   "datei": "led_profil.stl",
+   "slot": 3
+  },
+  {
+   "datei": "led_zopf.stl",
+   "slot": 4
+  }
+ ],
+ "vorschau": "vorschau.png",
+ "bild_im_gcode": true,
+ "projekt": "LED_Test_Profil_60.3mf",
+ "gruppe": "ledleiste",
+ "gruppe_titel": "LED-Leiste Keltenzopf",
+ "nr": 1,
+ "titel": "Test: Profil 6 cm",
+ "datei": "LED_Test_Profil_60"
+}

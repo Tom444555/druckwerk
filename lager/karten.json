@@ -239,11 +239,16 @@
     "leiste",
     "diffusor",
     "keltenknoten",
-    "steckbar"
+    "steckbar",
+    "dachschräge",
+    "stückplan"
    ],
    "modell": [
     "modelle/led_winkel.py",
-    "modelle/keltenzopf.py"
+    "modelle/keltenzopf.py",
+    "modelle/led_serie.py",
+    "modelle/led_plan.py",
+    "modelle/led_plan.json"
    ]
   },
   "stiftehalter_hannah": {

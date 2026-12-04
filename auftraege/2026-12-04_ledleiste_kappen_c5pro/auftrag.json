@@ -1,0 +1,78 @@
+{
+ "kopfwechsel": 2,
+ "koepfe_benutzt": [
+  3,
+  4
+ ],
+ "name": "ledleiste_kappen",
+ "drucker": "c5pro",
+ "drucker_name": "Flashforge Creator 5 Pro",
+ "datum": "2026-12-04",
+ "ordner": "2026-12-04_ledleiste_kappen_c5pro",
+ "gcode": "LED_Endkappen.gcode",
+ "zeit": "30m 1s",
+ "gramm": "0.00, 0.00, 10.02, 0.07",
+ "meter": "0.00 m, 0.00 m, 3.36 m, 0.02 m",
+ "duese": "210,210,210,215",
+ "bett": "60,60,60,60",
+ "schicht": "0.20",
+ "stufe": "Standard",
+ "infill": 20,
+ "duese_mm": "0.4",
+ "waende": 3,
+ "stuetzen": "aus",
+ "brim": "aus",
+ "gemischt": false,
+ "zusammen": true,
+ "slots": [
+  {
+   "slot": 1,
+   "material": "PLA",
+   "farbe": "leer"
+  },
+  {
+   "slot": 2,
+   "material": "PLA",
+   "farbe": "leer"
+  },
+  {
+   "slot": 3,
+   "material": "PLA",
+   "farbe": "schwarz"
+  },
+  {
+   "slot": 4,
+   "material": "PLA",
+   "farbe": "bordeaux"
+  }
+ ],
+ "teile": [
+  {
+   "datei": "led_kappen.stl",
+   "slot": 3
+  },
+  {
+   "datei": "led_kappen_linien.stl",
+   "slot": 4
+  }
+ ],
+ "quelle": "",
+ "teile_app": [
+  {
+   "datei": "led_kappen.stl",
+   "slot": 3
+  },
+  {
+   "datei": "led_kappen_linien.stl",
+   "slot": 4
+  }
+ ],
+ "vorschau": "vorschau.png",
+ "bild_im_gcode": true,
+ "projekt": "LED_Endkappen.3mf",
+ "gruppe": "ledleiste",
+ "gruppe_titel": "LED-Leiste Keltenzopf",
+ "nr": 12,
+ "titel": "Endkappen-Set (4 Stück)",
+ "datei": "LED_Endkappen"
+}

@@ -1,0 +1,39 @@
+{
+ "breite": 3450,
+ "arm": 1000,
+ "luft": 4,
+ "kette": 3446,
+ "rc": 68.0,
+ "a": 95.0,
+ "ecke": 163.0,
+ "balken": 13,
+ "links": {
+  "stuecke": 3,
+  "pass_mm": 120,
+  "kappe": 4.0,
+  "laenge": 1007.0
+ },
+ "rechts": {
+  "stuecke": 3,
+  "pass_mm": 120,
+  "kappe": 11.0,
+  "laenge": 1014.0
+ },
+ "stueck_240": 19,
+ "passstuecke": {
+  "120": 2
+ },
+ "ecken": 2,
+ "streifen_mm": 5371,
+ "summe": {
+  "stunden": 40.3,
+  "gramm": [
+   167,
+   94,
+   821,
+   12
+  ],
+  "drucke": 49,
+  "fehlt": []
+ }
+}

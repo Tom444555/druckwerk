@@ -1,0 +1,64 @@
+{
+ "kopfwechsel": 0,
+ "koepfe_benutzt": [
+  3
+ ],
+ "name": "ledleiste_clips",
+ "drucker": "c5pro",
+ "drucker_name": "Flashforge Creator 5 Pro",
+ "datum": "2026-12-04",
+ "ordner": "2026-12-04_ledleiste_clips_c5pro",
+ "gcode": "LED_Clips_10.gcode",
+ "zeit": "34m 13s",
+ "gramm": "0.00, 0.00, 11.74",
+ "meter": "0.00 m, 0.00 m, 3.93 m",
+ "duese": "210,210,210",
+ "bett": "60,60,60",
+ "schicht": "0.20",
+ "stufe": "Standard",
+ "infill": 40,
+ "duese_mm": "0.4",
+ "waende": 4,
+ "stuetzen": "aus",
+ "brim": "an",
+ "gemischt": false,
+ "zusammen": false,
+ "slots": [
+  {
+   "slot": 1,
+   "material": "PLA",
+   "farbe": "leer"
+  },
+  {
+   "slot": 2,
+   "material": "PLA",
+   "farbe": "leer"
+  },
+  {
+   "slot": 3,
+   "material": "PLA",
+   "farbe": "schwarz"
+  }
+ ],
+ "teile": [
+  {
+   "datei": "led_clips10.stl",
+   "slot": 3
+  }
+ ],
+ "quelle": "",
+ "teile_app": [
+  {
+   "datei": "led_clips10.stl",
+   "slot": 3
+  }
+ ],
+ "vorschau": "vorschau.png",
+ "bild_im_gcode": true,
+ "projekt": "LED_Clips_10.3mf",
+ "gruppe": "ledleiste",
+ "gruppe_titel": "LED-Leiste Keltenzopf",
+ "nr": 13,
+ "titel": "Wandclips (10 Stück)",
+ "datei": "LED_Clips_10"
+}
