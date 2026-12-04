@@ -118,7 +118,7 @@ def main():
         assert ruf("/api/strom/loeschen", {"id": ruf("/api/strom")["drucke"][0]["id"]})["ok"] and len(ruf("/api/strom")["drucke"]) == 3
         # 4) Verlauf: Punkte kommen im Takt, die Kurve eines fertigen Drucks bleibt erhalten und verschwindet beim Löschen
         a = ruf("/api/strom/verlauf?h=1")["punkte"]
-        assert len(a) > 5 and all(len(p) == 2 for p in a), a[:3]
+        assert len(a) > 5 and all(len(p) == 4 and p[2] <= p[1] <= p[3] for p in a), a[:3]
         ruf("/api/strom/start", {"name": "Kurve"}); Z.update(w=200.0); time.sleep(0.7); Z.update(w=50.0, wh=40.0); time.sleep(0.7)
         assert len(ruf("/api/strom/verlauf?lauf=1")["punkte"]) >= 4
         ruf("/api/strom/ende", {}); kid = ruf("/api/strom")["drucke"][0]["id"]
@@ -130,8 +130,11 @@ def main():
         if "--bild" in sys.argv:
             from playwright.sync_api import sync_playwright
             ruf("/api/strom/start", {"name": "Schecter 240"})
-            for w in (285, 240, 120, 95, 160, 110, 90, 150, 100, 85, 140, 95):
-                Z.update(w=float(w), wh=Z["wh"] + 120); time.sleep(0.25)
+            import math, random
+            random.seed(3)
+            for i in range(90):
+                w = (300 if i < 14 else 118 + 55 * (i % 9 < 3)) + random.uniform(-9, 9) + 12 * math.sin(i / 6)
+                Z.update(w=round(w, 1), wh=Z["wh"] + 6); time.sleep(0.21)
             Z.update(wh=1400.0 if Z["wh"] < 1400 else Z["wh"])
             with sync_playwright() as p:
                 br = p.chromium.launch(); s = br.new_page(viewport={"width": 390, "height": 844})
@@ -139,7 +142,7 @@ def main():
                 s.goto("http://127.0.0.1:8791/"); s.wait_for_timeout(1500)
                 assert s.evaluate("document.documentElement.scrollWidth") == 390 and not fehler, fehler
                 assert "Messung läuft: Schecter 240" in s.inner_text("#wLauf") and "In die App" in s.inner_text("#wListe")
-                assert s.locator("#wBild path").count() == 2 and "Hoch " in s.inner_text("#wWerte") and s.inner_text("#wTitel") == "Laufende Messung", s.inner_text("#wWerte")
+                assert s.locator("#wBild path").count() >= 2 and "Hoch" in s.inner_text("#wWerte") and "kWh" in s.inner_text("#wWerte") and " W" in s.inner_text("#wGross") and s.inner_text("#wTitel") == "Laufende Messung", s.inner_text("#wWerte")
                 kasten = s.locator("#wBild").bounding_box(); s.mouse.move(kasten["x"] + kasten["width"] * 0.7, kasten["y"] + 60)
                 assert " W" in s.locator("#wBild g text").text_content()
                 s.locator("#wWahl button[data-r='24']").click(); s.wait_for_timeout(400); assert s.inner_text("#wTitel") == "Letzte 24 Stunden"
