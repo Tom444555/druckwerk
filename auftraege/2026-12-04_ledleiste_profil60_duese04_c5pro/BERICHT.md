@@ -2,8 +2,8 @@
 
 **Drucker:** Flashforge Creator 5 Pro  
 **Datei für USB:** `LED_Test_Profil_60_Duese_04.gcode`  
-**Druckzeit (geschätzt):** 49m 47s  
-**Filament:** 0.00, 3.55, 11.17, 0.17 g (0.00 m, 1.19 m, 3.75 m, 0.06 m)  
+**Druckzeit (geschätzt):** 49m 59s  
+**Filament:** 0.00, 3.55, 10.95, 0.46 g (0.00 m, 1.19 m, 3.67 m, 0.16 m)  
 
 
 ## Spulen / Köpfe einlegen
@@ -32,7 +32,7 @@
 - `led_profil.stl` → Slot 3 (PLA)
 - `led_zopf.stl` → Slot 4 (PLA)
 
-Kopfwechsel in der .gcode: 112, benutzte Köpfe: 2, 3, 4
+Kopfwechsel in der .gcode: 114, benutzte Köpfe: 2, 3, 4
 > ⚠ Kopf 1 wird nicht benutzt – Farbe/Slot prüfen.
 
 ## Am Drucker

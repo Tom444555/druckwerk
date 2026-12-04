@@ -168,8 +168,9 @@ def bauen(laenge, knoten=False, futter=False, tasche=True, zapfen=True, loecher=
             ps = [affinity.affine_transform(p, [0, -1, 1, 0, mitte, 0]) for p in getattr(geo, 'geoms', [geo]) if not p.is_empty]
             return [cs(p.simplify(0.005)) for p in ps if p.area > min_flaeche]
         linien = platt(g, 0.3)
-        # Linien: Rille 0..VERT leer, darüber Bordeaux VERT..VERT+EINLAGE  -> Linien liegen vertieft
-        einlage = mf.Manifold.batch_boolean([c.extrude(EINLAGE).translate((0, 0, VERT)) for c in linien], mf.OpType.Add)
+        # Linien ab dem Bett (0..VERT+EINLAGE), bündig mit den Strängen. NICHT vertieft: bis 04.12.2026 lagen sie ab VERT in der Luft
+        # (Rille darunter leer, Sichtseite liegt auf dem Bett) -> Toms erster Druck: Bordeaux als loses Fadengewirr.
+        einlage = mf.Manifold.batch_boolean([c.extrude(VERT + EINLAGE) for c in linien], mf.OpType.Add)
         rille = mf.Manifold.batch_boolean([c.extrude(VERT + EINLAGE) for c in linien], mf.OpType.Add)
         # Grund zwischen den Strängen ebenfalls vertieft (schwarz) -> Stränge stehen erhaben wie geschnitzt
         senke = mf.Manifold.batch_boolean([c.extrude(VERT) for c in platt(grund, 0.4)], mf.OpType.Add)
@@ -215,7 +216,7 @@ def ecke(arm=60.0, knoten=True, futter=True, spalt=0.3, aussen=False):
         strich = mf.Manifold.cube((lw, SCH * S2 + 2, EINLAGE + VERT)).translate((-lw / 2, -1, 0)).rotate((0, 0, -45 if aussen else -135)).translate((0, arm, 0))
         strich = strich ^ teile['profil'].hull()
         teile['profil'] = teile['profil'] - strich
-        teile['zopf'] = teile['zopf'] + (strich - mf.Manifold.cube((400, 400, VERT)).translate((-200, -200, 0)))
+        teile['zopf'] = teile['zopf'] + strich          # ab dem Bett, siehe oben
     # Diffusor-Stücke (flach gedruckt): Trapeze, an der Gehrung schräg abgeschnitten
     xa = lambda u: O[0] - u / S2 + DT / S2          # x der Diffusor-Außenkante bei Breite u (Arm-Koordinaten)
     us = np.linspace(-HW, HW, 2)
@@ -278,7 +279,7 @@ def kappen():
         yq = 1.2 if zapfen else lang - 1.2 - lw
         u.append(box(mitte - r0 - lw, yq, mitte + r0 + lw, yq + lw))
         u = unary_union(u).buffer(lw * 0.45, join_style=1).buffer(-lw * 0.45, join_style=1)
-        lin = cs(u).extrude(EINLAGE).translate((0, 0, VERT))
+        lin = cs(u).extrude(EINLAGE + VERT)             # ab dem Bett, siehe oben
         rille = cs(u).extrude(EINLAGE + VERT)
         # Querschnitt-Polygone liegen in (x,y) des Betts: hier x quer, y längs -> passt direkt
         m = m - rille

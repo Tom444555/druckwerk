@@ -494,13 +494,14 @@ So kam `modelle/gitarre_rundum.py` zustande; für ähnliche Vorhaben (Instrument
 
 ## LED-Leiste Keltenzopf (`modelle/led_winkel.py`, `led_serie.py`, `led_plan.py`; Stand 04.12.2026 – nur gerechnet)
 - L-Winkel 28 × 28 mm (Schenkel `SCH`, Wand 2,4), LED-Sitz 10,6 mm auf 45° (Toms RGB-5050, 10 mm), Klipp-Diffusor 0,4 mm transparent (Nut + Rastlippe), 240-mm-Stücke mit Rautenzapfen/Tasche,
-  Sichtseite = Unterseite des Bodenschenkels ohne Löcher mit vertieftem Keltenzopf (`keltenzopf.py`, Periode 30 mm → Stücklängen immer Vielfache von 30), weiße Innenhaut 0,5 mm.
+  Sichtseite = Unterseite des Bodenschenkels ohne Löcher mit Keltenzopf (Stränge und Bordeaux-Linien bündig, Grund 0,4 vertieft) (`keltenzopf.py`, Periode 30 mm → Stücklängen immer Vielfache von 30), weiße Innenhaut 0,5 mm.
   Köpfe seit 04.12. abends (Toms Ansage): **Profile: 2 weiß (Innenhaut) · 3 schwarz · 4 bordeaux (`--temp 4=215`)**; Diffusoren bisher 2 transparent (`--temp 2=220`) – kollidiert mit Weiß auf Kopf 2, Toms Antwort offen (Spule tauschen oder Diffusor auf Kopf 1). Alles für die 0,4-mm-Düse (Test-Dateien heißen „…_Duese_04“; 0,25er-Test nur noch über `led_serie.py test25`).
 - **Nach jeder Maßänderung das ganze Projekt neu:** `python3 modelle/led_serie.py alles` (Blöcke test | platten | ecken | zubehoer | einzeln | aussen; Platten ~4 Min., sonst unter 2 Min.); ältere Ordner gleichen Namens mit `git rm -r` entfernen.
   Gedruckt wird in **Platten** (seit 04.12.2026): 4 Profile bzw. 6 Diffusoren je Druck = mehrere Kopien in einer STL je Farbe (`lege()`), Orca ordnet Baugruppe und Turm selbst an (bei 4 Profilen nur 2,2 mm Luft zum Turm). Ganze Leiste fürs Dachzimmer: rund 34 h in 16 Drucken.
 - **Stückplan für einen Raum:** `python3 modelle/led_plan.py --breite <lichtes Maß> --arm <mm> --summe --bild /tmp/plan.png` → `modelle/led_plan.json`, danach `led_serie.py pass ecken`.
   Der Rest des Maßes geht in die Arme der gewölbten Ecke (`led_winkel.py --bogen 68 --a1 a --a2 a`; Streifen biegt sich dort seitlich mit 87 mm), die Kette ist 4 mm kürzer als das lichte Maß.
 - Toms Dachzimmer: U aus 3450 mm am Balken + je 1000 mm die Schräge hinauf. Angenommener Einbau: Lochschenkel aufs Holz, Knotenseite als Blende zum Raum, Licht nach hinten auf den Putz – **von Tom noch nicht bestätigt**.
+- **Fehler vom 04.12.2026 (erster Druck, Platte mit 4 Profilen):** Bordeaux-Linien lagen im Modell 0,4 mm über dem Bett über einer leeren Rille → Fadengewirr. Seitdem laufen alle Linien ab dem Bett (bündig mit den Strängen), nur der Grund ist noch 0,4 vertieft. **Regel für alle Einlagen auf der Bettseite: unter jeder Farbe muss Material oder das Bett sein; nach dem Slicen mit awk prüfen, ab welcher Höhe jeder Kopf druckt.**
 - Lehren: je Druck ~32 min Sockelzeit (Kopfwechsel in jeder Schicht wegen der Innenhaut) → mehrere Stücke je Platte lohnen · dünne stehende Schalen (Bogen-Diffusor) nur mit `wall_generator=arachne` ·
   Ecke als geraden Rohling bauen und den Mittelteil mit `warp_batch` biegen, dann läuft das Muster durch · `pruefen.py` meldet „Details < 0,45“/„Wand < 0,8“ an Zopf-Rillen und Nut – hier kein Fehler.
 

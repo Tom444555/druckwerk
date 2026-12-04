@@ -1,5 +1,5 @@
 {
- "kopfwechsel": 112,
+ "kopfwechsel": 114,
  "koepfe_benutzt": [
   2,
   3,
@@ -11,9 +11,9 @@
  "datum": "2026-12-04",
  "ordner": "2026-12-04_ledleiste_aussenecke_c5pro",
  "gcode": "LED_Aussenecke.gcode",
- "zeit": "1h 12m 28s",
- "gramm": "0.00, 5.26, 21.68, 0.36",
- "meter": "0.00 m, 1.76 m, 7.27 m, 0.12 m",
+ "zeit": "1h 12m 43s",
+ "gramm": "0.00, 5.26, 21.31, 0.88",
+ "meter": "0.00 m, 1.76 m, 7.14 m, 0.29 m",
  "duese": "210,210,210,215",
  "bett": "60,60,60,60",
  "schicht": "0.20",

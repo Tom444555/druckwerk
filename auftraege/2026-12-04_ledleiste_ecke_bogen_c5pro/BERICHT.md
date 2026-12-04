@@ -2,8 +2,8 @@
 
 **Drucker:** Flashforge Creator 5 Pro  
 **Datei für USB:** `LED_Ecke_gewoelbt.gcode`  
-**Druckzeit (geschätzt):** 1h 48m 37s  
-**Filament:** 0.00, 8.31, 42.21, 0.62 g (0.00 m, 2.79 m, 14.15 m, 0.21 m)  
+**Druckzeit (geschätzt):** 1h 48m 15s  
+**Filament:** 0.00, 8.31, 41.66, 1.41 g (0.00 m, 2.79 m, 13.97 m, 0.47 m)  
 
 
 ## Spulen / Köpfe einlegen
@@ -32,7 +32,7 @@
 - `led_profil.stl` → Slot 3 (PLA)
 - `led_zopf.stl` → Slot 4 (PLA)
 
-Kopfwechsel in der .gcode: 112, benutzte Köpfe: 2, 3, 4
+Kopfwechsel in der .gcode: 114, benutzte Köpfe: 2, 3, 4
 > ⚠ Kopf 1 wird nicht benutzt – Farbe/Slot prüfen.
 
 ## Am Drucker

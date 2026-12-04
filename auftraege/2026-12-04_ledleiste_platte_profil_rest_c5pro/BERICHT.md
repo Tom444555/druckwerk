@@ -2,8 +2,8 @@
 
 **Drucker:** Flashforge Creator 5 Pro  
 **Datei für USB:** `LED_Platte_Profile_Rest.gcode`  
-**Druckzeit (geschätzt):** 5h 11m 42s  
-**Filament:** 0.00, 22.75, 136.70, 2.06 g (0.00 m, 7.63 m, 45.83 m, 0.69 m)  
+**Druckzeit (geschätzt):** 5h 10m 35s  
+**Filament:** 0.00, 22.75, 135.10, 4.41 g (0.00 m, 7.63 m, 45.30 m, 1.48 m)  
 
 
 ## Spulen / Köpfe einlegen
@@ -32,7 +32,7 @@
 - `led_profil.stl` → Slot 3 (PLA)
 - `led_zopf.stl` → Slot 4 (PLA)
 
-Kopfwechsel in der .gcode: 112, benutzte Köpfe: 2, 3, 4
+Kopfwechsel in der .gcode: 114, benutzte Köpfe: 2, 3, 4
 > ⚠ Kopf 1 wird nicht benutzt – Farbe/Slot prüfen.
 
 ## Am Drucker

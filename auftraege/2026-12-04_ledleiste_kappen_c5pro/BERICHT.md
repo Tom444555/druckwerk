@@ -2,8 +2,8 @@
 
 **Drucker:** Flashforge Creator 5 Pro  
 **Datei für USB:** `LED_Endkappen.gcode`  
-**Druckzeit (geschätzt):** 30m 1s  
-**Filament:** 0.00, 0.00, 10.02, 0.07 g (0.00 m, 0.00 m, 3.36 m, 0.02 m)  
+**Druckzeit (geschätzt):** 30m 24s  
+**Filament:** 0.00, 0.00, 9.97, 0.16 g (0.00 m, 0.00 m, 3.34 m, 0.05 m)  
 
 
 ## Spulen / Köpfe einlegen
@@ -31,7 +31,7 @@
 - `led_kappen.stl` → Slot 3 (PLA)
 - `led_kappen_linien.stl` → Slot 4 (PLA)
 
-Kopfwechsel in der .gcode: 2, benutzte Köpfe: 3, 4
+Kopfwechsel in der .gcode: 4, benutzte Köpfe: 3, 4
 > ⚠ Kopf 1, 2 wird nicht benutzt – Farbe/Slot prüfen.
 
 ## Am Drucker

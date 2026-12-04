@@ -247,7 +247,7 @@
   "datei": "Test_Decke"
  },
  {
-  "kopfwechsel": 112,
+  "kopfwechsel": 114,
   "koepfe_benutzt": [
    2,
    3,
@@ -259,9 +259,9 @@
   "datum": "2026-12-04",
   "ordner": "2026-12-04_ledleiste_profil60_duese04_c5pro",
   "gcode": "LED_Test_Profil_60_Duese_04.gcode",
-  "zeit": "49m 47s",
-  "gramm": "0.00, 3.55, 11.17, 0.17",
-  "meter": "0.00 m, 1.19 m, 3.75 m, 0.06 m",
+  "zeit": "49m 59s",
+  "gramm": "0.00, 3.55, 10.95, 0.46",
+  "meter": "0.00 m, 1.19 m, 3.67 m, 0.16 m",
   "duese": "210,210,210,215",
   "bett": "60,60,60,60",
   "schicht": "0.20",
@@ -334,7 +334,7 @@
   "datei": "LED_Test_Profil_60_Duese_04"
  },
  {
-  "kopfwechsel": 112,
+  "kopfwechsel": 114,
   "koepfe_benutzt": [
    2,
    3,
@@ -346,9 +346,9 @@
   "datum": "2026-12-04",
   "ordner": "2026-12-04_ledleiste_profil240_c5pro",
   "gcode": "LED_Profil_240.gcode",
-  "zeit": "1h 37m 59s",
-  "gramm": "0.00, 7.42, 36.21, 0.55",
-  "meter": "0.00 m, 2.49 m, 12.14 m, 0.18 m",
+  "zeit": "1h 37m 40s",
+  "gramm": "0.00, 7.42, 35.70, 1.26",
+  "meter": "0.00 m, 2.49 m, 11.97 m, 0.42 m",
   "duese": "210,210,210,215",
   "bett": "60,60,60,60",
   "schicht": "0.20",
@@ -421,7 +421,7 @@
   "datei": "LED_Profil_240"
  },
  {
-  "kopfwechsel": 112,
+  "kopfwechsel": 114,
   "koepfe_benutzt": [
    2,
    3,
@@ -433,9 +433,9 @@
   "datum": "2026-12-04",
   "ordner": "2026-12-04_ledleiste_platte_profil_rest_c5pro",
   "gcode": "LED_Platte_Profile_Rest.gcode",
-  "zeit": "5h 11m 42s",
-  "gramm": "0.00, 22.75, 136.70, 2.06",
-  "meter": "0.00 m, 7.63 m, 45.83 m, 0.69 m",
+  "zeit": "5h 10m 35s",
+  "gramm": "0.00, 22.75, 135.10, 4.41",
+  "meter": "0.00 m, 7.63 m, 45.30 m, 1.48 m",
   "duese": "210,210,210,215",
   "bett": "60,60,60,60",
   "schicht": "0.20",
@@ -508,7 +508,7 @@
   "datei": "LED_Platte_Profile_Rest"
  },
  {
-  "kopfwechsel": 112,
+  "kopfwechsel": 114,
   "koepfe_benutzt": [
    2,
    3,
@@ -520,9 +520,9 @@
   "datum": "2026-12-04",
   "ordner": "2026-12-04_ledleiste_platte_profil4_c5pro",
   "gcode": "LED_Platte_4_Profile.gcode",
-  "zeit": "5h 7m 39s",
-  "gramm": "0.00, 22.79, 136.50, 2.06",
-  "meter": "0.00 m, 7.64 m, 45.77 m, 0.69 m",
+  "zeit": "5h 5m 31s",
+  "gramm": "0.00, 22.79, 134.91, 4.41",
+  "meter": "0.00 m, 7.64 m, 45.23 m, 1.48 m",
   "duese": "210,210,210,215",
   "bett": "60,60,60,60",
   "schicht": "0.20",
@@ -772,7 +772,7 @@
   "datei": "LED_Platte_6_Diffusoren"
  },
  {
-  "kopfwechsel": 2,
+  "kopfwechsel": 4,
   "koepfe_benutzt": [
    3,
    4
@@ -783,9 +783,9 @@
   "datum": "2026-12-04",
   "ordner": "2026-12-04_ledleiste_kappen_c5pro",
   "gcode": "LED_Endkappen.gcode",
-  "zeit": "30m 1s",
-  "gramm": "0.00, 0.00, 10.02, 0.07",
-  "meter": "0.00 m, 0.00 m, 3.36 m, 0.02 m",
+  "zeit": "30m 24s",
+  "gramm": "0.00, 0.00, 9.97, 0.16",
+  "meter": "0.00 m, 0.00 m, 3.34 m, 0.05 m",
   "duese": "210,210,210,215",
   "bett": "60,60,60,60",
   "schicht": "0.20",
@@ -850,7 +850,7 @@
   "datei": "LED_Endkappen"
  },
  {
-  "kopfwechsel": 112,
+  "kopfwechsel": 114,
   "koepfe_benutzt": [
    2,
    3,
@@ -862,9 +862,9 @@
   "datum": "2026-12-04",
   "ordner": "2026-12-04_ledleiste_ecke_bogen_c5pro",
   "gcode": "LED_Ecke_gewoelbt.gcode",
-  "zeit": "1h 48m 37s",
-  "gramm": "0.00, 8.31, 42.21, 0.62",
-  "meter": "0.00 m, 2.79 m, 14.15 m, 0.21 m",
+  "zeit": "1h 48m 15s",
+  "gramm": "0.00, 8.31, 41.66, 1.41",
+  "meter": "0.00 m, 2.79 m, 13.97 m, 0.47 m",
   "duese": "210,210,210,215",
   "bett": "60,60,60,60",
   "schicht": "0.20",
@@ -1178,7 +1178,7 @@
   "datei": "LED_Aussenecke_Diffusor"
  },
  {
-  "kopfwechsel": 112,
+  "kopfwechsel": 114,
   "koepfe_benutzt": [
    2,
    3,
@@ -1190,9 +1190,9 @@
   "datum": "2026-12-04",
   "ordner": "2026-12-04_ledleiste_aussenecke_c5pro",
   "gcode": "LED_Aussenecke.gcode",
-  "zeit": "1h 12m 28s",
-  "gramm": "0.00, 5.26, 21.68, 0.36",
-  "meter": "0.00 m, 1.76 m, 7.27 m, 0.12 m",
+  "zeit": "1h 12m 43s",
+  "gramm": "0.00, 5.26, 21.31, 0.88",
+  "meter": "0.00 m, 1.76 m, 7.14 m, 0.29 m",
   "duese": "210,210,210,215",
   "bett": "60,60,60,60",
   "schicht": "0.20",

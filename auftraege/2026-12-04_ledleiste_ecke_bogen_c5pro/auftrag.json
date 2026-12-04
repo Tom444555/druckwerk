@@ -1,5 +1,5 @@
 {
- "kopfwechsel": 112,
+ "kopfwechsel": 114,
  "koepfe_benutzt": [
   2,
   3,
@@ -11,9 +11,9 @@
  "datum": "2026-12-04",
  "ordner": "2026-12-04_ledleiste_ecke_bogen_c5pro",
  "gcode": "LED_Ecke_gewoelbt.gcode",
- "zeit": "1h 48m 37s",
- "gramm": "0.00, 8.31, 42.21, 0.62",
- "meter": "0.00 m, 2.79 m, 14.15 m, 0.21 m",
+ "zeit": "1h 48m 15s",
+ "gramm": "0.00, 8.31, 41.66, 1.41",
+ "meter": "0.00 m, 2.79 m, 13.97 m, 0.47 m",
  "duese": "210,210,210,215",
  "bett": "60,60,60,60",
  "schicht": "0.20",

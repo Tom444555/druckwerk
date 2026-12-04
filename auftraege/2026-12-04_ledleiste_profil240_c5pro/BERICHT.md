@@ -2,8 +2,8 @@
 
 **Drucker:** Flashforge Creator 5 Pro  
 **Datei für USB:** `LED_Profil_240.gcode`  
-**Druckzeit (geschätzt):** 1h 37m 59s  
-**Filament:** 0.00, 7.42, 36.21, 0.55 g (0.00 m, 2.49 m, 12.14 m, 0.18 m)  
+**Druckzeit (geschätzt):** 1h 37m 40s  
+**Filament:** 0.00, 7.42, 35.70, 1.26 g (0.00 m, 2.49 m, 11.97 m, 0.42 m)  
 
 
 ## Spulen / Köpfe einlegen
@@ -32,7 +32,7 @@
 - `led_profil.stl` → Slot 3 (PLA)
 - `led_zopf.stl` → Slot 4 (PLA)
 
-Kopfwechsel in der .gcode: 112, benutzte Köpfe: 2, 3, 4
+Kopfwechsel in der .gcode: 114, benutzte Köpfe: 2, 3, 4
 > ⚠ Kopf 1 wird nicht benutzt – Farbe/Slot prüfen.
 
 ## Am Drucker

@@ -1,5 +1,5 @@
 {
- "kopfwechsel": 112,
+ "kopfwechsel": 114,
  "koepfe_benutzt": [
   2,
   3,
@@ -11,9 +11,9 @@
  "datum": "2026-12-04",
  "ordner": "2026-12-04_ledleiste_platte_profil_rest_c5pro",
  "gcode": "LED_Platte_Profile_Rest.gcode",
- "zeit": "5h 11m 42s",
- "gramm": "0.00, 22.75, 136.70, 2.06",
- "meter": "0.00 m, 7.63 m, 45.83 m, 0.69 m",
+ "zeit": "5h 10m 35s",
+ "gramm": "0.00, 22.75, 135.10, 4.41",
+ "meter": "0.00 m, 7.63 m, 45.30 m, 1.48 m",
  "duese": "210,210,210,215",
  "bett": "60,60,60,60",
  "schicht": "0.20",

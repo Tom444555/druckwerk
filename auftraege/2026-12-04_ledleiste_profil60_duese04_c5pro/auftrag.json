@@ -1,5 +1,5 @@
 {
- "kopfwechsel": 112,
+ "kopfwechsel": 114,
  "koepfe_benutzt": [
   2,
   3,
@@ -11,9 +11,9 @@
  "datum": "2026-12-04",
  "ordner": "2026-12-04_ledleiste_profil60_duese04_c5pro",
  "gcode": "LED_Test_Profil_60_Duese_04.gcode",
- "zeit": "49m 47s",
- "gramm": "0.00, 3.55, 11.17, 0.17",
- "meter": "0.00 m, 1.19 m, 3.75 m, 0.06 m",
+ "zeit": "49m 59s",
+ "gramm": "0.00, 3.55, 10.95, 0.46",
+ "meter": "0.00 m, 1.19 m, 3.67 m, 0.16 m",
  "duese": "210,210,210,215",
  "bett": "60,60,60,60",
  "schicht": "0.20",

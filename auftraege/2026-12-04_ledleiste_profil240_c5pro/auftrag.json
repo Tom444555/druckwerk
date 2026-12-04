@@ -1,5 +1,5 @@
 {
- "kopfwechsel": 112,
+ "kopfwechsel": 114,
  "koepfe_benutzt": [
   2,
   3,
@@ -11,9 +11,9 @@
  "datum": "2026-12-04",
  "ordner": "2026-12-04_ledleiste_profil240_c5pro",
  "gcode": "LED_Profil_240.gcode",
- "zeit": "1h 37m 59s",
- "gramm": "0.00, 7.42, 36.21, 0.55",
- "meter": "0.00 m, 2.49 m, 12.14 m, 0.18 m",
+ "zeit": "1h 37m 40s",
+ "gramm": "0.00, 7.42, 35.70, 1.26",
+ "meter": "0.00 m, 2.49 m, 11.97 m, 0.42 m",
  "duese": "210,210,210,215",
  "bett": "60,60,60,60",
  "schicht": "0.20",
