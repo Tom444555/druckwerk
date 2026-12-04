@@ -48,8 +48,11 @@ def plan(breite, arm, luft):
     for s in (li, re_):
         if s['pass_mm']:
             passe[s['pass_mm']] = passe.get(s['pass_mm'], 0) + 1
+    n240 = n + li['stuecke'] + re_['stuecke']
+    rest = n240 % 4 if (n240 % 4 or not passe) else 0      # letzte Profil-Platte: restliche 24er + alle Passstücke
+    platten = dict(voll=(n240 - rest) // 4, rest_240=rest, diffusor6=math.ceil(n240 / 6))
     return dict(breite=breite, arm=arm, luft=luft, kette=ziel, rc=RC, a=a, ecke=ecke, balken=n, links=li, rechts=re_,
-                stueck_240=n + li['stuecke'] + re_['stuecke'], passstuecke=passe, ecken=2, streifen_mm=round(streifen))
+                stueck_240=n240, passstuecke=passe, ecken=2, platten=platten, streifen_mm=round(streifen))
 
 
 def sek(t):
@@ -61,10 +64,11 @@ def summe(pl):
     def auftrag(name):
         o = sorted((ROOT / 'auftraege').glob(f'*_{name}_c5pro'))
         return json.loads((o[-1] / 'auftrag.json').read_text()) if o else None
-    liste = [('ledleiste_profil240', pl['stueck_240']), ('ledleiste_diffusor240', pl['stueck_240']),
-             ('ledleiste_ecke_bogen', 2), ('ledleiste_ecke_diffusor_flach', 2), ('ledleiste_ecke_diffusor_bogen', 2), ('ledleiste_kappen', 1)]
-    for L, anz in pl['passstuecke'].items():
-        liste += [(f'ledleiste_profil{L}', anz), (f'ledleiste_diffusor{L}', anz)]
+    pp = pl['platten']
+    liste = [('ledleiste_profil60_duese04', 1), ('ledleiste_diffusor60_duese04', 1), ('ledleiste_platte_profil4', pp['voll']),
+             ('ledleiste_platte_profil_rest', 1 if (pp['rest_240'] or pl['passstuecke']) else 0), ('ledleiste_ecke_bogen', 2),
+             ('ledleiste_platte_diffusor6', pp['diffusor6']), ('ledleiste_platte_diffusor_rest', 1), ('ledleiste_platte_diffusor_bogen', 1), ('ledleiste_kappen', 1)]
+    liste = [x for x in liste if x[1]]
     t, g, fehlt, starts = 0, [0.0] * 4, [], 0
     for name, anz in liste:
         a = auftrag(name)
@@ -73,7 +77,7 @@ def summe(pl):
         t += anz * sek(a['zeit']); starts += anz
         for i, x in enumerate(a['gramm'].split(',')):
             g[i] += anz * float(x)
-    return dict(stunden=round(t / 3600, 1), gramm=[round(x) for x in g], drucke=starts, fehlt=fehlt)
+    return dict(stunden=round(t / 3600, 1), gramm=[round(x) for x in g], drucke=starts, fehlt=fehlt, liste=liste)
 
 
 # ---------------------------------------------------------------- Zeichnung

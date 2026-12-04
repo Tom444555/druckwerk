@@ -88,21 +88,20 @@ Stand 2026-12-04 – erzeugt von `werkzeug/katalog.py`, nicht von Hand ändern. 
 ### LED-Leiste Keltenzopf (`ledleiste`)
 - Stand: gerechnet · Herkunft: – · Schlagworte: led, leiste, diffusor, keltenknoten, steckbar, dachschräge, stückplan
 - Modell: `modelle/led_winkel.py`, `modelle/keltenzopf.py`, `modelle/led_serie.py`, `modelle/led_plan.py`, `modelle/led_plan.json`
-  - 1. Test: Profil 6 cm → `auftraege/2026-12-04_ledleiste_profil60_c5pro/` · 2h 7m 14s · 3.18, 0.00, 10.16, 0.09 g · K1 PLA weiss, K2 PLA leer, K3 PLA schwarz, K4 PLA bordeaux
-  - 2. Test: Diffusor 6 cm → `auftraege/2026-12-04_ledleiste_diffusor60_c5pro/` · 7m 4s · 0.00, 1.08 g · K1 PLA leer, K2 PLA transparent
-  - 3. Test 0,4: Profil 6 cm → `auftraege/2026-12-04_ledleiste_profil60_duese04_c5pro/` · 49m 47s · 3.55, 0.00, 11.17, 0.17 g · K1 PLA weiss, K2 PLA leer, K3 PLA schwarz, K4 PLA bordeaux
-  - 4. Test 0,4: Diffusor 6 cm → `auftraege/2026-12-04_ledleiste_diffusor60_duese04_c5pro/` · 2m 9s · 0.00, 1.08 g · K1 PLA leer, K2 PLA transparent
-  - 5. Profil 24 cm → `auftraege/2026-12-04_ledleiste_profil240_c5pro/` · 1h 37m 59s · 7.42, 0.00, 36.21, 0.55 g · K1 PLA weiss, K2 PLA leer, K3 PLA schwarz, K4 PLA bordeaux
-  - 6. Diffusor 24 cm → `auftraege/2026-12-04_ledleiste_diffusor240_c5pro/` · 7m 28s · 0.00, 4.24 g · K1 PLA leer, K2 PLA transparent
-  - 7. Passstück 12 cm → `auftraege/2026-12-04_ledleiste_profil120_c5pro/` · 1h 5m 12s · 4.84, 0.00, 19.48, 0.29 g · K1 PLA weiss, K2 PLA leer, K3 PLA schwarz, K4 PLA bordeaux
-  - 8. Diffusor 12 cm → `auftraege/2026-12-04_ledleiste_diffusor120_c5pro/` · 3m 55s · 0.00, 2.13 g · K1 PLA leer, K2 PLA transparent
-  - 9. Ecke gewölbt 16,3 cm → `auftraege/2026-12-04_ledleiste_ecke_bogen_c5pro/` · 1h 48m 37s · 8.31, 0.00, 42.21, 0.62 g · K1 PLA weiss, K2 PLA leer, K3 PLA schwarz, K4 PLA bordeaux
-  - 10. Ecke: Diffusor gerade Teile → `auftraege/2026-12-04_ledleiste_ecke_diffusor_flach_c5pro/` · 6m 11s · 0.00, 3.35 g · K1 PLA leer, K2 PLA transparent
-  - 11. Ecke: Diffusor Bogen → `auftraege/2026-12-04_ledleiste_ecke_diffusor_bogen_c5pro/` · 9m 26s · 0.00, 1.45 g · K1 PLA leer, K2 PLA transparent
-  - 12. Endkappen-Set (4 Stück) → `auftraege/2026-12-04_ledleiste_kappen_c5pro/` · 30m 1s · 0.00, 0.00, 10.02, 0.07 g · K1 PLA leer, K2 PLA leer, K3 PLA schwarz, K4 PLA bordeaux
-  - 13. Wandclips (10 Stück) → `auftraege/2026-12-04_ledleiste_clips_c5pro/` · 34m 13s · 0.00, 0.00, 11.74 g · K1 PLA leer, K2 PLA leer, K3 PLA schwarz
-  - 14. Außenecke 90° → `auftraege/2026-12-04_ledleiste_aussenecke_c5pro/` · 1h 12m 28s · 5.26, 0.00, 21.68, 0.36 g · K1 PLA weiss, K2 PLA leer, K3 PLA schwarz, K4 PLA bordeaux
-  - 15. Diffusor Außenecke → `auftraege/2026-12-04_ledleiste_aussenecke_diffusor_c5pro/` · 5m 7s · 0.00, 2.60 g · K1 PLA leer, K2 PLA transparent
+  - 1. Test: Profil 6 cm → `auftraege/2026-12-04_ledleiste_profil60_duese04_c5pro/` · 49m 47s · 3.55, 0.00, 11.17, 0.17 g · K1 PLA weiss, K2 PLA leer, K3 PLA schwarz, K4 PLA bordeaux
+  - 2. Test: Diffusor 6 cm → `auftraege/2026-12-04_ledleiste_diffusor60_duese04_c5pro/` · 2m 9s · 0.00, 1.08 g · K1 PLA leer, K2 PLA transparent
+  - 3. Platte: 4 × Profil 24 cm (4× drucken) → `auftraege/2026-12-04_ledleiste_platte_profil4_c5pro/` · 5h 7m 39s · 22.79, 0.00, 136.50, 2.06 g · K1 PLA weiss, K2 PLA leer, K3 PLA schwarz, K4 PLA bordeaux
+  - 4. Platte: 3 × Profil 24 cm + 2 × Passstück (1× drucken) → `auftraege/2026-12-04_ledleiste_platte_profil_rest_c5pro/` · 5h 11m 42s · 22.75, 0.00, 136.70, 2.06 g · K1 PLA weiss, K2 PLA leer, K3 PLA schwarz, K4 PLA bordeaux
+  - 5. Ecke gewölbt 16,3 cm (2× drucken) → `auftraege/2026-12-04_ledleiste_ecke_bogen_c5pro/` · 1h 48m 37s · 8.31, 0.00, 42.21, 0.62 g · K1 PLA weiss, K2 PLA leer, K3 PLA schwarz, K4 PLA bordeaux
+  - 6. Platte: 6 × Diffusor 24 cm (4× drucken) → `auftraege/2026-12-04_ledleiste_platte_diffusor6_c5pro/` · 43m 57s · 0.00, 25.27 g · K1 PLA leer, K2 PLA transparent
+  - 7. Platte: Diffusoren für Passstücke und Ecken (1× drucken) → `auftraege/2026-12-04_ledleiste_platte_diffusor_rest_c5pro/` · 19m 43s · 0.00, 10.87 g · K1 PLA leer, K2 PLA transparent
+  - 8. Platte: 2 × Bogen-Diffusor (1× drucken) → `auftraege/2026-12-04_ledleiste_platte_diffusor_bogen_c5pro/` · 16m 27s · 0.00, 2.87 g · K1 PLA leer, K2 PLA transparent
+  - 9. Endkappen-Set (4 Stück) → `auftraege/2026-12-04_ledleiste_kappen_c5pro/` · 30m 1s · 0.00, 0.00, 10.02, 0.07 g · K1 PLA leer, K2 PLA leer, K3 PLA schwarz, K4 PLA bordeaux
+  - 10. Einzeln: Profil 24 cm (Ersatz) → `auftraege/2026-12-04_ledleiste_profil240_c5pro/` · 1h 37m 59s · 7.42, 0.00, 36.21, 0.55 g · K1 PLA weiss, K2 PLA leer, K3 PLA schwarz, K4 PLA bordeaux
+  - 11. Einzeln: Diffusor 24 cm (Ersatz) → `auftraege/2026-12-04_ledleiste_diffusor240_c5pro/` · 7m 28s · 0.00, 4.24 g · K1 PLA leer, K2 PLA transparent
+  - 12. Wandclips (10 Stück) → `auftraege/2026-12-04_ledleiste_clips_c5pro/` · 34m 13s · 0.00, 0.00, 11.74 g · K1 PLA leer, K2 PLA leer, K3 PLA schwarz
+  - 13. Außenecke 90° → `auftraege/2026-12-04_ledleiste_aussenecke_c5pro/` · 1h 12m 28s · 5.26, 0.00, 21.68, 0.36 g · K1 PLA weiss, K2 PLA leer, K3 PLA schwarz, K4 PLA bordeaux
+  - 14. Diffusor Außenecke → `auftraege/2026-12-04_ledleiste_aussenecke_diffusor_c5pro/` · 5m 7s · 0.00, 2.60 g · K1 PLA leer, K2 PLA transparent
 
 ### stiftehalter_hannah (`stiftehalter_hannah`)
 - Stand: gerechnet · Herkunft: – · Schlagworte: stiftehalter, schreibtisch, keltenknoten, name, geschenk

@@ -24,16 +24,59 @@
   "120": 2
  },
  "ecken": 2,
+ "platten": {
+  "voll": 4,
+  "rest_240": 3,
+  "diffusor6": 4
+ },
  "streifen_mm": 5371,
  "summe": {
-  "stunden": 40.3,
+  "stunden": 34.2,
   "gramm": [
-   167,
-   94,
-   821,
+   134,
+   116,
+   788,
    12
   ],
-  "drucke": 49,
-  "fehlt": []
+  "drucke": 16,
+  "fehlt": [],
+  "liste": [
+   [
+    "ledleiste_profil60_duese04",
+    1
+   ],
+   [
+    "ledleiste_diffusor60_duese04",
+    1
+   ],
+   [
+    "ledleiste_platte_profil4",
+    4
+   ],
+   [
+    "ledleiste_platte_profil_rest",
+    1
+   ],
+   [
+    "ledleiste_ecke_bogen",
+    2
+   ],
+   [
+    "ledleiste_platte_diffusor6",
+    4
+   ],
+   [
+    "ledleiste_platte_diffusor_rest",
+    1
+   ],
+   [
+    "ledleiste_platte_diffusor_bogen",
+    1
+   ],
+   [
+    "ledleiste_kappen",
+    1
+   ]
+  ]
  }
 }

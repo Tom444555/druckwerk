@@ -109,7 +109,7 @@ Alte `_kobrax`-Aufträge laufen nicht auf dem Creator 5 Pro – bei Bedarf aus d
 - Nach Änderung an index.html: lokal mit Playwright (390×844) prüfen, dann pushen.
 
 ## Meine Köpfe und Lager-Ordnung (seit 23.11.2026)
-- **Toms Köpfe, Stand 02.12.2026 (von ihm genannt): Kopf 1 grau · Kopf 2 silber (Silk-PLA Professional Lab, Etikett 190–220 °C → `--temp 2=215`; vorher weiß) · Kopf 3 schwarz · Kopf 4 bordeaux (`--temp 4=215`) – sonst PLA, alle mit 0,25-mm-Düse.** (Bordeaux nach Kopf 4 verlegt, weil Kopf 2 teilweise verstopft war; Kopf 2 gereinigt, mit Weiß noch ungeprüft.) Neue Aufträge ohne andere Ansage so belegen
+- **Toms Köpfe, Stand 02.12.2026 (von ihm genannt): Kopf 1 grau · Kopf 2 silber (Silk-PLA Professional Lab, Etikett 190–220 °C → `--temp 2=215`; vorher weiß) · Kopf 3 schwarz · Kopf 4 bordeaux (`--temp 4=215`) – sonst PLA, alle mit 0,25-mm-Düse.** **Seit 04.12.2026 (Tom): alle Köpfe mit 0,4-mm-Düse** (für die LED-Leiste: 1 weiß · 2 transparent · 3 schwarz · 4 bordeaux) – 0,25er-Aufträge passen bis zum Rücktausch nicht; vor dem nächsten Auftrag nach Düse und Spulen fragen. (Bordeaux nach Kopf 4 verlegt, weil Kopf 2 teilweise verstopft war; Kopf 2 gereinigt, mit Weiß noch ungeprüft.) Neue Aufträge ohne andere Ansage so belegen
   (Schwarz ist PLA, nicht mehr PETG). Die Belegung ändert sich mit jedem Spulenwechsel – bei mehrfarbigen Aufträgen kurz fragen, wenn der Stand älter als ein paar Tage ist, und hier nachtragen.
   In die App kommt sie über einen Link, den Tom antippt: `https://tom444555.github.io/druckwerk/#koepfe=1:PLA:grau,2:PLA:weiss,3:PLA:schwarz,4:PLA:bordeaux` (fragt nach, schreibt „Mein Lager“ auf dem Gerät; `index.html → kpMerk`).
 - **Meine Köpfe = eine Wahrheit:** Spulen mit Kopf-Zuordnung aus Wissen → Material → Mein Lager (`druckwerk_spulen`; Kopf-Zeile antippen → Spule wählen, `wissen.js → kopfBlatt`).
@@ -488,8 +488,9 @@ So kam `modelle/gitarre_rundum.py` zustande; für ähnliche Vorhaben (Instrument
 ## LED-Leiste Keltenzopf (`modelle/led_winkel.py`, `led_serie.py`, `led_plan.py`; Stand 04.12.2026 – nur gerechnet)
 - L-Winkel 28 × 28 mm (Schenkel `SCH`, Wand 2,4), LED-Sitz 10,6 mm auf 45° (Toms RGB-5050, 10 mm), Klipp-Diffusor 0,4 mm transparent (Nut + Rastlippe), 240-mm-Stücke mit Rautenzapfen/Tasche,
   Sichtseite = Unterseite des Bodenschenkels ohne Löcher mit vertieftem Keltenzopf (`keltenzopf.py`, Periode 30 mm → Stücklängen immer Vielfache von 30), weiße Innenhaut 0,5 mm.
-  Köpfe: 1 weiß · 2 transparent (`--temp 2=220`) · 3 schwarz · 4 bordeaux (`--temp 4=215`). Test in 0,25 und 0,4 (Dateiname „…_Duese_04“), Serie nur für die 0,4-mm-Düse.
-- **Nach jeder Maßänderung das ganze Projekt neu:** `python3 modelle/led_serie.py alles` (Blöcke test | serie | pass | ecken | zubehoer | aussen, je Block unter 1 Min.); ältere Ordner gleichen Namens mit `git rm -r` entfernen.
+  Köpfe: 1 weiß · 2 transparent (`--temp 2=220`) · 3 schwarz · 4 bordeaux (`--temp 4=215`). Alles für die 0,4-mm-Düse (Test-Dateien heißen „…_Duese_04“; 0,25er-Test nur noch über `led_serie.py test25`).
+- **Nach jeder Maßänderung das ganze Projekt neu:** `python3 modelle/led_serie.py alles` (Blöcke test | platten | ecken | zubehoer | einzeln | aussen; Platten ~4 Min., sonst unter 2 Min.); ältere Ordner gleichen Namens mit `git rm -r` entfernen.
+  Gedruckt wird in **Platten** (seit 04.12.2026): 4 Profile bzw. 6 Diffusoren je Druck = mehrere Kopien in einer STL je Farbe (`lege()`), Orca ordnet Baugruppe und Turm selbst an (bei 4 Profilen nur 2,2 mm Luft zum Turm). Ganze Leiste fürs Dachzimmer: rund 34 h in 16 Drucken.
 - **Stückplan für einen Raum:** `python3 modelle/led_plan.py --breite <lichtes Maß> --arm <mm> --summe --bild /tmp/plan.png` → `modelle/led_plan.json`, danach `led_serie.py pass ecken`.
   Der Rest des Maßes geht in die Arme der gewölbten Ecke (`led_winkel.py --bogen 68 --a1 a --a2 a`; Streifen biegt sich dort seitlich mit 87 mm), die Kette ist 4 mm kürzer als das lichte Maß.
 - Toms Dachzimmer: U aus 3450 mm am Balken + je 1000 mm die Schräge hinauf. Angenommener Einbau: Lochschenkel aufs Holz, Knotenseite als Blende zum Raum, Licht nach hinten auf den Putz – **von Tom noch nicht bestätigt**.

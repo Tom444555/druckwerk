@@ -1,0 +1,87 @@
+{
+ "kopfwechsel": 112,
+ "koepfe_benutzt": [
+  1,
+  3,
+  4
+ ],
+ "name": "ledleiste_platte_profil4",
+ "drucker": "c5pro",
+ "drucker_name": "Flashforge Creator 5 Pro",
+ "datum": "2026-12-04",
+ "ordner": "2026-12-04_ledleiste_platte_profil4_c5pro",
+ "gcode": "LED_Platte_4_Profile.gcode",
+ "zeit": "5h 7m 39s",
+ "gramm": "22.79, 0.00, 136.50, 2.06",
+ "meter": "7.64 m, 0.00 m, 45.77 m, 0.69 m",
+ "duese": "210,210,210,215",
+ "bett": "60,60,60,60",
+ "schicht": "0.20",
+ "stufe": "Standard",
+ "infill": 15,
+ "duese_mm": "0.4",
+ "waende": 3,
+ "stuetzen": "aus",
+ "brim": "aus",
+ "gemischt": false,
+ "zusammen": true,
+ "slots": [
+  {
+   "slot": 1,
+   "material": "PLA",
+   "farbe": "weiss"
+  },
+  {
+   "slot": 2,
+   "material": "PLA",
+   "farbe": "leer"
+  },
+  {
+   "slot": 3,
+   "material": "PLA",
+   "farbe": "schwarz"
+  },
+  {
+   "slot": 4,
+   "material": "PLA",
+   "farbe": "bordeaux"
+  }
+ ],
+ "teile": [
+  {
+   "datei": "led_futter.stl",
+   "slot": 1
+  },
+  {
+   "datei": "led_profil.stl",
+   "slot": 3
+  },
+  {
+   "datei": "led_zopf.stl",
+   "slot": 4
+  }
+ ],
+ "quelle": "",
+ "teile_app": [
+  {
+   "datei": "led_futter.stl",
+   "slot": 1
+  },
+  {
+   "datei": "led_profil.app.stl",
+   "slot": 3
+  },
+  {
+   "datei": "led_zopf.app.stl",
+   "slot": 4
+  }
+ ],
+ "vorschau": "vorschau.png",
+ "bild_im_gcode": true,
+ "projekt": "LED_Platte_4_Profile.3mf",
+ "gruppe": "ledleiste",
+ "gruppe_titel": "LED-Leiste Keltenzopf",
+ "nr": 3,
+ "titel": "Platte: 4 × Profil 24 cm (4× drucken)",
+ "datei": "LED_Platte_4_Profile"
+}
