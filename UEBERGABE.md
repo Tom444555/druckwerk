@@ -1,6 +1,23 @@
 # Übergabe druckwerk
 
-## STAND 04.12.2026, 17:30 Uhr – hier einsteigen (LED-Leiste als Platten, Stiftehalter Hannah, Schecter 240 dünner)
+## STAND 06.12.2026, 15:45 Uhr – hier einsteigen (LED-Leiste: Sichtseite bestätigt, Platten/Ecken bei Tom · Stiftehalter mit Namen)
+
+**Toms Drucker:** alle vier Köpfe mit **0,4-mm-Düse**. Belegung laut Tom (04.12. abends): **Kopf 2 weiß · Kopf 3 schwarz · Kopf 4 bordeaux (215 °C)**; was in Kopf 1 steckt, ist unklar (vermutlich Grau/Silber). **Wo sein Transparent sitzt, hat er trotz dreier Nachfragen nicht gesagt** – die Diffusor-Dateien drucken transparent aus Kopf 2 (220 °C), er muss dafür die Spule in Kopf 2 tauschen oder wir legen sie um. Vor jedem neuen Auftrag kurz nach Düse und Spulen fragen. Die 0,25er-Aufträge (Gitarren, Anhänger, Buddha) passen bis zum Rücktausch nicht.
+
+**LED-Leiste Keltenzopf (Projekt `ledleiste`) – Stand:**
+- 04.12.: erster Druck (4er-Platte, ohne Test) misslang durch **meinen Modellfehler** (Bordeaux-Linien 0,4 mm über dem Bett über leerer Rille → Fadengewirr). Behoben: alle Linien ab dem Bett, ganzes Projekt neu gerechnet. **Am Gerät bestätigt:** 6-cm-Test, Unterseite sauber (Linien scharf, vertiefter Grund ohne Fäden), Tom: „so passt das“.
+- Gültige Dateien liegen im Lager (`auftraege/2026-12-04_ledleiste_*`); Tom hat sie **einzeln** bekommen (nicht als ZIP/Ordner – am Stick sah er sonst „nur Ordner“): 1 Test Profil · 3 Platte 4 Profile (4×, 5 h 06) · 4 Platte Rest 3 Profile + 2 Passstücke (5 h 11) · 5 Ecke gewölbt (2×, 1 h 48) · 8 Bogen-Diffusor (16 min) · 9 Endkappen. Die geraden Diffusor-Platten (2, 6, 7) hat er nur aus der ersten ZIP – unverändert gültig, bei Bedarf einzeln nachschicken.
+- 06.12.: Tom fragte nach den Eckstücken und ob sie für beide Seiten gehen → ja, **dieselbe Ecke zweimal** (U in einer Ebene, beide Ecken biegen gleich herum, Schenkel je 95 mm; Steckrichtung: Arm links von oben nach unten → Ecke → Balken nach rechts → Ecke → Arm rechts nach oben, Zapfen zeigt in Laufrichtung). Nur aus dem Modell abgeleitet, nicht zusammengesteckt. **Was Tom seit dem Test gedruckt hat, weiß ich nicht** – nachfragen.
+- 6 Profile je Platte gehen nicht (Orca-Code -101, Wischturm fest bei x 165), 5 sparen keinen Druck → bleibt bei 4 (`LED_NP`/`LED_RAST` zum Probieren).
+- **Offen:** Diffusor-Klipp und Durchhängen (Datei 2 noch nicht gedruckt) · Wärme-Test (30 min volle Helligkeit; PLA ab ~55 °C weich, Dachzimmer) · Maß 3450 auf den Millimeter (davon hängen nur die Ecken ab) · Einbau-Annahme (Lochschenkel aufs Holz, Knotenseite zum Raum, Licht auf den Putz) weiter unbestätigt · Streifen 5,37 m nötig · Kopf fürs Transparent.
+
+**Stiftehalter mit Lamellen-Hülle + Name „Hannah“** (Toms zwei MakerWorld-STL, Lizenz unbekannt → **nichts davon im Lager**, Dateien nur im Chat; die STL liegen bei Tom, in einer neuen Sitzung muss er sie wieder anhängen): `modelle/stiftehalter_name.py --einsatz … --huelle … --name Hannah --seite lang --lage quer --weite 0.2 --tiefe 0.9 --ziel …`. Tom hat die gültigen Dateien als `1_Stiftehalter_Hannah_Einsatz.gcode` (Kopf 4 bordeaux + **Kopf 2 weiß**, 8 h 37, 158 g) und `2_Stiftehalter_Hannah_Huelle.gcode` (Kopf 3 schwarz, 10 h 10, 254 g). Nur gerechnet. Offen: Passung (Hülle 0,2 mm je Seite geweitet), 38-mm-Brücke über dem Fenster, ob die 6 mm hohe Schrift sauber kommt, Ablegen im privaten Lager erst auf Toms Ja. Angenommen: Halter steht auf dem schrägen Boden (lehnt 20°), „lange Seite“ = die hohe Seite. Einzelheiten und überholte Fassungen im Block darunter.
+
+**Sonst unverändert offen:** Stiftehalter „Hannah“ (eigener Entwurf, Schrift im Fußring – Toms Urteil fehlt) · Schecter 240 dünner + Decken-Tests (brauchen 0,25er-Düsen) · Strom-Messung mit der Brücke (Strompreis, erster gemessener Druck).
+
+**Arbeitsweise (Tom, Plan Pro):** sparsam, direkt selbst arbeiten, kurz und handytauglich antworten, immer sagen, was nur gerechnet ist, genau das tun, was er sagt. **Neue Regeln aus dieser Sitzung:** (1) Druckdateien einzeln mit Nummer vorn schicken, direkt auf die oberste Ebene des Sticks. (2) Bei Einlagen auf der Bettseite muss unter jeder Farbe Material oder das Bett sein; nach jedem Slicen prüfen, ab welcher Höhe jeder Kopf druckt. (3) Erst das kleine Testteil, dann die langen Platten – Tom freundlich daran erinnern. Nach einer Chat-Zusammenfassung liegen Toms Fotos und Anhänge weiter unter `/mnt/user-data/uploads/`.
+
+## STAND 04.12.2026, 17:30 Uhr (Verlauf dieser Sitzung, Einzelheiten weiter gültig; oben steht der aktuelle Stand)
 
 **Toms Drucker jetzt:** alle vier Köpfe mit **0,4-mm-Düse** (seit 04.12., von ihm genannt). Für die LED-Leiste: Kopf 1 weiß · 2 transparent (Smart Print PLA, 220 °C) · 3 schwarz · 4 bordeaux (215 °C). Die 0,25er-Aufträge (Gitarren, Anhänger, Buddha) passen bis zum Rücktausch nicht – vor jedem neuen Auftrag kurz nach Düse und Spulen fragen.
 
