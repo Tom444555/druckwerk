@@ -1,5 +1,161 @@
 [
  {
+  "kopfwechsel": 4,
+  "koepfe_benutzt": [
+   3,
+   4
+  ],
+  "name": "ledleiste_stosskappe1",
+  "drucker": "c5pro",
+  "drucker_name": "Flashforge Creator 5 Pro",
+  "datum": "2026-12-07",
+  "ordner": "2026-12-07_ledleiste_stosskappe1_c5pro",
+  "gcode": "LED_Stosskappe_Probe.gcode",
+  "zeit": "11m 10s",
+  "gramm": "0.00, 0.00, 2.16, 0.22",
+  "meter": "0.00 m, 0.00 m, 0.72 m, 0.07 m",
+  "duese": "210,210,210,215",
+  "bett": "60,60,60,60",
+  "schicht": "0.20",
+  "stufe": "Standard",
+  "infill": 100,
+  "duese_mm": "0.4",
+  "waende": 3,
+  "stuetzen": "auto",
+  "brim": "aus",
+  "gemischt": false,
+  "zusammen": true,
+  "slots": [
+   {
+    "slot": 1,
+    "material": "PLA",
+    "farbe": "leer"
+   },
+   {
+    "slot": 2,
+    "material": "PLA",
+    "farbe": "leer"
+   },
+   {
+    "slot": 3,
+    "material": "PLA",
+    "farbe": "schwarz"
+   },
+   {
+    "slot": 4,
+    "material": "PLA",
+    "farbe": "bordeaux"
+   }
+  ],
+  "teile": [
+   {
+    "datei": "led_stosskappe_1.stl",
+    "slot": 3
+   },
+   {
+    "datei": "led_stosskappe_linien_1.stl",
+    "slot": 4
+   }
+  ],
+  "quelle": "",
+  "teile_app": [
+   {
+    "datei": "led_stosskappe_1.stl",
+    "slot": 3
+   },
+   {
+    "datei": "led_stosskappe_linien_1.stl",
+    "slot": 4
+   }
+  ],
+  "vorschau": "vorschau.png",
+  "bild_im_gcode": true,
+  "projekt": "LED_Stosskappe_Probe.3mf",
+  "gruppe": "ledleiste",
+  "gruppe_titel": "LED-Leiste Keltenzopf",
+  "nr": 15,
+  "titel": "Stoßkappe Probe (1×)",
+  "datei": "LED_Stosskappe_Probe"
+ },
+ {
+  "kopfwechsel": 4,
+  "koepfe_benutzt": [
+   3,
+   4
+  ],
+  "name": "ledleiste_stosskappe10",
+  "drucker": "c5pro",
+  "drucker_name": "Flashforge Creator 5 Pro",
+  "datum": "2026-12-07",
+  "ordner": "2026-12-07_ledleiste_stosskappe10_c5pro",
+  "gcode": "LED_Stosskappen_10x.gcode",
+  "zeit": "1h 8m 56s",
+  "gramm": "0.00, 0.00, 21.02, 1.41",
+  "meter": "0.00 m, 0.00 m, 7.05 m, 0.47 m",
+  "duese": "210,210,210,215",
+  "bett": "60,60,60,60",
+  "schicht": "0.20",
+  "stufe": "Standard",
+  "infill": 100,
+  "duese_mm": "0.4",
+  "waende": 3,
+  "stuetzen": "auto",
+  "brim": "aus",
+  "gemischt": false,
+  "zusammen": true,
+  "slots": [
+   {
+    "slot": 1,
+    "material": "PLA",
+    "farbe": "leer"
+   },
+   {
+    "slot": 2,
+    "material": "PLA",
+    "farbe": "leer"
+   },
+   {
+    "slot": 3,
+    "material": "PLA",
+    "farbe": "schwarz"
+   },
+   {
+    "slot": 4,
+    "material": "PLA",
+    "farbe": "bordeaux"
+   }
+  ],
+  "teile": [
+   {
+    "datei": "led_stosskappe_10.stl",
+    "slot": 3
+   },
+   {
+    "datei": "led_stosskappe_linien_10.stl",
+    "slot": 4
+   }
+  ],
+  "quelle": "",
+  "teile_app": [
+   {
+    "datei": "led_stosskappe_10.stl",
+    "slot": 3
+   },
+   {
+    "datei": "led_stosskappe_linien_10.stl",
+    "slot": 4
+   }
+  ],
+  "vorschau": "vorschau.png",
+  "bild_im_gcode": true,
+  "projekt": "LED_Stosskappen_10x.3mf",
+  "gruppe": "ledleiste",
+  "gruppe_titel": "LED-Leiste Keltenzopf",
+  "nr": 16,
+  "titel": "Stoßkappen (10 Stück)",
+  "datei": "LED_Stosskappen_10x"
+ },
+ {
   "kopfwechsel": 114,
   "koepfe_benutzt": [
    2,
