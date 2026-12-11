@@ -512,7 +512,8 @@ def main():
                         f"{'ebenfalls aus Kopf ' + str(a.stuetz_kopf) if a.stuetz_koerper else 'im Hauptmaterial'}. "
                         "Flashforge: bei PLA/PETG/PVA/TPU Deckel ab, Tür auf, Kammerheizung aus (über 45 °C verstopft die Düse).")
     for ex in a.extra:                        # Zusätze zuletzt: gelten auch gegenüber --wie
-        k, v = ex.split("=", 1); prozess[k.strip()] = v.strip()
+        k, v = ex.split("=", 1); k, v = k.strip(), v.strip()
+        prozess[k] = [v] if k in ("wipe_tower_x", "wipe_tower_y") else v   # Turmlage ist je Platte eine Liste
     # Druckplatte: bestimmt die Betttemperatur (Cool Plate = 35 °C bei PLA!). Kommt aus drucker/*.json.
     platte = cfg.get("platte", "Textured PEI Plate")
     maschine["default_bed_type"] = platte
@@ -560,7 +561,7 @@ def main():
         if Path(s).resolve().parent != ziel.resolve():
             shutil.copy(s, ziel / Path(s).name)
 
-    cmd = [str(ORCA), "--slice", "0", "--arrange", "1", "--orient", "0",
+    cmd = [str(ORCA), "--slice", "0", "--arrange", os.environ.get("DRUCK_ARRANGE", "1"), "--orient", "0",   # DRUCK_ARRANGE=0: Lage aus der STL behalten (Turm frei halten)
            "--load-settings", f"{mp};{pp}",
            "--load-filaments", ";".join(fil_pfade),
            "--allow-multicolor-oneplate", "--export-statistics",

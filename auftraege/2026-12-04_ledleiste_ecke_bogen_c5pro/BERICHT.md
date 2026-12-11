@@ -2,8 +2,8 @@
 
 **Drucker:** Flashforge Creator 5 Pro  
 **Datei für USB:** `LED_Ecke_gewoelbt.gcode`  
-**Druckzeit (geschätzt):** 1h 56m 31s  
-**Filament:** 0.00, 8.31, 42.69, 1.41 g (0.00 m, 2.79 m, 14.31 m, 0.47 m)  
+**Druckzeit (geschätzt):** 1h 56m 56s  
+**Filament:** 0.00, 8.30, 42.71, 1.41 g (0.00 m, 2.78 m, 14.32 m, 0.47 m)  
 
 
 ## Spulen / Köpfe einlegen
@@ -23,7 +23,7 @@
 - Wände: Profil-Standard
 - Kopf 4: Düsentemperatur von Hand auf 215 °C gesetzt (--temp).
 - Stützen: aus
-- Brim: an
+- Brim: auto
 - Düsentemperatur: 210,210,210,215 °C, Bett: 60,60,60,60 °C
 
 ## Teile
