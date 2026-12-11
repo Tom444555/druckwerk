@@ -265,6 +265,24 @@
    "modell": [
     "modelle/stiftehalter_knoten.py"
    ]
+  },
+  "mikrohalter": {
+   "bereich": "musik",
+   "stand": "gerechnet",
+   "herkunft": "",
+   "schlagworte": [
+    "mikrofon",
+    "wandhalter",
+    "keltenzopf"
+   ]
   }
+ },
+ "mikrohalter": {
+  "modell": [
+   "modelle/mikrohalter.py",
+   "modelle/mikrohalter_zier.py"
+  ],
+  "bereich": "musik",
+  "stand": "gerechnet"
  }
 }

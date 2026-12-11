@@ -1,0 +1,64 @@
+{
+ "kopfwechsel": 0,
+ "koepfe_benutzt": [
+  3
+ ],
+ "name": "mikrohalter",
+ "drucker": "c5pro",
+ "drucker_name": "Flashforge Creator 5 Pro",
+ "datum": "2026-12-11",
+ "ordner": "2026-12-11_mikrohalter_c5pro",
+ "gcode": "Mikrohalter.gcode",
+ "zeit": "1h 13m 6s",
+ "gramm": "0.00, 0.00, 13.46",
+ "meter": "0.00 m, 0.00 m, 4.41 m",
+ "duese": "235,235,235",
+ "bett": "70,70,70",
+ "schicht": "0.20",
+ "stufe": "Standard",
+ "infill": 40,
+ "duese_mm": "0.4",
+ "waende": 3,
+ "stuetzen": "aus",
+ "brim": "an",
+ "gemischt": false,
+ "zusammen": false,
+ "slots": [
+  {
+   "slot": 1,
+   "material": "PETG",
+   "farbe": "leer"
+  },
+  {
+   "slot": 2,
+   "material": "PETG",
+   "farbe": "leer"
+  },
+  {
+   "slot": 3,
+   "material": "PETG",
+   "farbe": "schwarz"
+  }
+ ],
+ "teile": [
+  {
+   "datei": "mikrohalter.stl",
+   "slot": 3
+  }
+ ],
+ "quelle": "",
+ "teile_app": [
+  {
+   "datei": "mikrohalter.stl",
+   "slot": 3
+  }
+ ],
+ "vorschau": "vorschau.png",
+ "bild_im_gcode": true,
+ "projekt": "Mikrohalter.3mf",
+ "gruppe": "mikrohalter",
+ "gruppe_titel": "Mikrofon-Wandhalter",
+ "nr": 1,
+ "titel": "Halter",
+ "datei": "Mikrohalter"
+}

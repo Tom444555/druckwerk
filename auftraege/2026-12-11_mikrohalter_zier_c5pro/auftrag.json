@@ -1,0 +1,69 @@
+{
+ "kopfwechsel": 0,
+ "koepfe_benutzt": [
+  4
+ ],
+ "name": "mikrohalter_zier",
+ "drucker": "c5pro",
+ "drucker_name": "Flashforge Creator 5 Pro",
+ "datum": "2026-12-11",
+ "ordner": "2026-12-11_mikrohalter_zier_c5pro",
+ "gcode": "Mikrohalter_Zier.gcode",
+ "zeit": "7m 15s",
+ "gramm": "0.00, 0.00, 0.00, 1.49",
+ "meter": "0.00 m, 0.00 m, 0.00 m, 0.50 m",
+ "duese": "210,210,210,215",
+ "bett": "60,60,60,60",
+ "schicht": "0.12",
+ "stufe": "Standard",
+ "infill": 100,
+ "duese_mm": "0.4",
+ "waende": 2,
+ "stuetzen": "aus",
+ "brim": "aus",
+ "gemischt": false,
+ "zusammen": false,
+ "slots": [
+  {
+   "slot": 1,
+   "material": "PLA",
+   "farbe": "leer"
+  },
+  {
+   "slot": 2,
+   "material": "PLA",
+   "farbe": "leer"
+  },
+  {
+   "slot": 3,
+   "material": "PLA",
+   "farbe": "leer"
+  },
+  {
+   "slot": 4,
+   "material": "PLA",
+   "farbe": "bordeaux"
+  }
+ ],
+ "teile": [
+  {
+   "datei": "mikrohalter_zier.stl",
+   "slot": 4
+  }
+ ],
+ "quelle": "",
+ "teile_app": [
+  {
+   "datei": "mikrohalter_zier.stl",
+   "slot": 4
+  }
+ ],
+ "vorschau": "vorschau.png",
+ "bild_im_gcode": true,
+ "projekt": "Mikrohalter_Zier.3mf",
+ "gruppe": "mikrohalter",
+ "gruppe_titel": "Mikrofon-Wandhalter",
+ "nr": 2,
+ "titel": "Zierring und Augenkappen",
+ "datei": "Mikrohalter_Zier"
+}
