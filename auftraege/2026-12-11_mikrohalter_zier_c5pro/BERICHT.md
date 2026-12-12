@@ -2,8 +2,8 @@
 
 **Drucker:** Flashforge Creator 5 Pro  
 **Datei für USB:** `Mikrohalter_Zier.gcode`  
-**Druckzeit (geschätzt):** 7m 15s  
-**Filament:** 0.00, 0.00, 0.00, 1.49 g (0.00 m, 0.00 m, 0.00 m, 0.50 m)  
+**Druckzeit (geschätzt):** 18m 11s  
+**Filament:** 0.00, 0.00, 0.00, 1.51 g (0.00 m, 0.00 m, 0.00 m, 0.51 m)  
 
 
 ## Spulen / Köpfe einlegen
@@ -18,10 +18,12 @@
 ## Einstellungen
 
 - Düse: 0.4 mm (alle Köpfe)
-- Schichthöhe: 0.12 mm (Standard)
+- Schichthöhe: 0.08 mm (Standard)
 - Füllung: 100 %
 - Wände: 2
+- Sichtteil-Paket: 2 Wände (Reihenfolge wie Profil), Arachne, 5 Deck- und 5 Bodenschichten, Außenwand ≤ 45, Innenwand ≤ 100, erste Schicht ≤ 30, Überhänge/Brücken ≤ 30 mm/s, Fahrwege meiden Wände, Naht hinten. Gerechnet, am Gerät noch nicht bestätigt.
 - Kopf 4: Düsentemperatur von Hand auf 215 °C gesetzt (--temp).
+- Schrägnaht an der Außenkontur (Start 10 % der Schichthöhe, Rampe 8 mm, nur an runden Konturen, nicht in der ersten Schicht). Gerechnet, am Gerät nicht bestätigt.
 - Stützen: aus
 - Brim: aus
 - Düsentemperatur: 210,210,210,215 °C, Bett: 60,60,60,60 °C

@@ -7,12 +7,12 @@
   "name": "mikrohalter_zier",
   "drucker": "c5pro",
   "drucker_name": "Flashforge Creator 5 Pro",
-  "datum": "2026-12-11",
+  "datum": "2026-12-12",
   "ordner": "2026-12-11_mikrohalter_zier_c5pro",
   "gcode": "Mikrohalter_Zier.gcode",
-  "zeit": "7m 15s",
-  "gramm": "0.00, 0.00, 0.00, 1.49",
-  "meter": "0.00 m, 0.00 m, 0.00 m, 0.50 m",
+  "zeit": "18m 11s",
+  "gramm": "0.00, 0.00, 0.00, 1.51",
+  "meter": "0.00 m, 0.00 m, 0.00 m, 0.51 m",
   "duese": "210,210,210,215",
   "bett": "60,60,60,60",
   "schicht": "0.12",
@@ -76,15 +76,15 @@
   "name": "mikrohalter",
   "drucker": "c5pro",
   "drucker_name": "Flashforge Creator 5 Pro",
-  "datum": "2026-12-11",
+  "datum": "2026-12-12",
   "ordner": "2026-12-11_mikrohalter_c5pro",
   "gcode": "Mikrohalter.gcode",
-  "zeit": "1h 13m 6s",
-  "gramm": "0.00, 0.00, 13.46",
-  "meter": "0.00 m, 0.00 m, 4.41 m",
+  "zeit": "3h 19m 5s",
+  "gramm": "0.00, 0.00, 13.80",
+  "meter": "0.00 m, 0.00 m, 4.52 m",
   "duese": "235,235,235",
   "bett": "70,70,70",
-  "schicht": "0.20",
+  "schicht": "0.12",
   "stufe": "Standard",
   "infill": 40,
   "duese_mm": "0.4",
@@ -112,14 +112,14 @@
   ],
   "teile": [
    {
-    "datei": "mikrohalter.stl",
+    "datei": "mikrohalter_gedreht.stl",
     "slot": 3
    }
   ],
   "quelle": "",
   "teile_app": [
    {
-    "datei": "mikrohalter.stl",
+    "datei": "mikrohalter_gedreht.stl",
     "slot": 3
    }
   ],
