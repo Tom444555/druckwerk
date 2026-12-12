@@ -3,32 +3,30 @@
 **Drucker:** Flashforge Creator 5 Pro  
 **Datei für USB:** `Mikrohalter.gcode`  
 **Druckzeit (geschätzt):** 3h 19m 5s  
-**Filament:** 0.00, 0.00, 13.80 g (0.00 m, 0.00 m, 4.52 m)  
+**Filament:** 0.00, 0.00, 13.75 g (0.00 m, 0.00 m, 4.61 m)  
 
 
 ## Spulen / Köpfe einlegen
 
 | Slot | Material | Farbe | Profil |
 |---|---|---|---|
-| 1 | PETG | leer | Flashforge HS PETG @FF C5P |
-| 2 | PETG | leer | Flashforge HS PETG @FF C5P |
-| 3 | PETG | schwarz | Flashforge HS PETG @FF C5P |
+| 1 | PLA | leer | Flashforge PLA Basic @FF C5P |
+| 2 | PLA | leer | Flashforge PLA Basic @FF C5P |
+| 3 | PLA | schwarz | Flashforge PLA Basic @FF C5P |
 
 ## Einstellungen
 
 - Düse: 0.4 mm (alle Köpfe)
-- Schichthöhe: 0.08 mm (Standard)
-- Füllung: 40 %
-- Wände: 3
-- Sichtteil-Paket: 3 Wände (innen-außen-innen), Arachne, 5 Deck- und 5 Bodenschichten, Außenwand ≤ 45, Innenwand ≤ 100, erste Schicht ≤ 30, Überhänge/Brücken ≤ 30 mm/s, Fahrwege meiden Wände, Naht hinten. Gerechnet, am Gerät noch nicht bestätigt.
-- Schrägnaht an der Außenkontur (Start 10 % der Schichthöhe, Rampe 8 mm, nur an runden Konturen, nicht in der ersten Schicht). Gerechnet, am Gerät nicht bestätigt.
+- Schichthöhe: 0.12 mm (Standard)
+- Füllung: 15 %
+- Wände: Profil-Standard
 - Stützen: aus
-- Brim: an
-- Düsentemperatur: 235,235,235 °C, Bett: 70,70,70 °C
+- Brim: auto
+- Düsentemperatur: 210,210,210 °C, Bett: 55,55,55 °C
 
 ## Teile
 
-- `mikrohalter_gedreht.stl` → Slot 3 (PETG)
+- `mikrohalter_gedreht.stl` → Slot 3 (PLA)
 
 Kopfwechsel in der .gcode: 0, benutzte Köpfe: 3
 > ⚠ Kopf 1, 2 wird nicht benutzt – Farbe/Slot prüfen.

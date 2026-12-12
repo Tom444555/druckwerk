@@ -2,8 +2,8 @@
 
 **Drucker:** Flashforge Creator 5 Pro  
 **Datei für USB:** `LED_Platte_4_Profile.gcode`  
-**Druckzeit (geschätzt):** 5h 5m 31s  
-**Filament:** 0.00, 22.79, 134.91, 4.41 g (0.00 m, 7.64 m, 45.23 m, 1.48 m)  
+**Druckzeit (geschätzt):** 5h 24m 38s  
+**Filament:** 0.00, 22.75, 136.80, 4.41 g (0.00 m, 7.63 m, 45.87 m, 1.48 m)  
 
 
 ## Spulen / Köpfe einlegen
@@ -20,10 +20,10 @@
 - Düse: 0.4 mm (alle Köpfe)
 - Schichthöhe: 0.20 mm (Standard)
 - Füllung: 15 %
-- Wände: 3
+- Wände: Profil-Standard
 - Kopf 4: Düsentemperatur von Hand auf 215 °C gesetzt (--temp).
 - Stützen: aus
-- Brim: aus
+- Brim: auto
 - Düsentemperatur: 210,210,210,215 °C, Bett: 60,60,60,60 °C
 
 ## Teile
