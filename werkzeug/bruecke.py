@@ -18,9 +18,12 @@ rechnet kWh und Kosten aus. Mit eingerichtetem Drucker startet und beendet sie d
 über die Knöpfe „Messung starten / beenden“. Ergebnisse: ~/.druckwerk/strom.json. Nur gegen eine nachgestellte
 Steckdose geprüft.
 """
-import argparse, http.client, json, os, re, socket, sys, tempfile, threading, time, urllib.parse, urllib.request, uuid, webbrowser
+import argparse, http.client, json, os, re, shutil, socket, sys, tempfile, threading, time, urllib.parse, urllib.request, uuid, webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import kamera   # Kamera mit Neuverbinden + Zeitraffer (werkzeug/kamera.py, liegt neben dieser Datei)
 
 ORDNER = Path(os.environ.get("DRUCKWERK_ORDNER", Path.home() / ".druckwerk"))
 DATEI = ORDNER / "drucker.json"
@@ -332,6 +335,21 @@ def status():
             "kamera": d.get("cameraStreamUrl") or f"http://{lade()['ip'].partition(':')[0]}:8080/?action=stream"}
 
 
+def kamera_url():
+    c = lade()
+    if c.get("kamera"):
+        return c["kamera"]
+    ip = (c.get("ip") or "").partition(":")[0]
+    return f"http://{ip}:8080/?action=stream" if ip else ""
+
+
+def kamera_status():
+    try:
+        return status() if lade().get("serial") else None
+    except Exception:
+        return None
+
+
 def hochladen(lid, url, name):
     """Datei von Pages holen und an den Drucker schicken – OHNE zu starten."""
     L = LAUF[lid]
@@ -434,7 +452,7 @@ button.z{background:#e5e5ea;color:#1c1c1e}button.r{background:#ff3b30}button:dis
 <div id="wTitel" class="h" style="font-weight:600"></div><div class="gz"><b id="wGross"></b><span id="wPfeil"></span></div><div class="ka" id="wWerte"></div>
 <svg id="wBild" role="img" aria-label="Leistung in Watt über die Zeit"></svg><div id="wLeer" class="h" hidden></div>
 <div id="wListe"></div><div id="wSumme" class="h"></div></div>
-<div class="k"><h2>Kamera</h2><button class="z" id="kAn" style="margin-top:0">Kamera zeigen</button><img id="kBild" hidden style="width:100%;border-radius:10px;margin-top:8px" alt=""></div>
+<div class="k"><h2>Kamera</h2><button class="z" id="kAn" style="margin-top:0">Kamera zeigen</button> <a href="/kamera" style="margin-left:8px">Groß, ohne Abbruch &amp; Zeitraffer ›</a><img id="kBild" hidden style="width:100%;border-radius:10px;margin-top:8px" alt=""></div>
 <div class="k"><h2>Aus dem Lager</h2><input type="text" id="lSuch" placeholder="Suchen …"><div id="lager" class="h">…</div></div>
 <div class="k"><h2>Auf dem Drucker</h2><div id="liste" class="h">…</div></div>
 <div class="k" id="andere" hidden><h2>Auf iPad und iPhone öffnen</h2><div id="aAdr"></div><p class="h">Im selben WLAN in Safari öffnen und „Zum Home-Bildschirm“ wählen. Der Mac muss an sein.</p><a id="aApp" class="h" target="_blank" rel="noopener">Diese Brücke in der Druckwerk-App merken</a></div>
@@ -469,7 +487,7 @@ async function stand(){try{const s=await ruf("/api/status");
  if(!s.ok){$("sText").innerHTML='<span class="f"></span>';$("sText").firstChild.textContent=s.text;$("sKnopf").hidden=true;if(s.leer)$("ein").open=true;return}
  const laeuft=s.zustand&&!/ready|idle|completed|cancel/i.test(s.zustand);
  $("sText").textContent=s.name+" · "+(s.zustand||"?")+(laeuft&&s.datei?" · "+s.datei+" · "+Math.round(s.anteil*100)+" %"+(s.rest_s?" · noch "+zeit(s.rest_s):""):"");
- kam=s.kamera||"";$("sBalken").style.width=(laeuft?s.anteil*100:0)+"%";$("sKnopf").hidden=!laeuft;
+ kam="/kamera/stream";$("sBalken").style.width=(laeuft?s.anteil*100:0)+"%";$("sKnopf").hidden=!laeuft;
  const t=$("sTemp");t.textContent="";(s.koepfe||[]).forEach((w,i)=>{const e=document.createElement("span");e.textContent="Kopf "+(i+1)+": "+Math.round(w)+"° / "+Math.round((s.koepfe_soll||[])[i]||0)+"°";t.append(e)});
  if(s.bett!=null){const e=document.createElement("span");e.textContent="Bett: "+Math.round(s.bett)+"° / "+Math.round(s.bett_soll||0)+"°";t.append(e)}
  if(s.kammer!=null&&s.kammer>-50){const e=document.createElement("span");e.textContent="Kammer: "+Math.round(s.kammer)+"°";t.append(e)}
@@ -575,6 +593,28 @@ class Anfrage(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(roh)
 
+    def kamera_strom(self):
+        """Verteilt das Kamerabild als MJPEG an diesen Zuschauer; die Brücke hält nur eine Verbindung zum Drucker."""
+        self.send_response(200)
+        self.send_header("Content-Type", "multipart/x-mixed-replace; boundary=bild")
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        kamera.K["zuschauer"] += 1
+        nr = 0
+        try:
+            while True:
+                b, nr2 = kamera.warte_bild(nr, 15)
+                if not b or nr2 == nr:
+                    continue
+                nr = nr2
+                self.wfile.write(b"--bild\r\nContent-Type: image/jpeg\r\nContent-Length: " + str(len(b)).encode() + b"\r\n\r\n" + b + b"\r\n")
+                self.wfile.flush()
+        except Exception:
+            pass
+        finally:
+            kamera.K["zuschauer"] -= 1
+            kamera.K["zuletzt"] = time.time()
+
     def eigen(self):
         """Nur Aufrufe von der eigenen Seite annehmen (keine fremde Webseite darf den Drucker steuern)."""
         o = self.headers.get("Origin")
@@ -586,6 +626,34 @@ class Anfrage(BaseHTTPRequestHandler):
         try:
             if u.path == "/":
                 return self.antwort(SEITE, art="text/html")
+            if u.path == "/kamera":
+                return self.antwort(kamera.SEITE, art="text/html")
+            if u.path == "/kamera/stream":
+                return self.kamera_strom()
+            if u.path == "/kamera/bild":
+                b = kamera.K["bild"]
+                kamera.K["zuletzt"] = time.time()
+                if not b:
+                    b, _ = kamera.warte_bild(0, 8)
+                if not b:
+                    return self.antwort({"ok": False, "text": kamera.K["fehler"] or "Noch kein Bild."}, 503)
+                self.send_response(200); self.send_header("Content-Type", "image/jpeg"); self.send_header("Content-Length", str(len(b)))
+                self.send_header("Cache-Control", "no-store"); self.end_headers(); self.wfile.write(b); return
+            if u.path == "/api/kamera":
+                return self.antwort(kamera.stand())
+            if u.path == "/api/zeitraffer/liste":
+                return self.antwort({"ok": True, "liste": kamera.liste()})
+            m = re.fullmatch(r"/zeitraffer/(\d{4}-\d\d-\d\d_\d{6})/(zeitraffer\.(mp4|avi))", u.path)
+            if m:
+                f = kamera.ORDNER / m.group(1) / m.group(2)
+                if not f.exists():
+                    return self.antwort({"ok": False, "text": "Gibt es nicht."}, 404)
+                self.send_response(200); self.send_header("Content-Type", "video/mp4" if m.group(3) == "mp4" else "video/x-msvideo")
+                self.send_header("Content-Length", str(f.stat().st_size))
+                self.send_header("Content-Disposition", f'attachment; filename="Zeitraffer_{m.group(1)}.{m.group(3)}"'); self.end_headers()
+                with open(f, "rb") as q:
+                    shutil.copyfileobj(q, self.wfile)
+                return
             if u.path == "/api/einrichtung":
                 c = lade()
                 return self.antwort({"ip": c.get("ip", ""), "serial": c.get("serial", ""), "check": bool(c.get("check")),
@@ -635,6 +703,22 @@ class Anfrage(BaseHTTPRequestHandler):
         try:
             d = json.loads(self.rfile.read(int(self.headers.get("Content-Length") or 0)) or b"{}")
             p = self.path
+            if p == "/api/zeitraffer/start":
+                return self.antwort({"ok": True, "id": kamera.start(d.get("modus", "schicht"), d.get("alle", 10), str(d.get("name", "")))})
+            if p == "/api/zeitraffer/stopp":
+                kamera.stopp()
+                return self.antwort({"ok": True})
+            if p == "/api/zeitraffer/auto":
+                kamera.Z.update(auto=bool(d.get("an")), modus=d.get("modus", "schicht") if d.get("modus") in ("schicht", "zeit") else "schicht",
+                                alle=max(1.0, float(d.get("alle") or 10)))
+                c = lade(); c["zeitraffer_auto"] = kamera.Z["auto"]; c["zeitraffer_modus"] = kamera.Z["modus"]; c["zeitraffer_alle"] = kamera.Z["alle"]; merke(c)
+                return self.antwort({"ok": True})
+            if p == "/api/zeitraffer/bauen":
+                i = str(d.get("id", ""))
+                if not re.fullmatch(r"\d{4}-\d\d-\d\d_\d{6}", i):
+                    return self.antwort({"ok": False, "text": "Unbekannt."})
+                threading.Thread(target=kamera.baue, args=(i,), daemon=True).start()
+                return self.antwort({"ok": True})
             if p == "/api/einrichten":
                 c = lade()
                 c.update(ip=d.get("ip", ""), serial=d.get("serial", ""))
@@ -724,6 +808,9 @@ def main():
     if not a.netz:
         print("  Nur an diesem Rechner. Für iPad und iPhone mit --netz starten.")
     threading.Thread(target=waechter, daemon=True).start()
+    c = lade()
+    kamera.Z.update(auto=bool(c.get("zeitraffer_auto")), modus=c.get("zeitraffer_modus", "schicht"), alle=float(c.get("zeitraffer_alle", 10)))
+    kamera.los(kamera_status, kamera_url)
     if not a.still:
         threading.Timer(0.6, lambda: webbrowser.open(f"http://localhost:{a.port}")).start()
     try:
