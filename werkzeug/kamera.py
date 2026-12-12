@@ -22,7 +22,8 @@ from pathlib import Path
 ORDNER = Path(os.environ.get("DRUCKWERK_ORDNER", Path.home() / ".druckwerk")) / "zeitraffer"
 K = {"bild": None, "t": 0.0, "nr": 0, "fehler": "", "zuschauer": 0, "zuletzt": 0.0, "url": "", "laeuft": False}
 Z = {"an": False, "id": "", "modus": "schicht", "alle": 10.0, "auto": False, "bilder": 0, "schicht": None,
-     "text": "", "video": "", "baut": False, "start": 0.0, "name": ""}
+     "text": "", "video": "", "baut": False, "start": 0.0, "name": "",
+     "aus": None}   # Ausschnitt [x, y, b, h] als Anteil des Bildes (b = h, gleiches Seitenverhältnis) oder None
 _sperre = threading.Condition()
 _status = None          # wird von bruecke.py gesetzt: Funktion -> dict mit ok, schicht, datei, zustand
 _url = None             # wird von bruecke.py gesetzt: Funktion -> Stream-Adresse oder ""
@@ -208,8 +209,19 @@ def ffmpeg():
     return None
 
 
+def ausschnitt_ok(a):
+    """Prüft einen Ausschnitt [x, y, b, h] (Anteile 0–1); liefert ihn gerundet oder None (= ganzes Bild)."""
+    try:
+        x, y, b, h = (min(1.0, max(0.0, float(v))) for v in a)
+    except Exception:
+        return None
+    if b < 0.15 or h < 0.15 or b > 0.999 and h > 0.999:
+        return None
+    return [round(min(x, 1 - b), 4), round(min(y, 1 - h), 4), round(b, 4), round(h, 4)]
+
+
 def baue(i, fps=30):
-    """Video aus den Bildern bauen."""
+    """Video aus den Bildern bauen (mit Ausschnitt, falls gesetzt; Originalbilder bleiben unverändert)."""
     o = _ordner(i)
     bilder = sorted(o.glob("[0-9]" * 6 + ".jpg"))
     if len(bilder) < 2:
@@ -219,20 +231,27 @@ def baue(i, fps=30):
         f = ffmpeg()
         if f:
             ziel = o / "zeitraffer.mp4"
+            vf = "deflicker=size=5,tpad=stop_mode=clone:stop_duration=2,scale=trunc(iw/2)*2:trunc(ih/2)*2"
+            a = Z.get("aus")
+            if a:   # Ausschnitt, dann sanft auf doppelte Größe (höchstens 1080 Zeilen) – Schärfe kommt nicht dazu, Player zeigen es aber ruhiger
+                x, y, b, h = a
+                vf = (f"crop=trunc(iw*{b}/2)*2:trunc(ih*{h}/2)*2:iw*{x}:ih*{y},deflicker=size=5,"
+                      "tpad=stop_mode=clone:stop_duration=2,scale=-2:'min(1080,trunc(ih*2/2)*2)':flags=lanczos")
             cmd = [f, "-y", "-loglevel", "error", "-framerate", str(fps), "-i", str(o / "%06d.jpg"),
-                   "-vf", "deflicker=size=5,tpad=stop_mode=clone:stop_duration=2,scale=trunc(iw/2)*2:trunc(ih/2)*2",
+                   "-vf", vf,
                    "-c:v", "libx264", "-preset", "slow", "-crf", "16", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(ziel)]
             subprocess.run(cmd, check=True, timeout=3600)
         else:
             ziel = o / "zeitraffer.avi"
             mjpeg_avi(bilder + [bilder[-1]] * (2 * fps), ziel, fps)
-        Z.update(video=ziel.name, text=f"Fertig: {len(bilder)} Bilder → {ziel.name}")
+        Z.update(video=ziel.name, text=f"Fertig: {len(bilder)} Bilder → {ziel.name}" + (" (Ausschnitt)" if f and Z.get("aus") else ""))
         if Z["id"] == i:
-            _info(video=ziel.name)
+            _info(video=ziel.name, aus=Z.get("aus") if f else None)
         else:
             p = o / "info.json"
             d = json.loads(p.read_text()) if p.exists() else {}
             d["video"] = ziel.name
+            d["aus"] = Z.get("aus") if f else None
             p.write_text(json.dumps(d, indent=1))
         return ziel.name
     except Exception as ex:
@@ -296,7 +315,7 @@ def liste():
 def stand():
     return {"kamera": {"laeuft": K["laeuft"], "fehler": K["fehler"], "alter_s": round(time.time() - K["t"], 1) if K["t"] else None,
                        "url": K["url"]},
-            "zeitraffer": {k: Z[k] for k in ("an", "id", "modus", "alle", "auto", "bilder", "schicht", "text", "video", "baut", "name")},
+            "zeitraffer": {k: Z[k] for k in ("an", "id", "modus", "alle", "auto", "bilder", "schicht", "text", "video", "baut", "name", "aus")},
             "ffmpeg": bool(ffmpeg())}
 
 
@@ -310,15 +329,18 @@ def los(status_fn, url_fn):
 SEITE = """<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kamera – Druckwerk</title><style>
 body{margin:0;background:#0d0d0f;color:#eee;font:15px -apple-system,system-ui,sans-serif}
-#bild{width:100%;max-height:78vh;object-fit:contain;background:#000;display:block}
+#rahmen{position:relative;overflow:hidden;user-select:none;-webkit-user-select:none;background:#000;max-width:100%;margin:0 auto;touch-action:none}
+#bild{width:100%;display:block}#rahmen.zu #bild{position:absolute;max-width:none}
+#wahl{position:absolute;border:2px solid #ffcf4a;box-shadow:0 0 0 9999px rgba(0,0,0,.45);pointer-events:none}
 .k{max-width:760px;margin:12px auto;padding:12px 14px;background:#1b1b1f;border-radius:14px}
 button,select,input{font:inherit;border-radius:10px;border:0;padding:9px 12px;margin:4px 4px 0 0;background:#2c2c32;color:#eee}
 button.an{background:#7a1028}.k small{color:#9a9aa2}a{color:#e7a0b0}.zeile{margin:6px 0}
 </style></head><body>
-<img id="bild" src="/kamera/stream" alt="Kamera">
+<div id="rahmen"><img id="bild" src="/kamera/stream" alt="Kamera" draggable="false"><div id="wahl" hidden></div></div>
 <div class="k"><div id="kst" class="zeile"><small>verbinde …</small></div>
 <button onclick="document.getElementById('bild').requestFullscreen&&document.getElementById('bild').requestFullscreen()">Vollbild</button>
-<a href="/" style="margin-left:8px">‹ Brücke</a></div>
+<button id="awahl">Ausschnitt wählen</button><button id="aganz">Ganzes Bild</button>
+<a href="/" style="margin-left:8px">‹ Brücke</a><div id="ahin" class="zeile"><small></small></div></div>
 <div class="k"><b>Zeitraffer</b>
 <div class="zeile">Bild <select id="modus"><option value="schicht">je Schicht (beste Qualität)</option><option value="zeit">alle … Sekunden</option></select>
 <input id="alle" type="number" min="1" value="10" style="width:70px"> s</div>
@@ -329,16 +351,39 @@ button.an{background:#7a1028}.k small{color:#9a9aa2}a{color:#e7a0b0}.zeile{margi
 <script>
 const $=i=>document.getElementById(i);
 async function j(u,d){const r=await fetch(u,d?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)}:{});return r.json()}
+let AUS=null,WAEHLT=false,ZUG=null,NEU=null;
+function zeig(){const r=$("rahmen"),b=$("bild");const nw=b.naturalWidth||16,nh=b.naturalHeight||9;
+ const a=WAEHLT?null:AUS;r.classList.toggle("zu",!!a);
+ if(a){r.style.aspectRatio=(a[2]*nw)+"/"+(a[3]*nh);r.style.maxWidth="calc(78vh*"+(a[2]*nw)/(a[3]*nh)+")";
+  b.style.width=(100/a[2])+"%";b.style.left=(-a[0]/a[2]*100)+"%";b.style.top=(-a[1]/a[3]*100)+"%"}
+ else{r.style.aspectRatio="";r.style.maxWidth="calc(78vh*"+nw/nh+")";b.style.width="";b.style.left="";b.style.top=""}
+ $("ahin").innerHTML="<small>"+(WAEHLT?"Rahmen um die Druckstelle ziehen, dann „Übernehmen“. Kleiner als halbe Breite wird unscharf.":
+  (AUS?"Ausschnitt "+Math.round(AUS[2]*100)+" % der Breite – gilt für Live-Bild und neue Videos.":""))+"</small>";
+ $("awahl").textContent=WAEHLT?"Übernehmen":"Ausschnitt wählen";$("aganz").textContent=WAEHLT?"Abbrechen":"Ganzes Bild"}
+function punkt(e){const q=$("rahmen").getBoundingClientRect();return[Math.min(1,Math.max(0,(e.clientX-q.left)/q.width)),Math.min(1,Math.max(0,(e.clientY-q.top)/q.height))]}
+function rahmen(a){const w=$("wahl");if(!a){w.hidden=true;return}w.hidden=false;
+ w.style.left=a[0]*100+"%";w.style.top=a[1]*100+"%";w.style.width=a[2]*100+"%";w.style.height=a[3]*100+"%"}
+$("rahmen").ondragstart=e=>e.preventDefault();
+$("rahmen").onpointerdown=e=>{if(!WAEHLT)return;e.preventDefault();ZUG=punkt(e);$("rahmen").setPointerCapture(e.pointerId)};
+$("rahmen").onpointermove=e=>{if(!WAEHLT||!ZUG)return;const p=punkt(e);
+ let s=Math.max(Math.abs(p[0]-ZUG[0]),Math.abs(p[1]-ZUG[1]));s=Math.min(1,Math.max(.15,s));   // gleiches Seitenverhältnis wie die Kamera
+ let x=p[0]<ZUG[0]?ZUG[0]-s:ZUG[0],y=p[1]<ZUG[1]?ZUG[1]-s:ZUG[1];x=Math.min(Math.max(0,x),1-s);y=Math.min(Math.max(0,y),1-s);
+ NEU=[x,y,s,s];rahmen(NEU)};
+$("rahmen").onpointerup=()=>{ZUG=null};
+$("awahl").onclick=async()=>{if(!WAEHLT){WAEHLT=true;NEU=AUS;rahmen(NEU);zeig();return}
+ WAEHLT=false;rahmen(null);if(NEU){await j("/api/kamera/ausschnitt",{aus:NEU});AUS=NEU}zeig()};
+$("aganz").onclick=async()=>{if(WAEHLT){WAEHLT=false;rahmen(null);zeig();return}await j("/api/kamera/ausschnitt",{aus:null});AUS=null;zeig()};
+$("bild").onload=zeig;
 $("bild").onerror=()=>setTimeout(()=>{$("bild").src="/kamera/stream?"+Date.now()},1500);
 $("los").onclick=()=>j("/api/zeitraffer/start",{modus:$("modus").value,alle:+$("alle").value}).then(neu);
 $("halt").onclick=()=>j("/api/zeitraffer/stopp",{}).then(neu);
 $("auto").onchange=()=>j("/api/zeitraffer/auto",{an:$("auto").checked,modus:$("modus").value,alle:+$("alle").value}).then(neu);
 async function neu(){const s=await j("/api/kamera");const k=s.kamera,z=s.zeitraffer;
  $("kst").innerHTML="<small>"+(k.laeuft?("Kamera läuft"+(k.alter_s!=null?" · letztes Bild vor "+k.alter_s+" s":"")):(k.fehler||"wartet"))+"</small>";
- $("auto").checked=z.auto;$("los").classList.toggle("an",z.an);
+ $("auto").checked=z.auto;if(!WAEHLT&&JSON.stringify(z.aus)!=JSON.stringify(AUS)){AUS=z.aus;zeig()}$("los").classList.toggle("an",z.an);
  $("zst").innerHTML="<small>"+(z.an?("● "+(z.text||"läuft")+" · "+z.bilder+" Bilder"):(z.text||"bereit"))+"</small>";
  $("ff").innerHTML=s.ffmpeg?"<small>Video: MP4 in hoher Qualität (ffmpeg gefunden)</small>":"<small>Ohne ffmpeg gibt es ein AVI (VLC). Für MP4: im Terminal <code>brew install ffmpeg</code></small>";
  const l=await j("/api/zeitraffer/liste");$("liste").innerHTML=l.liste.length?l.liste.map(x=>"<div class='zeile'>"+x.id.replace("_"," ")+" · "+(x.name||"")+" · "+x.bilder+" Bilder "+
-  (x.video?"· <a href='/zeitraffer/"+x.id+"/"+x.video+"' download>Video laden</a>":"· <button onclick=\\"j('/api/zeitraffer/bauen',{id:'"+x.id+"'}).then(neu)\\">Video bauen</button>")+"</div>").join(""):"<small>keine</small>"}
+  (x.video?"· <a href='/zeitraffer/"+x.id+"/"+x.video+"' download>Video laden</a> <button onclick=\\"j('/api/zeitraffer/bauen',{id:'"+x.id+"'}).then(neu)\\">neu bauen</button>":"· <button onclick=\\"j('/api/zeitraffer/bauen',{id:'"+x.id+"'}).then(neu)\\">Video bauen</button>")+"</div>").join(""):"<small>keine</small>"}
 neu();setInterval(neu,3000);
 </script></body></html>"""

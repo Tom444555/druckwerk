@@ -713,6 +713,10 @@ class Anfrage(BaseHTTPRequestHandler):
                                 alle=max(1.0, float(d.get("alle") or 10)))
                 c = lade(); c["zeitraffer_auto"] = kamera.Z["auto"]; c["zeitraffer_modus"] = kamera.Z["modus"]; c["zeitraffer_alle"] = kamera.Z["alle"]; merke(c)
                 return self.antwort({"ok": True})
+            if p == "/api/kamera/ausschnitt":
+                kamera.Z["aus"] = kamera.ausschnitt_ok(d.get("aus")) if d.get("aus") else None
+                c = lade(); c["kamera_ausschnitt"] = kamera.Z["aus"]; merke(c)
+                return self.antwort({"ok": True, "aus": kamera.Z["aus"]})
             if p == "/api/zeitraffer/bauen":
                 i = str(d.get("id", ""))
                 if not re.fullmatch(r"\d{4}-\d\d-\d\d_\d{6}", i):
@@ -809,7 +813,8 @@ def main():
         print("  Nur an diesem Rechner. Für iPad und iPhone mit --netz starten.")
     threading.Thread(target=waechter, daemon=True).start()
     c = lade()
-    kamera.Z.update(auto=bool(c.get("zeitraffer_auto")), modus=c.get("zeitraffer_modus", "schicht"), alle=float(c.get("zeitraffer_alle", 10)))
+    kamera.Z.update(auto=bool(c.get("zeitraffer_auto")), modus=c.get("zeitraffer_modus", "schicht"), alle=float(c.get("zeitraffer_alle", 10)),
+                    aus=kamera.ausschnitt_ok(c["kamera_ausschnitt"]) if c.get("kamera_ausschnitt") else None)
     kamera.los(kamera_status, kamera_url)
     if not a.still:
         threading.Timer(0.6, lambda: webbrowser.open(f"http://localhost:{a.port}")).start()
