@@ -275,6 +275,16 @@
     "wandhalter",
     "keltenzopf"
    ]
+  },
+  "lichtschalter": {
+   "bereich": "sonstiges",
+   "stand": "gerechnet",
+   "herkunft": "",
+   "schlagworte": [
+    "lichtschalter",
+    "merten",
+    "probe"
+   ]
   }
  },
  "mikrohalter": {
@@ -283,6 +293,13 @@
    "modelle/mikrohalter_zier.py"
   ],
   "bereich": "musik",
+  "stand": "gerechnet"
+ },
+ "lichtschalter": {
+  "modell": [
+   "modelle/lichtschalter.py",
+   "modelle/lichtschalter_probe.py"
+  ],
   "stand": "gerechnet"
  }
 }

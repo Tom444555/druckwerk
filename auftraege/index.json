@@ -2,6 +2,70 @@
  {
   "kopfwechsel": 0,
   "koepfe_benutzt": [
+   3
+  ],
+  "name": "lichtschalter_probe",
+  "drucker": "c5pro",
+  "drucker_name": "Flashforge Creator 5 Pro",
+  "datum": "2026-12-12",
+  "ordner": "2026-12-12_lichtschalter_probe_c5pro",
+  "gcode": "Lichtschalter_Probe.gcode",
+  "zeit": "37m 36s",
+  "gramm": "0.00, 0.00, 21.53",
+  "meter": "0.00 m, 0.00 m, 7.22 m",
+  "duese": "210,210,210",
+  "bett": "60,60,60",
+  "schicht": "0.20",
+  "stufe": "Standard",
+  "infill": 100,
+  "duese_mm": "0.4",
+  "waende": 3,
+  "stuetzen": "aus",
+  "brim": "aus",
+  "gemischt": false,
+  "zusammen": false,
+  "slots": [
+   {
+    "slot": 1,
+    "material": "PLA",
+    "farbe": "leer"
+   },
+   {
+    "slot": 2,
+    "material": "PLA",
+    "farbe": "leer"
+   },
+   {
+    "slot": 3,
+    "material": "PLA",
+    "farbe": "schwarz"
+   }
+  ],
+  "teile": [
+   {
+    "datei": "lichtschalter_probe.stl",
+    "slot": 3
+   }
+  ],
+  "quelle": "",
+  "teile_app": [
+   {
+    "datei": "lichtschalter_probe.stl",
+    "slot": 3
+   }
+  ],
+  "vorschau": "vorschau.png",
+  "bild_im_gcode": true,
+  "projekt": "Lichtschalter_Probe.3mf",
+  "gruppe": "lichtschalter",
+  "gruppe_titel": "Lichtschalter Keltenzopf",
+  "nr": 1,
+  "titel": "Probe-Rahmen (3 Weiten)",
+  "datei": "Lichtschalter_Probe"
+ },
+ {
+  "kopfwechsel": 0,
+  "koepfe_benutzt": [
    4
   ],
   "name": "mikrohalter_zier",
