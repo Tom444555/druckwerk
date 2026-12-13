@@ -1,5 +1,169 @@
 [
  {
+  "kopfwechsel": 21,
+  "koepfe_benutzt": [
+   1,
+   2,
+   3
+  ],
+  "name": "namensanhaenger_platte2",
+  "drucker": "c5pro",
+  "drucker_name": "Flashforge Creator 5 Pro",
+  "datum": "2026-12-13",
+  "ordner": "2026-12-13_namensanhaenger_platte2_c5pro",
+  "gcode": "Namen_Platte_2.gcode",
+  "zeit": "8h 28m 22s",
+  "gramm": "1.17, 3.55, 90.30",
+  "meter": "0.39 m, 1.19 m, 30.27 m",
+  "duese": "210,210,210",
+  "bett": "60,60,60",
+  "schicht": "0.12",
+  "stufe": "Standard",
+  "infill": 15,
+  "duese_mm": "0.4",
+  "waende": 3,
+  "stuetzen": "aus",
+  "brim": "auto",
+  "gemischt": false,
+  "zusammen": true,
+  "slots": [
+   {
+    "slot": 1,
+    "material": "PLA",
+    "farbe": "grau"
+   },
+   {
+    "slot": 2,
+    "material": "PLA",
+    "farbe": "weiss"
+   },
+   {
+    "slot": 3,
+    "material": "PLA",
+    "farbe": "schwarz"
+   }
+  ],
+  "teile": [
+   {
+    "datei": "platte2_grau.stl",
+    "slot": 1
+   },
+   {
+    "datei": "platte2_weiss.stl",
+    "slot": 2
+   },
+   {
+    "datei": "platte2_schwarz.stl",
+    "slot": 3
+   }
+  ],
+  "quelle": "",
+  "teile_app": [
+   {
+    "datei": "platte2_grau.app.stl",
+    "slot": 1
+   },
+   {
+    "datei": "platte2_weiss.app.stl",
+    "slot": 2
+   },
+   {
+    "datei": "platte2_schwarz.app.stl",
+    "slot": 3
+   }
+  ],
+  "vorschau": "vorschau.png",
+  "bild_im_gcode": true,
+  "projekt": "Namen_Platte_2.3mf",
+  "gruppe": "namensanhaenger",
+  "gruppe_titel": "Namensanhänger Marmor",
+  "nr": 2,
+  "titel": "Platte 2",
+  "datei": "Namen_Platte_2"
+ },
+ {
+  "kopfwechsel": 21,
+  "koepfe_benutzt": [
+   1,
+   2,
+   3
+  ],
+  "name": "namensanhaenger_platte1",
+  "drucker": "c5pro",
+  "drucker_name": "Flashforge Creator 5 Pro",
+  "datum": "2026-12-13",
+  "ordner": "2026-12-13_namensanhaenger_platte1_c5pro",
+  "gcode": "Namen_Platte_1.gcode",
+  "zeit": "8h 45m 23s",
+  "gramm": "1.23, 3.72, 93.21",
+  "meter": "0.41 m, 1.25 m, 31.25 m",
+  "duese": "210,210,210",
+  "bett": "60,60,60",
+  "schicht": "0.12",
+  "stufe": "Standard",
+  "infill": 15,
+  "duese_mm": "0.4",
+  "waende": 3,
+  "stuetzen": "aus",
+  "brim": "auto",
+  "gemischt": false,
+  "zusammen": true,
+  "slots": [
+   {
+    "slot": 1,
+    "material": "PLA",
+    "farbe": "grau"
+   },
+   {
+    "slot": 2,
+    "material": "PLA",
+    "farbe": "weiss"
+   },
+   {
+    "slot": 3,
+    "material": "PLA",
+    "farbe": "schwarz"
+   }
+  ],
+  "teile": [
+   {
+    "datei": "platte1_grau.stl",
+    "slot": 1
+   },
+   {
+    "datei": "platte1_weiss.stl",
+    "slot": 2
+   },
+   {
+    "datei": "platte1_schwarz.stl",
+    "slot": 3
+   }
+  ],
+  "quelle": "",
+  "teile_app": [
+   {
+    "datei": "platte1_grau.app.stl",
+    "slot": 1
+   },
+   {
+    "datei": "platte1_weiss.app.stl",
+    "slot": 2
+   },
+   {
+    "datei": "platte1_schwarz.app.stl",
+    "slot": 3
+   }
+  ],
+  "vorschau": "vorschau.png",
+  "bild_im_gcode": true,
+  "projekt": "Namen_Platte_1.3mf",
+  "gruppe": "namensanhaenger",
+  "gruppe_titel": "Namensanhänger Marmor",
+  "nr": 1,
+  "titel": "Platte 1",
+  "datei": "Namen_Platte_1"
+ },
+ {
   "kopfwechsel": 207,
   "koepfe_benutzt": [
    1,
