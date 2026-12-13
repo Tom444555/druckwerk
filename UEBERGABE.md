@@ -1,6 +1,29 @@
 # Übergabe druckwerk
 
-## STAND 06.12.2026, 15:45 Uhr – hier einsteigen (LED-Leiste: Sichtseite bestätigt, Platten/Ecken bei Tom · Stiftehalter mit Namen)
+## STAND 13.12.2026, 16:00 Uhr – hier einsteigen (Brücke mit echtem Drucker verbunden · Kamera/Zeitraffer laufen · Ligier-Anhänger · Drachen-Halter 0,4)
+
+**Toms Drucker:** alle vier Köpfe 0,4-mm-Düse; Kopf 1 grau/silber (vermutlich), 2 weiß, 3 **schwarz PLA** (PETG ist raus, alles auf PLA umgerechnet), 4 bordeaux 215 °C. Vor neuen Mehrfarb-Aufträgen kurz fragen.
+
+**Druckwerk-Brücke – am Gerät bestätigt (12./13.12.):**
+- Läuft auf Toms Mac (`caffeinate -i python3 bruecke.py --netz` im Downloads-Ordner, neben `kamera.py`). Mac-IP wechselt (.117/.120) → in der App neu merken; feste IP in der FRITZ!Box empfohlen.
+- **Kamera über die Brücke läuft ohne 4-Minuten-Abbruch** (Drucker-IP 192.168.178.127, Pfad `:8080/?action=stream`). ffmpeg ist per Homebrew installiert → MP4.
+- **LAN-Modus am Drucker an** → „Verbunden mit Creator 5 Pro (Firmware 2.0.0)“; Seriennummer/Check Code nur auf dem Mac. Ohne LAN-Modus antwortet die API mit -2.
+- Neu: **Ausschnitt** (digitaler Zoom) für Live-Bild und Zeitraffer, **`/api/roh`** (Rohdaten von `/detail`, Seriennummer ausgeblendet) – Toms neue `bruecke.py` + `kamera.py` liegen bei ihm, ob er sie eingespielt hat, ist offen.
+- **Offen, als Nächstes:** Tom schickt Screenshot von `http://localhost:8787/api/roh` (am besten mit laufendem **VDS-Trockner**, per Datenkabel am Drucker) → falls Feuchte/Temperatur drinstehen: Karte „Trockner“. Danach **alles auf EINE Brücken-Seite** (Toms Wunsch): Drucker-Status/Senden, Kamera groß mit Zeitraffer/Ausschnitt, Strom, Trockner. Erster Druck über die Brücke senden (Vorschlag: Lichtschalter-Probe-Rahmen) steht noch aus.
+- Zeitraffer-Grenze: Kopf steht abwechselnd im Bild (je Schicht ein Bild) → wirkt zappelig; Kopf-Parken nicht eingebaut (Toolchanger, ungeprüft). OpenCreator (Klipper-Firmware) könnte das, Tom und ich: bringt für die Druckqualität kaum etwas → **nicht aufspielen**, erst kalibrieren.
+
+**Zeitraffer nachbearbeitet (13.12., nur im Chat, nicht im Lager):** Toms Aufnahme `2026-12-12_200040` (Drachen-Halter, 3134 Bilder; danach lief die Aufnahme beim LED-Druck weiter) → `Zeitraffer_Drachen_Halter_28s.mp4`: Schnitt 0–40 s + 81 s–Ende (Überblendung 15 Bilder), Farbkorrektur (Blaustich: Faktoren B 0,84 / G 1,08 / R 1,20, Lichter neutral), Entrauschen hqdn3d 6:5:10:8 + deflicker, langsamer Zoom Richtung Drachenkopf (1→1,35 bis 78 %, dann →1,9), 28 s, unten rechts Druckzeit „h:mm h“ (DejaVu Mono Bold 64). `tmix` gab Geisterbild vom springenden Kopf → weggelassen. Wenn Tom das öfter will: als Knopf „Video verbessern“ in die Brücke (Farbe/Entrauschen/Zoom/Zeitstempel).
+
+**Neu im Lager:**
+- **Ligier JS50 Schlüsselanhänger** (`modelle/ligier_anhaenger.py` + `ligier_daten.json` = Seitenlinie aus Toms Render vermessen, 50 × 25 × 24,5 mm, Proportion 3000 × 1500 × 1467): Auftrag `2026-12-13_ligier_anhaenger_c5pro` (Projekt `anhaenger`), Kopf 1 grau (Felgen, Chrom, Spiegel), 2 weiß (Scheinwerfer), 3 schwarz (Dach/Glas, Radläufe, Schweller, Grill, Öse), 4 bordeaux 215 °C; 0,12 `--schoen`, ohne Stützen, 1 h 52, 22 g, ~210 Wechsel. Front nach Toms Foto (neuer JS50 ab 2025, Chromspangen), nicht nach den Vorlagen (älteres Modell). Nur gerechnet.
+- **Drachen-Räucherstäbchenhalter für 0,4** (privat `druckwerk-modelle/drachen/auftraege/2026-12-12_drache_halter04_c5pro`): 88 % (246 mm), Kopf 3 schwarz, 0,12 `--schoen --figur`, 11 h 05 / 177 g, **neues Loch für Toms Stäbchen** (Ø 1,5 / 210 mm): Endblock, 50° zum Drachen, 12 mm tief, Ø 2,2→1,8 + Senkung. Wurde gedruckt (Zeitraffer), Ergebnis/Passung des Stäbchens noch nicht gemeldet.
+- **Lichtschalter Probe-Rahmen** (`2026-12-12_lichtschalter_probe_c5pro`, Merten System M): wartet auf Toms Ergebnis (Kerbe 1/2/3 = Weite 70,6/71,2/71,8), dann echten Rahmen mit Zopf bauen, `lichtschalter.py` von Gira auf Merten umstellen.
+
+**Weiter offen von vorher:** LED-Leiste (Wärme-Test, Einbau-Annahme), Mikrohalter-Passung (Kappen/Zierring), Stiftehalter „Hannah“, Schecter 240 (braucht 0,25er-Düsen), Strompreis/erster gemessener Druck, Kalibrier-Set noch nie gedruckt.
+
+**Arbeitsweise:** wie unten (sparsam, kurz, „nur gerechnet“ sagen, genau tun was Tom sagt; Dateien einzeln mit Nummer; Testteil zuerst; unter jeder Farbe Material oder Bett).
+
+## STAND 06.12.2026, 15:45 Uhr (abgelöst) (LED-Leiste: Sichtseite bestätigt, Platten/Ecken bei Tom · Stiftehalter mit Namen)
 
 **Toms Drucker:** alle vier Köpfe mit **0,4-mm-Düse**. Belegung laut Tom (04.12. abends): **Kopf 2 weiß · Kopf 3 schwarz · Kopf 4 bordeaux (215 °C)**; was in Kopf 1 steckt, ist unklar (vermutlich Grau/Silber). **Wo sein Transparent sitzt, hat er trotz dreier Nachfragen nicht gesagt** – die Diffusor-Dateien drucken transparent aus Kopf 2 (220 °C), er muss dafür die Spule in Kopf 2 tauschen oder wir legen sie um. Vor jedem neuen Auftrag kurz nach Düse und Spulen fragen. Die 0,25er-Aufträge (Gitarren, Anhänger, Buddha) passen bis zum Rücktausch nicht.
 
