@@ -175,13 +175,13 @@
    ]
   },
   "anhaenger": {
-   "bereich": "musik",
+   "bereich": "sonstiges",
    "stand": "gerechnet",
    "herkunft": "gemischt",
    "schlagworte": [
-    "Gitarre",
-    "Schlüsselanhänger",
-    "Miniatur"
+    "auto",
+    "ligier",
+    "anhaenger"
    ],
    "modell": [
     "werkzeug/anhaenger.py",
