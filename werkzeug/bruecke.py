@@ -18,7 +18,7 @@ rechnet kWh und Kosten aus. Mit eingerichtetem Drucker startet und beendet sie d
 über die Knöpfe „Messung starten / beenden“. Ergebnisse: ~/.druckwerk/strom.json. Nur gegen eine nachgestellte
 Steckdose geprüft.
 """
-import argparse, http.client, json, os, re, shutil, socket, sys, tempfile, threading, time, urllib.parse, urllib.request, uuid, webbrowser
+import argparse, base64, http.client, json, os, re, shutil, socket, sys, tempfile, threading, time, urllib.parse, urllib.request, uuid, webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -331,8 +331,40 @@ def status():
             "rest_s": d.get("estimatedTime") or 0, "schicht": d.get("printLayer"), "schichten": d.get("targetPrintLayer"),
             "koepfe": d.get("nozzleTemps") or [], "koepfe_soll": d.get("nozzleTargetTemps") or [],
             "bett": d.get("platTemp"), "bett_soll": d.get("platTargetTemp"), "kammer": d.get("chamberTemp"),
-            "fehler": d.get("errorCode", ""),
+            "fehler": d.get("errorCode", ""), "dauer_s": d.get("printDuration") or 0,
+            "tuer": d.get("doorStatus", ""), "licht": d.get("lightStatus", ""), "luft": d.get("tvoc"),
+            "luefter": d.get("coolingFanSpeed"), "kammerluefter": d.get("chamberFanSpeed"),
+            "filament_m": d.get("cumulativeFilament"), "druckzeit_min": d.get("cumulativePrintTime"),
+            "vorschau": bool(d.get("printFileThumbUrl")), "spulen": spulen(d.get("matlStationInfo") or {}),
             "kamera": d.get("cameraStreamUrl") or f"http://{lade()['ip'].partition(':')[0]}:8080/?action=stream"}
+
+
+def spulen(m):
+    """Köpfe so, wie der Drucker sie meldet (matlStationInfo): Material, Farbe, ob Filament drin ist, welcher gerade druckt."""
+    akt = m.get("currentSlot")
+    return [{"kopf": x.get("slotId"), "material": x.get("materialName", ""), "farbe": x.get("materialColor", ""),
+             "voll": bool(x.get("hasFilament")), "aktiv": x.get("slotId") == akt} for x in (m.get("slotInfos") or [])]
+
+
+def vorschau():
+    """Vorschaubild des laufenden Drucks. Zuerst die Adresse aus /detail (printFileThumbUrl, GET),
+    sonst /gcodeThumb mit dem Dateinamen (laut API-Doku, Antwort imageData als Base64). Beides am Gerät UNBESTÄTIGT."""
+    d = drucker("/detail").get("detail", {})
+    url = d.get("printFileThumbUrl") or ""
+    if url.startswith("http"):
+        try:
+            with urllib.request.urlopen(url, timeout=6) as r:
+                b = r.read()
+            if b[:4] == b"\x89PNG" or b[:2] == b"\xff\xd8":
+                return b
+        except Exception:
+            pass
+    name = d.get("printFileName") or ""
+    if name:
+        a = drucker("/gcodeThumb", {"fileName": name})
+        if a.get("imageData"):
+            return base64.b64decode(a["imageData"])
+    return None
 
 
 def kamera_url():
@@ -436,6 +468,14 @@ button.z{background:#e5e5ea;color:#1c1c1e}button.r{background:#ff3b30}button:dis
 .gz{display:flex;align-items:baseline;gap:10px;margin:2px 0 8px}.gz b{font-size:30px;letter-spacing:-.5px;font-variant-numeric:tabular-nums}.gz span{font-size:14px;font-weight:600}
 .ka{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 8px}.ka div{background:#f2f2f7;border-radius:10px;padding:7px 8px;font-size:11px;color:#6b6b70}.ka b{display:block;font-size:14px;color:#1c1c1e;font-variant-numeric:tabular-nums;white-space:nowrap}
 .w{display:flex;gap:6px;margin:12px 0 6px}.w button{margin:0;padding:6px 12px;font-size:14px;background:#e5e5ea;color:#1c1c1e}.w button.an{background:#1c1c1e;color:#fff}
+.dk{display:flex;gap:12px;align-items:center}.dk img{width:76px;height:76px;object-fit:contain;background:#f2f2f7;border-radius:10px;flex:none}
+.dk .n{font-weight:600;word-break:break-word}.pz{font-size:30px;font-weight:700;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+#kRahmen{position:relative;overflow:hidden;background:#000;border-radius:10px;aspect-ratio:4/3}#kRahmen img{position:absolute;left:0;top:0;width:100%;display:block}
+.kz{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #e5e5ea;font-size:15px}.kz:first-of-type{border-top:0}
+.pk{width:22px;height:22px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}.pk.leer{background:repeating-linear-gradient(45deg,#e5e5ea 0 4px,#fff 4px 8px)!important}
+.kz .m{flex:1}.kz .m small{display:block;color:#6b6b70;font-size:12px}.kz .tp{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.ak{font-size:11px;font-weight:700;color:#fff;background:#0a84ff;border-radius:6px;padding:2px 6px;margin-left:6px}
+.ka.k3{grid-template-columns:repeat(3,1fr)}.rot{color:#c0271d}
 #wBild{display:block;width:100%;height:220px;touch-action:pan-y}#wBild text{font:11px -apple-system,system-ui,sans-serif;fill:#6b6b70}.f{color:#c0271d}.g{color:#1c7c3a}
 </style><main><h1>Druckwerk-Brücke</h1>
 <div class="k" id="auftrag" hidden><h2>Druckdatei</h2><div id="aName" style="font-weight:600"></div><div id="aKopf" class="h"></div>
@@ -444,15 +484,23 @@ button.z{background:#e5e5ea;color:#1c1c1e}button.r{background:#ff3b30}button:dis
 <div id="aStart" hidden><label><input type="checkbox" id="aNiv" checked> vorher nivellieren</label>
 <label><input type="checkbox" id="aFrei"> Platte ist leer, Köpfe 1–4 sind wie im Bericht bestückt</label>
 <button id="aDruck" disabled>Jetzt drucken</button></div></div>
-<div class="k"><h2>Drucker</h2><div id="sText">…</div><div class="b"><i id="sBalken"></i></div><div class="t" id="sTemp"></div>
+<div class="k"><h2>Druck</h2><div class="dk"><img id="sBild" hidden alt=""><div style="flex:1;min-width:0"><div id="sText">…</div><div class="pz" id="sPz"></div></div></div>
+<div class="b"><i id="sBalken"></i></div><div class="ka" id="sWerte"></div><div id="sFehler" class="h f"></div>
 <div id="sKnopf" hidden><button class="z" data-a="pause">Pause</button><button class="z" data-a="continue">Weiter</button><button class="r" data-a="cancel">Abbrechen</button></div></div>
+<div class="k"><h2>Kamera</h2><div id="kRahmen"><img id="kBild" alt="Kamera"></div><div id="kText" class="h"></div>
+<button class="z" id="kAn">Kamera aus</button><button class="z" id="kVoll">Vollbild</button><a href="/kamera" class="h" style="margin-left:4px;white-space:nowrap">Ausschnitt ›</a>
+<h2 style="margin-top:14px">Zeitraffer</h2><div id="zText" class="h" style="margin-top:0"></div>
+<button id="zLos">Aufnahme starten</button><button class="z" id="zHalt" hidden>Beenden und Video bauen</button>
+<label style="color:#1c1c1e;font-size:14px;margin-top:10px"><input type="checkbox" id="zAuto"> automatisch mit jedem Druck (je Schicht ein Bild)</label>
+<div id="zListe"></div></div>
+<div class="k"><h2>Köpfe</h2><div id="kpListe" class="h">…</div></div>
+<div class="k"><h2>Kammer</h2><div class="ka k3" id="kaWerte"></div><div id="kaZaehler" class="h"></div></div>
 <div class="k"><h2>Strom</h2><div id="wText">…</div><div id="wLauf" class="h"></div>
 <div id="wHand"><button class="z" id="wStart">Messung starten</button><button class="z" id="wEnde" hidden>Messung beenden</button></div>
 <div class="w" id="wWahl"><button data-r="lauf">Druck</button><button data-r="1">1 h</button><button data-r="6">6 h</button><button data-r="24">24 h</button></div>
 <div id="wTitel" class="h" style="font-weight:600"></div><div class="gz"><b id="wGross"></b><span id="wPfeil"></span></div><div class="ka" id="wWerte"></div>
 <svg id="wBild" role="img" aria-label="Leistung in Watt über die Zeit"></svg><div id="wLeer" class="h" hidden></div>
 <div id="wListe"></div><div id="wSumme" class="h"></div></div>
-<div class="k"><h2>Kamera</h2><button class="z" id="kAn" style="margin-top:0">Kamera zeigen</button> <a href="/kamera" style="margin-left:8px">Groß, ohne Abbruch &amp; Zeitraffer ›</a><img id="kBild" hidden style="width:100%;border-radius:10px;margin-top:8px" alt=""></div>
 <div class="k"><h2>Aus dem Lager</h2><input type="text" id="lSuch" placeholder="Suchen …"><div id="lager" class="h">…</div></div>
 <div class="k"><h2>Auf dem Drucker</h2><div id="liste" class="h">…</div></div>
 <div class="k" id="andere" hidden><h2>Auf iPad und iPhone öffnen</h2><div id="aAdr"></div><p class="h">Im selben WLAN in Safari öffnen und „Zum Home-Bildschirm“ wählen. Der Mac muss an sein.</p><a id="aApp" class="h" target="_blank" rel="noopener">Diese Brücke in der Druckwerk-App merken</a></div>
@@ -480,17 +528,56 @@ $("lSuch").oninput=zeige;
 ruf("/api/lager").then(l=>{if(l.adressen&&l.adressen.length){$("andere").hidden=false;l.adressen.forEach(x=>{const d=document.createElement("div");d.style.fontWeight="600";d.textContent=x;$("aAdr").append(d)});
   $("aApp").href="https://tom444555.github.io/druckwerk/#bruecke="+encodeURIComponent(l.adressen[0])}
  if(!l.ok){$("lager").textContent=l.text;return}LG=l.liste;zeige()});
-$("kAn").onclick=()=>{const b=$("kBild");if(b.hidden){b.src=kam;b.hidden=false;$("kAn").textContent="Kamera aus"}else{b.removeAttribute("src");b.hidden=true;$("kAn").textContent="Kamera zeigen"}};
-$("kBild").onerror=()=>{if(!$("kBild").hidden){$("kBild").hidden=true;$("kAn").textContent="Kamera nicht erreichbar – nochmal"}};
+// Kamera: läuft von selbst, Ausschnitt wie auf /kamera gewählt
+let kAn=true,AUS=null;
+function kZeig(){const b=$("kBild"),r=$("kRahmen"),nw=b.naturalWidth||4,nh=b.naturalHeight||3;
+ if(AUS){r.style.aspectRatio=(AUS[2]*nw)+"/"+(AUS[3]*nh);b.style.width=(100/AUS[2])+"%";b.style.left=(-AUS[0]/AUS[2]*100)+"%";b.style.top=(-AUS[1]/AUS[3]*100)+"%"}
+ else{r.style.aspectRatio=nw+"/"+nh;b.style.width="100%";b.style.left="0";b.style.top="0"}}
+function kStart(){$("kBild").src="/kamera/stream?"+Date.now()}
+$("kBild").onload=kZeig;$("kBild").onerror=()=>{if(kAn)setTimeout(kStart,2000)};
+$("kAn").onclick=()=>{kAn=!kAn;$("kRahmen").hidden=!kAn;$("kAn").textContent=kAn?"Kamera aus":"Kamera an";if(kAn)kStart();else $("kBild").removeAttribute("src")};
+$("kVoll").onclick=()=>{const r=$("kRahmen");(r.requestFullscreen||r.webkitRequestFullscreen||(()=>{location.href="/kamera"})).call(r)};
+async function kamZ(){try{const s=await ruf("/api/kamera"),k=s.kamera,z=s.zeitraffer;
+ if(JSON.stringify(z.aus||null)!=JSON.stringify(AUS)){AUS=z.aus||null;kZeig()}
+ $("kText").textContent=k.laeuft?"Kamera läuft"+(AUS?" · Ausschnitt "+Math.round(AUS[2]*100)+" %":""):(k.fehler||"Kamera verbindet …");
+ $("zText").textContent=z.an?"● Aufnahme läuft"+(z.text?" · "+z.text:"")+" · "+z.bilder+" Bilder":(z.text||"Bereit.")+(s.ffmpeg?"":" Ohne ffmpeg gibt es AVI statt MP4.");
+ $("zLos").hidden=z.an;$("zHalt").hidden=!z.an;$("zAuto").checked=z.auto;
+ const l=await ruf("/api/zeitraffer/liste"),L=$("zListe");L.textContent="";l.liste.slice(0,3).forEach(x=>{const d=document.createElement("div");d.className="z2";d.style.cursor="default";
+  const t=document.createElement("div");t.style.flex="1";const b=document.createElement("b");b.textContent=x.id.replace("_"," · ").replace(/(\d\d)(\d\d)\d\d$/,"$1:$2")+(x.name?" · "+x.name:"");t.append(b,document.createTextNode(x.bilder+" Bilder"));d.append(t);
+  if(x.video){const a=document.createElement("a");a.href="/zeitraffer/"+x.id+"/"+x.video;a.setAttribute("download","");a.textContent="Video laden";a.className="h";d.append(a)}
+  else{const c=document.createElement("button");c.className="z";c.style.margin="0";c.textContent="Video bauen";c.onclick=()=>ruf("/api/zeitraffer/bauen",{id:x.id}).then(kamZ);d.append(c)}L.append(d)});
+ if(l.liste.length>3){const a=document.createElement("a");a.href="/kamera";a.className="h";a.textContent="Alle "+l.liste.length+" Aufnahmen ›";L.append(a)}}catch(e){}}
+$("zLos").onclick=()=>ruf("/api/zeitraffer/start",{modus:"schicht",alle:10}).then(kamZ);
+$("zHalt").onclick=()=>ruf("/api/zeitraffer/stopp",{}).then(kamZ);
+$("zAuto").onchange=()=>ruf("/api/zeitraffer/auto",{an:$("zAuto").checked,modus:"schicht",alle:10}).then(kamZ);
 if(datei){$("auftrag").hidden=false;$("aName").textContent=P.get("titel")||name||datei}
+let bildDatei="";
+const kachel=(Z,w)=>{const K=$(Z);K.textContent="";w.forEach(([a,b,c])=>{const d=document.createElement("div"),e=document.createElement("b");e.textContent=b;if(c)e.className=c;d.append(a,e);K.append(d)})};
+const uhrzeit=s=>new Date(Date.now()+s*1000).toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"});
+const grad=(i,s)=>Math.round(i)+"°"+(s?" / "+Math.round(s)+"°":"");
+const NAMEN={printing:"druckt",pausing:"pausiert",paused:"pausiert",ready:"bereit",idle:"bereit",completed:"fertig",cancel:"abgebrochen",busy:"beschäftigt",heating:"heizt auf",error:"Fehler"};
 async function stand(){try{const s=await ruf("/api/status");
  if(!s.ok){$("sText").innerHTML='<span class="f"></span>';$("sText").firstChild.textContent=s.text;$("sKnopf").hidden=true;if(s.leer)$("ein").open=true;return}
- const laeuft=s.zustand&&!/ready|idle|completed|cancel/i.test(s.zustand);
- $("sText").textContent=s.name+" · "+(s.zustand||"?")+(laeuft&&s.datei?" · "+s.datei+" · "+Math.round(s.anteil*100)+" %"+(s.rest_s?" · noch "+zeit(s.rest_s):""):"");
- kam="/kamera/stream";$("sBalken").style.width=(laeuft?s.anteil*100:0)+"%";$("sKnopf").hidden=!laeuft;
- const t=$("sTemp");t.textContent="";(s.koepfe||[]).forEach((w,i)=>{const e=document.createElement("span");e.textContent="Kopf "+(i+1)+": "+Math.round(w)+"° / "+Math.round((s.koepfe_soll||[])[i]||0)+"°";t.append(e)});
- if(s.bett!=null){const e=document.createElement("span");e.textContent="Bett: "+Math.round(s.bett)+"° / "+Math.round(s.bett_soll||0)+"°";t.append(e)}
- if(s.kammer!=null&&s.kammer>-50){const e=document.createElement("span");e.textContent="Kammer: "+Math.round(s.kammer)+"°";t.append(e)}
+ const laeuft=s.zustand&&!/ready|idle|completed|cancel/i.test(s.zustand),zu=NAMEN[(s.zustand||"").toLowerCase()]||s.zustand||"?";
+ $("sText").innerHTML="";const n=document.createElement("div");n.className="n";n.textContent=laeuft&&s.datei?s.datei.replace(/\.gcode$/,""):s.name;
+ $("sText").append(n,document.createTextNode(s.name+" · "+zu));$("sPz").textContent=laeuft?Math.floor(s.anteil*1000)/10+" %":"";
+ $("sBalken").style.width=(laeuft?s.anteil*100:0)+"%";$("sKnopf").hidden=!laeuft;const pa=/paus/i.test(s.zustand||"");document.querySelector('[data-a="pause"]').hidden=pa;document.querySelector('[data-a="continue"]').hidden=!pa;
+ const B=$("sBild");if(laeuft&&s.vorschau&&s.datei!=bildDatei){bildDatei=s.datei;B.onerror=()=>{B.hidden=true};B.onload=()=>{B.hidden=false};B.src="/api/vorschau?"+Date.now()}if(!laeuft){B.hidden=true;bildDatei=""}
+ kachel("sWerte",laeuft?[["Schicht",(s.schicht||0)+" / "+(s.schichten||"?")],["Noch",s.rest_s?zeit(s.rest_s):"–"],["Fertig um",s.rest_s?uhrzeit(s.rest_s):"–"],["Läuft seit",s.dauer_s?zeit(s.dauer_s):"–"]]:[]);
+ $("sWerte").style.display=laeuft?"grid":"none";$("sFehler").textContent=s.fehler?"Fehlercode am Drucker: "+s.fehler:"";
+ // Köpfe: Farbe und Material, wie der Drucker sie meldet
+ const K=$("kpListe");K.textContent="";K.className="";const sp=s.spulen||[];
+ (sp.length?sp:(s.koepfe||[]).map((_,i)=>({kopf:i+1}))).forEach(x=>{const i=(x.kopf||1)-1,d=document.createElement("div");d.className="kz";
+  const p=document.createElement("span");p.className="pk"+(x.voll===false?" leer":"");p.style.background=x.farbe||"#c7c7cc";
+  const m=document.createElement("div");m.className="m";m.textContent="Kopf "+(i+1);if(x.aktiv&&laeuft){const a=document.createElement("span");a.className="ak";a.textContent="druckt";m.append(a)}
+  const sm=document.createElement("small");sm.textContent=x.voll===false?"leer":(x.material||"");m.append(sm);
+  const t=document.createElement("span");t.className="tp";const ist=(s.koepfe||[])[i],soll=(s.koepfe_soll||[])[i];t.textContent=ist!=null?grad(ist,soll):"";d.append(p,m,t);K.append(d)});
+ // Kammer
+ const auf=v=>v=="open"?"offen":v=="close"?"zu":v||"–",lf=v=>v==null?"–":Math.round(v)+" %";
+ kachel("kaWerte",[["Bett",s.bett!=null?grad(s.bett,s.bett_soll):"–"],["Kammer",s.kammer!=null&&s.kammer>-50?Math.round(s.kammer)+"°":"–"],["Tür",auf(s.tuer),s.tuer=="open"&&laeuft?"rot":""],
+  ["Licht",s.licht=="open"?"an":s.licht=="close"?"aus":"–"],["Lüfter Teil",lf(s.luefter)],["Lüfter Kammer",lf(s.kammerluefter)]]);
+ $("kaZaehler").textContent=(s.luft!=null?"Luftwert (TVOC): "+s.luft+" · ":"")+(s.filament_m!=null?"Bisher "+Math.round(s.filament_m).toLocaleString("de-DE")+" m Filament":"")+
+  (s.druckzeit_min?" · "+Math.round(s.druckzeit_min/60).toLocaleString("de-DE")+" h gedruckt (vermutlich Minuten-Zähler)":"");
 }catch(e){$("sText").textContent="Brücke antwortet nicht."}}
 async function liste(){try{const l=await ruf("/api/liste");const z=$("liste");z.textContent="";
  if(!l.ok){z.textContent=l.text;return}if(!l.dateien.length){z.textContent="Keine Dateien.";return}
@@ -574,7 +661,7 @@ $("wEnde").onclick=async()=>{const a=await ruf("/api/strom/ende",{});if(!a.ok)al
 $("eShOk").onclick=async()=>{const a=await ruf("/api/strom/einrichten",{shelly:$("eSh").value.trim(),preis:$("ePr").value.trim()});
  $("eShText").textContent=a.text;$("eShText").className="h "+(a.ok?"g":"f");strom()};
 ruf("/api/einrichtung").then(e=>{$("eSh").value=e.shelly||"";$("ePr").value=e.preis||""});
-stand();liste();strom();setInterval(stand,4000);setInterval(strom,5000);
+stand();liste();strom();kStart();kamZ();setInterval(stand,4000);setInterval(strom,5000);setInterval(kamZ,4000);
 </script></html>"""
 
 
@@ -647,6 +734,15 @@ class Anfrage(BaseHTTPRequestHandler):
                     return o
                 b = json.dumps(weg(r), ensure_ascii=False, indent=1).encode()
                 self.send_response(200); self.send_header("Content-Type", "application/json; charset=utf-8"); self.send_header("Content-Length", str(len(b))); self.end_headers(); self.wfile.write(b); return
+            if u.path == "/api/vorschau":
+                try:
+                    b = vorschau()
+                except Exception:
+                    b = None
+                if not b:
+                    return self.antwort({"ok": False}, 404)
+                self.send_response(200); self.send_header("Content-Type", "image/png" if b[:4] == b"\x89PNG" else "image/jpeg")
+                self.send_header("Content-Length", str(len(b))); self.send_header("Cache-Control", "no-store"); self.end_headers(); self.wfile.write(b); return
             if u.path == "/api/kamera":
                 return self.antwort(kamera.stand())
             if u.path == "/api/zeitraffer/liste":
