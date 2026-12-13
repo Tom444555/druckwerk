@@ -2,8 +2,8 @@
 
 **Drucker:** Flashforge Creator 5 Pro  
 **Datei für USB:** `Anhaenger_Sandra_Marmor.gcode`  
-**Druckzeit (geschätzt):** 44m 20s  
-**Filament:** 0.42, 0.51, 7.04 g (0.14 m, 0.17 m, 2.36 m)  
+**Druckzeit (geschätzt):** 46m 21s  
+**Filament:** 0.45, 0.48, 7.04 g (0.15 m, 0.16 m, 2.36 m)  
 
 
 ## Spulen / Köpfe einlegen
