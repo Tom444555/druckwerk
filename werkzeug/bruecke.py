@@ -639,6 +639,14 @@ class Anfrage(BaseHTTPRequestHandler):
                     return self.antwort({"ok": False, "text": kamera.K["fehler"] or "Noch kein Bild."}, 503)
                 self.send_response(200); self.send_header("Content-Type", "image/jpeg"); self.send_header("Content-Length", str(len(b)))
                 self.send_header("Cache-Control", "no-store"); self.end_headers(); self.wfile.write(b); return
+            if u.path == "/api/roh":      # Rohdaten des Druckers (z. B. ob der VDS-Trockner gemeldet wird); Seriennummer wird ausgeblendet
+                r = drucker("/detail")
+                def weg(o):
+                    if isinstance(o, dict): return {k: ("…" if k.lower() in ("serialnumber", "sn", "checkcode", "macaddr", "mac") else weg(v)) for k, v in o.items()}
+                    if isinstance(o, list): return [weg(v) for v in o]
+                    return o
+                b = json.dumps(weg(r), ensure_ascii=False, indent=1).encode()
+                self.send_response(200); self.send_header("Content-Type", "application/json; charset=utf-8"); self.send_header("Content-Length", str(len(b))); self.end_headers(); self.wfile.write(b); return
             if u.path == "/api/kamera":
                 return self.antwort(kamera.stand())
             if u.path == "/api/zeitraffer/liste":
