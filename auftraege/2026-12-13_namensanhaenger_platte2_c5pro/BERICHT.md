@@ -2,8 +2,8 @@
 
 **Drucker:** Flashforge Creator 5 Pro  
 **Datei für USB:** `Namen_Platte_2.gcode`  
-**Druckzeit (geschätzt):** 8h 28m 22s  
-**Filament:** 1.17, 3.55, 90.30 g (0.39 m, 1.19 m, 30.27 m)  
+**Druckzeit (geschätzt):** 7h 7m 43s  
+**Filament:** 1.21, 3.14, 73.15 g (0.40 m, 1.05 m, 24.53 m)  
 
 
 ## Spulen / Köpfe einlegen
@@ -43,9 +43,10 @@ Kopfwechsel in der .gcode: 21, benutzte Köpfe: 1, 2, 3
 - Vor dem Start: Druckplatte sauber und leer, richtige Spulen in den Slots.
 
 ## Namen auf dieser Platte (15 Stück)
-Jacqueline, Susanne, Jessica, 2× Sandra, Simone, Melina, Ulrike, Jessy, Sylvia, Tanja, Ilona, Julia, Heidi, Dana
+Jacqueline, Susanne, 2× Sandra, Jessica, Simone, Sabina, Ulrike, Laura, Jessy, Diana, Julia, Tanja, Dana, Heidi
 
 ## Herkunft
-Eigener Entwurf (13.12.2026) im Stil von Toms Malte-Anhänger: Schrift Knewave (Google Fonts, SIL Open Font License), Buchstaben abwechselnd 7/9 mm hoch
-auf schwarzem Sockel (3 mm, 1,6 mm Rand), runde Öse außen 10 / Loch 5 mm, Kanten oben gerundet. Oben 0,6 mm Marmor (weiß + graue Adern 0,42–0,8 mm),
-schwarzer Rand 0,8 mm. Volle STL (bis 148 MB) nicht im Lager – Netz steckt in der 3MF. Nur gerechnet, nicht gedruckt.
+Eigener Entwurf (13.12.2026) im Stil von Toms Malte-Anhänger: Schrift Knewave (Google Fonts, SIL Open Font License), Buchstaben abwechselnd 7/9 mm hoch,
+je Paar fest ineinander (mind. 3 mm² Überlappung, Verbindung mind. 1,2 mm breit) auf schwarzem Sockel (3 mm, 1,6 mm Rand), runde Öse außen 10 / Loch 5 mm,
+Kanten oben gerundet. Oben 0,6 mm Marmor (weiß + graue Adern 0,42–0,8 mm), schwarzer Rand 0,8 mm. Volle STL nicht im Lager (zu groß) – Netz steckt in der 3MF.
+Nur gerechnet, nicht gedruckt.
