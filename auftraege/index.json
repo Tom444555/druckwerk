@@ -45,15 +45,15 @@
   ],
   "teile": [
    {
-    "datei": "platte2_grau.stl",
+    "datei": "platte2_grau.app.stl",
     "slot": 1
    },
    {
-    "datei": "platte2_weiss.stl",
+    "datei": "platte2_weiss.app.stl",
     "slot": 2
    },
    {
-    "datei": "platte2_schwarz.stl",
+    "datei": "platte2_schwarz.app.stl",
     "slot": 3
    }
   ],
@@ -127,15 +127,15 @@
   ],
   "teile": [
    {
-    "datei": "platte1_grau.stl",
+    "datei": "platte1_grau.app.stl",
     "slot": 1
    },
    {
-    "datei": "platte1_weiss.stl",
+    "datei": "platte1_weiss.app.stl",
     "slot": 2
    },
    {
-    "datei": "platte1_schwarz.stl",
+    "datei": "platte1_schwarz.app.stl",
     "slot": 3
    }
   ],
