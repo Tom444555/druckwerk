@@ -11,9 +11,9 @@
  "datum": "2026-12-13",
  "ordner": "2026-12-13_anhaenger_sandra_marmor_c5pro",
  "gcode": "Anhaenger_Sandra_Marmor.gcode",
- "zeit": "44m 51s",
- "gramm": "0.42, 0.51, 7.15",
- "meter": "0.14 m, 0.17 m, 2.40 m",
+ "zeit": "44m 20s",
+ "gramm": "0.42, 0.51, 7.04",
+ "meter": "0.14 m, 0.17 m, 2.36 m",
  "duese": "210,210,210",
  "bett": "60,60,60",
  "schicht": "0.12",
@@ -67,7 +67,7 @@
    "slot": 2
   },
   {
-   "datei": "bett_schwarz.stl",
+   "datei": "bett_schwarz.app.stl",
    "slot": 3
   }
  ],

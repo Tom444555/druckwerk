@@ -2,8 +2,8 @@
 
 **Drucker:** Flashforge Creator 5 Pro  
 **Datei für USB:** `Anhaenger_Sandra_Marmor.gcode`  
-**Druckzeit (geschätzt):** 44m 51s  
-**Filament:** 0.42, 0.51, 7.15 g (0.14 m, 0.17 m, 2.40 m)  
+**Druckzeit (geschätzt):** 44m 20s  
+**Filament:** 0.42, 0.51, 7.04 g (0.14 m, 0.17 m, 2.36 m)  
 
 
 ## Spulen / Köpfe einlegen
@@ -41,7 +41,6 @@ Kopfwechsel in der .gcode: 21, benutzte Köpfe: 1, 2, 3
 - PLA/PETG/TPU: Kammerheizung aus (unter 45 °C), sonst kann die Düse verstopfen.
 - USB: .gcode auf FAT32-Stick, am Drucker unter Dateien/USB auswählen.
 - Vor dem Start: Druckplatte sauber und leer, richtige Spulen in den Slots.
-
 ## Herkunft
 Eigener Entwurf (13.12.2026) im Stil von Toms Malte-Anhänger: Schrift Knewave (Google Fonts, SIL Open Font License), Buchstaben abwechselnd 7/9 mm hoch, Öse außen 10 / Loch 5 mm.
 Oben 0,6 mm Marmor (weiß + graue Adern), schwarzer Rand 0,8 mm. Nur gerechnet, nicht gedruckt.
