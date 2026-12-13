@@ -94,6 +94,85 @@
   "datei": "Ligier_JS50_Anhaenger"
  },
  {
+  "kopfwechsel": 21,
+  "koepfe_benutzt": [
+   1,
+   2,
+   3
+  ],
+  "name": "anhaenger_sandra_marmor",
+  "drucker": "c5pro",
+  "drucker_name": "Flashforge Creator 5 Pro",
+  "datum": "2026-12-13",
+  "ordner": "2026-12-13_anhaenger_sandra_marmor_c5pro",
+  "gcode": "Anhaenger_Sandra_Marmor.gcode",
+  "zeit": "44m 51s",
+  "gramm": "0.42, 0.51, 7.15",
+  "meter": "0.14 m, 0.17 m, 2.40 m",
+  "duese": "210,210,210",
+  "bett": "60,60,60",
+  "schicht": "0.12",
+  "stufe": "Standard",
+  "infill": 15,
+  "duese_mm": "0.4",
+  "waende": 3,
+  "stuetzen": "aus",
+  "brim": "auto",
+  "gemischt": false,
+  "zusammen": true,
+  "slots": [
+   {
+    "slot": 1,
+    "material": "PLA",
+    "farbe": "grau"
+   },
+   {
+    "slot": 2,
+    "material": "PLA",
+    "farbe": "weiss"
+   },
+   {
+    "slot": 3,
+    "material": "PLA",
+    "farbe": "schwarz"
+   }
+  ],
+  "teile": [
+   {
+    "datei": "bett_grau.stl",
+    "slot": 1
+   },
+   {
+    "datei": "bett_weiss.stl",
+    "slot": 2
+   },
+   {
+    "datei": "bett_schwarz.stl",
+    "slot": 3
+   }
+  ],
+  "quelle": "",
+  "teile_app": [
+   {
+    "datei": "bett_grau.stl",
+    "slot": 1
+   },
+   {
+    "datei": "bett_weiss.stl",
+    "slot": 2
+   },
+   {
+    "datei": "bett_schwarz.stl",
+    "slot": 3
+   }
+  ],
+  "vorschau": "vorschau.png",
+  "bild_im_gcode": true,
+  "projekt": "Anhaenger_Sandra_Marmor.3mf",
+  "titel": "Sandra Marmor",
+  "datei": "Anhaenger_Sandra_Marmor"
+ },
+ {
   "kopfwechsel": 0,
   "koepfe_benutzt": [
    3

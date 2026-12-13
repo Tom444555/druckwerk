@@ -1,0 +1,47 @@
+# Druckauftrag: anhaenger_sandra_marmor
+
+**Drucker:** Flashforge Creator 5 Pro  
+**Datei für USB:** `Anhaenger_Sandra_Marmor.gcode`  
+**Druckzeit (geschätzt):** 44m 51s  
+**Filament:** 0.42, 0.51, 7.15 g (0.14 m, 0.17 m, 2.40 m)  
+
+
+## Spulen / Köpfe einlegen
+
+| Slot | Material | Farbe | Profil |
+|---|---|---|---|
+| 1 | PLA | grau | Flashforge PLA Basic @FF C5P |
+| 2 | PLA | weiss | Flashforge PLA Basic @FF C5P |
+| 3 | PLA | schwarz | Flashforge PLA Basic @FF C5P |
+
+## Einstellungen
+
+- Düse: 0.4 mm (alle Köpfe)
+- Schichthöhe: 0.12 mm (Standard)
+- Füllung: 15 %
+- Wände: 3
+- Sichtteil-Paket: 3 Wände (innen-außen-innen), Arachne, 5 Deck- und 5 Bodenschichten, Außenwand ≤ 45, Innenwand ≤ 100, erste Schicht ≤ 30, Überhänge/Brücken ≤ 30 mm/s, Fahrwege meiden Wände, Naht hinten. Gerechnet, am Gerät noch nicht bestätigt.
+- Schrägnaht an der Außenkontur (Start 10 % der Schichthöhe, Rampe 8 mm, nur an runden Konturen, nicht in der ersten Schicht). Gerechnet, am Gerät nicht bestätigt.
+- Stützen: aus
+- Brim: auto
+- Düsentemperatur: 210,210,210 °C, Bett: 60,60,60 °C
+
+## Teile
+
+- `bett_grau.stl` → Slot 1 (PLA)
+- `bett_weiss.stl` → Slot 2 (PLA)
+- `bett_schwarz.stl` → Slot 3 (PLA)
+
+Kopfwechsel in der .gcode: 21, benutzte Köpfe: 1, 2, 3
+
+## Am Drucker
+
+- Geschlossen + Kammerheizung bis 65 °C: erste Wahl für ABS, ASA, Nylon/CF.
+- 4 echte Druckköpfe: Farbwechsel ohne Spülabfall, Kopf 1–4 = Farbe 1–4.
+- PLA/PETG/TPU: Kammerheizung aus (unter 45 °C), sonst kann die Düse verstopfen.
+- USB: .gcode auf FAT32-Stick, am Drucker unter Dateien/USB auswählen.
+- Vor dem Start: Druckplatte sauber und leer, richtige Spulen in den Slots.
+
+## Herkunft
+Eigener Entwurf (13.12.2026) im Stil von Toms Malte-Anhänger: Schrift Knewave (Google Fonts, SIL Open Font License), Buchstaben abwechselnd 7/9 mm hoch, Öse außen 10 / Loch 5 mm.
+Oben 0,6 mm Marmor (weiß + graue Adern), schwarzer Rand 0,8 mm. Nur gerechnet, nicht gedruckt.
