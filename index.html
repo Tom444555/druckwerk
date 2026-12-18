@@ -160,6 +160,18 @@ details.fein>summary::-webkit-details-marker{display:none}details.fein>summary::
 </nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script>
+/* Notbremse (18.12.2026): bleibt die Seite leer, zeigt sie den Fehler und bietet einen Neustart ohne Zwischenspeicher an. Gespeicherte Daten (Köpfe, Tagebuch, Schlüssel) bleiben. */
+(function(){var F=[];function box(){var a=document.getElementById("app");if(!a||a.textContent.trim())return;var d=document.createElement("div");
+d.style.cssText="margin:24px auto;max-width:560px;padding:18px;border-radius:14px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.12);font:15px -apple-system,sans-serif;color:#1c1c1e";
+d.innerHTML='<b>Druckwerk startet nicht.</b><p style="margin:8px 0">Bitte ein Foto davon an Claude schicken.</p><pre id="nbF" style="white-space:pre-wrap;font-size:12px;background:#f2f2f7;padding:8px;border-radius:8px"></pre><button id="nbR" style="margin-top:10px;padding:10px 14px;border:0;border-radius:10px;background:#0a84ff;color:#fff;font-size:15px">Neu starten (ohne Zwischenspeicher)</button>';
+a.appendChild(d);document.getElementById("nbF").textContent=(F.join("\n")||"Kein Fehler gemeldet.")+"\n"+navigator.userAgent;
+document.getElementById("nbR").onclick=function(){Promise.all([navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(r){return Promise.all(r.map(function(x){return x.unregister()}))}):0,
+window.caches?caches.keys().then(function(k){return Promise.all(k.map(function(n){return caches.delete(n)}))}):0]).catch(function(){}).then(function(){location.replace(location.pathname+"?neu="+Date.now())})};}
+addEventListener("error",function(e){F.push((e.message||"Fehler")+" "+(e.filename||"").split("/").pop()+":"+(e.lineno||""))});
+addEventListener("unhandledrejection",function(e){F.push("Promise: "+((e.reason&&(e.reason.stack||e.reason.message))||e.reason))});
+setTimeout(box,8000);})();
+</script>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
 "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
