@@ -125,6 +125,7 @@ Alte `_kobrax`-Aufträge laufen nicht auf dem Creator 5 Pro – bei Bedarf aus d
   (Sammel-Handler in index.html). Neue Claude-Links immer in dieser Form bauen; Preissuche ohne `repo`. Am echten Gerät von Tom noch zu bestätigen.
 - Original-Modell verlinken: `--quelle <URL>` (MakerWorld, Printables …) → Knopf „Original auf … öffnen“ im Auftrag.
 - Nach Änderung an index.html: lokal mit Playwright (390×844) prüfen, dann pushen.
+- **Leere Seite / „Konnte nicht geladen werden“ bei Tom (18.12.2026):** lag nicht an der App (in WebKit 26.6 einwandfrei), sondern sehr wahrscheinlich an Toms **VPN** bzw. altem Zwischenspeicher – nach ⌥⌘R/VPN aus ging es am Mac wieder. Seitdem **Notbremse** in index.html: bleibt `#app` 8 s leer, Kasten mit Fehlermeldung + „Neu starten (ohne Zwischenspeicher)“ (meldet SW ab, leert Caches, Daten bleiben). Bei solchen Meldungen zuerst VPN und ⌥⌘R erfragen.
 
 ## Meine Köpfe und Lager-Ordnung (seit 23.11.2026)
 - **Toms Köpfe, Stand 02.12.2026 (von ihm genannt): Kopf 1 grau · Kopf 2 silber (Silk-PLA Professional Lab, Etikett 190–220 °C → `--temp 2=215`; vorher weiß) · Kopf 3 schwarz · Kopf 4 bordeaux (`--temp 4=215`) – sonst PLA, alle mit 0,25-mm-Düse.** **Seit 04.12.2026 (Tom): alle Köpfe mit 0,4-mm-Düse** (für die LED-Leiste: 1 weiß · 2 transparent · 3 schwarz · 4 bordeaux) – 0,25er-Aufträge passen bis zum Rücktausch nicht; vor dem nächsten Auftrag nach Düse und Spulen fragen. (Bordeaux nach Kopf 4 verlegt, weil Kopf 2 teilweise verstopft war; Kopf 2 gereinigt, mit Weiß noch ungeprüft.) Neue Aufträge ohne andere Ansage so belegen
