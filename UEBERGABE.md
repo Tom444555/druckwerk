@@ -14,6 +14,8 @@
 
 **App/Brücke 18.12.:** leere App bei Tom = VPN/alter Zwischenspeicher (nicht die App) → **Notbremse** in index.html (nach 8 s Kasten + „Neu starten ohne Zwischenspeicher“), `sw.js` v37. Brücke läuft auf Toms Mac (`cd ~/Downloads; caffeinate -i python3 bruecke.py --netz`, Safari `http://127.0.0.1:8787`, iPad `http://192.168.178.120:8787`), eine Seite mit Druck/Kamera/Köpfen/Kammer/Strom bestätigt. iPad mit VPN aus: Rückmeldung offen.
 
+**19.12. 18:50 – Loopsmiths-Verstärker doppelt (Toms Wunsch):** STL des 0,25er-Auftrags ×2 skaliert (176 × 114 × 110 mm, Splitter entfernt), Auftrag `2026-12-19_loopsmiths_amp2_c5pro` (Projekt `loopsmiths_amp` Nr. 2): 0,4er-Düse, 0,12 `--schoen`, 15 %, ohne Stützen, Kopf 2 weiß (weiß + gold) · 3 schwarz · 4 bordeaux, PLA 205/215 °C, `resolution=0.1` (sonst .gcode 137 MB > GitHub-Grenze): 1 d 12 h 53, 85 + 524 + 23 g, 1091 Kopfwechsel. Nur gerechnet.
+
 **Wartet auf Toms Druck:** MS Bullshit liegend · Sandra Marmor · Namensanhänger Platte 1+2 (je ~7 h) · Lichtschalter Lego-Umbau (privat) / Probe-Rahmen · Drachen-Halter 0,4. Angebot offen: „Datei vom Gerät senden“ in der Brücke.
 
 ## STAND 13.12.2026, 16:00 Uhr (abgelöst) (Brücke mit echtem Drucker verbunden · Kamera/Zeitraffer laufen · Ligier-Anhänger · Drachen-Halter 0,4)

@@ -135,9 +135,9 @@
    "stand": "gerechnet",
    "herkunft": "eigen",
    "schlagworte": [
-    "Amp",
+    "Verstärker",
     "Loopsmiths",
-    "0,25-mm-Düse"
+    "Deko"
    ],
    "modell": [
     "modelle/loopsmiths_amp.scad"
@@ -334,5 +334,11 @@
    "modelle/lichtschalter_probe.py"
   ],
   "stand": "gerechnet"
+ },
+ "loopsmiths_amp": {
+  "modell": [
+   "modelle/loopsmiths_amp.scad"
+  ],
+  "bereich": "musik"
  }
 }
