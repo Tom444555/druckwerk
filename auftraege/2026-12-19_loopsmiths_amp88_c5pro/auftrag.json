@@ -1,0 +1,96 @@
+{
+ "kopfwechsel": 843,
+ "koepfe_benutzt": [
+  1,
+  2,
+  3,
+  4
+ ],
+ "name": "loopsmiths_amp88",
+ "drucker": "c5pro",
+ "drucker_name": "Flashforge Creator 5 Pro",
+ "datum": "2026-12-19",
+ "ordner": "2026-12-19_loopsmiths_amp88_c5pro",
+ "gcode": "Loopsmiths_Verstaerker_88_04.gcode",
+ "zeit": "11h 26m 14s",
+ "gramm": "18.77, 13.17, 96.92, 4.92",
+ "meter": "6.29 m, 4.42 m, 32.50 m, 1.65 m",
+ "duese": "205,205,205,215",
+ "bett": "60,60,60,60",
+ "schicht": "0.12",
+ "stufe": "Standard",
+ "infill": 15,
+ "duese_mm": "0.4",
+ "waende": 3,
+ "stuetzen": "aus",
+ "brim": "auto",
+ "gemischt": false,
+ "zusammen": true,
+ "slots": [
+  {
+   "slot": 1,
+   "material": "PLA",
+   "farbe": "grau"
+  },
+  {
+   "slot": 2,
+   "material": "PLA",
+   "farbe": "weiss"
+  },
+  {
+   "slot": 3,
+   "material": "PLA",
+   "farbe": "schwarz"
+  },
+  {
+   "slot": 4,
+   "material": "PLA",
+   "farbe": "bordeaux"
+  }
+ ],
+ "teile": [
+  {
+   "datei": "loopsmiths_amp88_schwarz.stl",
+   "slot": 3
+  },
+  {
+   "datei": "loopsmiths_amp88_rot.stl",
+   "slot": 4
+  },
+  {
+   "datei": "loopsmiths_amp88_weiss.stl",
+   "slot": 2
+  },
+  {
+   "datei": "loopsmiths_amp88_gold.stl",
+   "slot": 1
+  }
+ ],
+ "quelle": "",
+ "teile_app": [
+  {
+   "datei": "loopsmiths_amp88_schwarz.app.stl",
+   "slot": 3
+  },
+  {
+   "datei": "loopsmiths_amp88_rot.stl",
+   "slot": 4
+  },
+  {
+   "datei": "loopsmiths_amp88_weiss.app.stl",
+   "slot": 2
+  },
+  {
+   "datei": "loopsmiths_amp88_gold.stl",
+   "slot": 1
+  }
+ ],
+ "vorschau": "vorschau.png",
+ "bild_im_gcode": true,
+ "projekt": "Loopsmiths_Verstaerker_88_04.3mf",
+ "gruppe": "loopsmiths_amp",
+ "gruppe_titel": "Loopsmiths-Verstärker",
+ "nr": 3,
+ "titel": "Verstärker 88 mm (0,4er-Düse)",
+ "datei": "Loopsmiths_Verstaerker_88_04"
+}
