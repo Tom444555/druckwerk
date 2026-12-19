@@ -2,8 +2,8 @@
 
 **Drucker:** Flashforge Creator 5 Pro  
 **Datei für USB:** `Loopsmiths_Verstaerker_40hoch_04.gcode`  
-**Druckzeit (geschätzt):** 6h 42m 0s  
-**Filament:** 11.67, 8.30, 45.89, 2.75 g (3.91 m, 2.78 m, 15.39 m, 0.92 m)  
+**Druckzeit (geschätzt):** 6h 49m 26s  
+**Filament:** 11.67, 8.30, 48.27, 2.75 g (3.91 m, 2.78 m, 16.18 m, 0.92 m)  
 
 
 ## Spulen / Köpfe einlegen
@@ -33,10 +33,10 @@
 
 ## Teile
 
-- `loopsmiths_amp40_schwarz.stl` → Slot 3 (PLA)
-- `loopsmiths_amp40_rot.stl` → Slot 4 (PLA)
-- `loopsmiths_amp40_weiss.stl` → Slot 2 (PLA)
-- `loopsmiths_amp40_gold.stl` → Slot 1 (PLA)
+- `plek_schwarz.stl` → Slot 3 (PLA)
+- `plek_rot.stl` → Slot 4 (PLA)
+- `plek_weiss.stl` → Slot 2 (PLA)
+- `plek_gold.stl` → Slot 1 (PLA)
 
 Kopfwechsel in der .gcode: 604, benutzte Köpfe: 1, 2, 3, 4
 

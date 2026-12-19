@@ -52,7 +52,8 @@ def zu_mf(t):
     return mf.Manifold(mf.Mesh(vert_properties=np.asarray(t.vertices, np.float32), tri_verts=np.asarray(t.faces, np.uint32)))
 import subprocess, os, json as _json
 _scad = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'modelle', 'loopsmiths_amp.scad')
-subprocess.run(['openscad', '-o', '/tmp/_ls_masse.echo', '-D', 'teil="nichts"', _scad], capture_output=True)
+_extra = [a for d in os.environ.get('LS_D', '').split() for a in ('-D', d)]   # z. B. LS_D='T=58.5 f_b=2.2' – muss zu den Teilen im <teile_ordner> passen
+subprocess.run(['openscad', '-o', '/tmp/_ls_masse.echo', '-D', 'teil="nichts"', *_extra, _scad], capture_output=True)
 B_, T_, H_, R_ = _json.loads(open('/tmp/_ls_masse.echo').read().split('LS_MASSE = ')[1].split('\n')[0])
 korpus = zu_mf(lederhaut(B=B_, T=T_, H=H_, R=R_, zelle=1.35)) - M('korpus_aus') + M('korpus_dazu')
 if korpus.status() != mf.Error.NoError: raise SystemExit(f'Leder-Korpus: {korpus.status()}')

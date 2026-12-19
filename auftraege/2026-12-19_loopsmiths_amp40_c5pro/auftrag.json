@@ -12,9 +12,9 @@
  "datum": "2026-12-19",
  "ordner": "2026-12-19_loopsmiths_amp40_c5pro",
  "gcode": "Loopsmiths_Verstaerker_40hoch_04.gcode",
- "zeit": "6h 42m 0s",
- "gramm": "11.67, 8.30, 45.89, 2.75",
- "meter": "3.91 m, 2.78 m, 15.39 m, 0.92 m",
+ "zeit": "6h 49m 26s",
+ "gramm": "11.67, 8.30, 48.27, 2.75",
+ "meter": "3.91 m, 2.78 m, 16.18 m, 0.92 m",
  "duese": "205,205,205,215",
  "bett": "60,60,60,60",
  "schicht": "0.12",
@@ -50,38 +50,38 @@
  ],
  "teile": [
   {
-   "datei": "loopsmiths_amp40_schwarz.stl",
+   "datei": "plek_schwarz.stl",
    "slot": 3
   },
   {
-   "datei": "loopsmiths_amp40_rot.stl",
+   "datei": "plek_rot.stl",
    "slot": 4
   },
   {
-   "datei": "loopsmiths_amp40_weiss.stl",
+   "datei": "plek_weiss.stl",
    "slot": 2
   },
   {
-   "datei": "loopsmiths_amp40_gold.stl",
+   "datei": "plek_gold.stl",
    "slot": 1
   }
  ],
  "quelle": "",
  "teile_app": [
   {
-   "datei": "loopsmiths_amp40_schwarz.app.stl",
+   "datei": "plek_schwarz.app.stl",
    "slot": 3
   },
   {
-   "datei": "loopsmiths_amp40_rot.stl",
+   "datei": "plek_rot.stl",
    "slot": 4
   },
   {
-   "datei": "loopsmiths_amp40_weiss.app.stl",
+   "datei": "plek_weiss.app.stl",
    "slot": 2
   },
   {
-   "datei": "loopsmiths_amp40_gold.stl",
+   "datei": "plek_gold.stl",
    "slot": 1
   }
  ],
@@ -91,6 +91,6 @@
  "gruppe": "loopsmiths_amp",
  "gruppe_titel": "Loopsmiths-Verstärker",
  "nr": 4,
- "titel": "Verstärker 40 mm hoch (0,4er-Düse)",
+ "titel": "Verstärker 40 mm hoch, Fächer 23 mm",
  "datei": "Loopsmiths_Verstaerker_40hoch_04"
 }
