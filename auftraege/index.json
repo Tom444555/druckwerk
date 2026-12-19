@@ -1,6 +1,6 @@
 [
  {
-  "kopfwechsel": 142,
+  "kopfwechsel": 28,
   "koepfe_benutzt": [
    1,
    2,
@@ -13,9 +13,9 @@
   "datum": "2026-12-19",
   "ordner": "2026-12-19_ms_bullshit_c5pro",
   "gcode": "MS_Bullshit.gcode",
-  "zeit": "1h 14m 59s",
-  "gramm": "1.15, 1.65, 6.08, 0.34",
-  "meter": "0.39 m, 0.55 m, 2.04 m, 0.11 m",
+  "zeit": "29m 38s",
+  "gramm": "0.75, 0.72, 2.42, 0.39",
+  "meter": "0.25 m, 0.24 m, 0.81 m, 0.13 m",
   "duese": "205,205,205,215",
   "bett": "60,60,60,60",
   "schicht": "0.12",
@@ -24,7 +24,7 @@
   "duese_mm": "0.4",
   "waende": 3,
   "stuetzen": "aus",
-  "brim": "an",
+  "brim": "aus",
   "gemischt": false,
   "zusammen": true,
   "slots": [
@@ -51,38 +51,38 @@
   ],
   "teile": [
    {
-    "datei": "q_grau.stl",
+    "datei": "r_grau.stl",
     "slot": 1
    },
    {
-    "datei": "q_weiss.stl",
+    "datei": "r_weiss.stl",
     "slot": 2
    },
    {
-    "datei": "q_schwarz.stl",
+    "datei": "r_schwarz.stl",
     "slot": 3
    },
    {
-    "datei": "q_bordeaux.stl",
+    "datei": "r_bordeaux.stl",
     "slot": 4
    }
   ],
   "quelle": "",
   "teile_app": [
    {
-    "datei": "q_grau.stl",
+    "datei": "r_grau.stl",
     "slot": 1
    },
    {
-    "datei": "q_weiss.stl",
+    "datei": "r_weiss.stl",
     "slot": 2
    },
    {
-    "datei": "q_schwarz.app.stl",
+    "datei": "r_schwarz.app.stl",
     "slot": 3
    },
    {
-    "datei": "q_bordeaux.stl",
+    "datei": "r_bordeaux.stl",
     "slot": 4
    }
   ],

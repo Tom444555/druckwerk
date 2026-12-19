@@ -38,7 +38,7 @@ schlote = [_sk(p, S, S, origin=(0, 0)) for p in schlote]
 
 
 # --- beidseitig, stehend auf dem Kiel gedruckt ---
-BASIS = 1.5        # je Seite (Kern 3,0 mm, so flach wie möglich)
+BASIS = 1.5        # halbe Dicke: 3,0 mm, liegend gedruckt (19.12.: stehend kippte er um)
 HUB = 0.8          # Buchstaben erhaben je Seite
 UEBER = 0.6        # Unterkante im Druck: 0,6 mm Rückzug je mm Höhe (~60° Überhang)
 # Öse als Rettungsring auf dem Achterdeck (steht im Druck aufrecht, keine Stütze)
@@ -58,7 +58,7 @@ from shapely.affinity import scale
 gs_u = [scale(g, -1, 1, origin=(xc, 0)) for g in gs]          # Unterseite: von unten lesbar
 print("Schrift im Rumpf oben/unten:", rumpf.buffer(-0.5).contains(unary_union(gs)), rumpf.buffer(-0.5).contains(unary_union(gs_u)))
 
-wl = rumpf.intersection(box(-10, 1.2, 200, 2.45)).difference(unary_union(gs + gs_u).buffer(0.4))   # ab 1,2 mm: darunter schwarz (haftet), 19.12. Fäden am Bett
+wl = rumpf.intersection(box(-10, -1, 200, 2.3)).difference(unary_union(gs + gs_u).buffer(0.4))   # ab 1,2 mm: darunter schwarz (haftet), 19.12. Fäden am Bett
 weiss_auf = aufbau.intersection(box(-10, 15.6 * S, 200, 40))
 fenster = unary_union([box(x * S, 16.0 * S, x * S + 1.0, 16.0 * S + 0.7) for x in np.arange(19.5, 75, 3.2)] +
                       [box(x * S, 18.6 * S, x * S + 1.0, 18.6 * S + 0.7) for x in np.arange(25, 68, 3.2)]).intersection(weiss_auf.buffer(-0.3))
@@ -69,57 +69,22 @@ for s in schlote:
     grau_s.append(sb.difference(box(b[0] - 2, b[3] - 1.8, b[2] + 2, b[3] + 2)))
 grau_schlot = unary_union(grau_s)
 
-ZM = mf.Manifold  # Spiegeln an z=0
-def spieg(m): return m.mirror((0, 0, 1))
 
-def buchstabe(g, R=0.5, schritt=0.12):
-    """erhaben um HUB über z=BASIS; Unterkante (im Druck) 45° angeschrägt, Oberkante gerundet."""
-    teile = [ext(g, BASIS + 0.01, 0)]; n = int(np.ceil(HUB / schritt)); top = None
-    for i in range(n):
-        h0 = i * HUB / n; h1 = h0 + HUB / n
-        e = R - np.sqrt(max(R * R - (h1 - (HUB - R)) ** 2, 0)) if h1 > HUB - R else 0
-        q = g.intersection(translate(g, 0, UEBER * h1)).buffer(-e, join_style=1)
-        if q.is_empty: break
-        teile.append(ext(q, HUB / n + (0.01 if i < n - 1 else 0), BASIS + h0)); top = q
-    return ZM.batch_boolean(teile, mf.OpType.Add), g.intersection(translate(g, 0, UEBER * HUB))
-
-def seite(glist, saat):
-    koerper, kap, w_t, g_t = [], [], [], []
-    oben = [buchstabe(g) for g in glist]
-    ad = adern(unary_union(glist).bounds, saat=saat)
-    for (k, gtop) in oben:
-        koerper.append(k); f = gtop.buffer(-RAND, join_style=1)
-        f = gtop   # ohne Marmor: ganze Fläche weiß, kein Rand, keine Adern
-        if f.is_empty: continue
-        z = BASIS + HUB - KAPPE
-        kap.append(ext(f, KAPPE + 0.02, z))
-        w = f.buffer(-0.01); a = Polygon()
-        if not w.is_empty: w_t.append(ext(w, KAPPE, z))
-        if not a.is_empty and a.area > 0.05: g_t.append(ext(a, KAPPE, z))
-    return [ZM.batch_boolean(x, mf.OpType.Add) for x in (koerper, kap, w_t, g_t)]
-
-kO, capO, wO, gO = seite(gs, 11)
-kU, capU, wU, gU = seite(gs_u, 11)
-kU, capU, wU, gU = [spieg(m) for m in (kU, capU, wU, gU)]
-basis = rund(umriss, BASIS, 0.8, 0.0)
-fuss = ext(rumpf.intersection(box(-10, -1, 200, 0.6)), 2 * BASIS, -BASIS)     # flacher Kiel zum Stehen
-koerper = ZM.batch_boolean([basis, spieg(basis), fuss, kO, kU], mf.OpType.Add)
-kern = ext(umriss.buffer(1), 2 * (BASIS - EINLAGE), -(BASIS - EINLAGE))
-def einlage(poly, d=EINLAGE):
-    k = ext(umriss.buffer(1), 2 * (BASIS - d), -(BASIS - d))
-    return (ext(poly.buffer(0), 2 * BASIS + 2, -BASIS - 1) ^ koerper) - k
-
-bord = einlage(wl, 1.0); weiss_a = einlage(weiss_auf); grau_a = einlage(grau_schlot)
-weiss = ZM.batch_boolean([wO, wU, weiss_a], mf.OpType.Add)
-grau = ZM.batch_boolean([gO, gU, grau_a], mf.OpType.Add)
-schwarz = koerper - ZM.batch_boolean([capO, capU, bord, weiss_a, grau_a], mf.OpType.Add)
+ZM = mf.Manifold
+basis = rund(umriss, BASIS, 0.5, 0.0)
+koerper = ZM.batch_boolean([basis, basis.mirror((0, 0, 1))], mf.OpType.Add)
+def oben(p):  return ext(p.buffer(0), KAPPE + 1, BASIS - KAPPE) ^ koerper
+def unten(p): return ext(p.buffer(0), KAPPE + 1, -BASIS - 1) ^ koerper
+bord = oben(wl) + unten(wl)
+grau = oben(grau_schlot) + unten(grau_schlot)
+weiss = ZM.batch_boolean([oben(weiss_auf), unten(weiss_auf), oben(unary_union(gs)), unten(unary_union(gs_u))], mf.OpType.Add)
+schwarz = koerper - ZM.batch_boolean([bord, grau, weiss], mf.OpType.Add)
 print("vol", round(weiss.volume(), 1), round(grau.volume(), 1), round(bord.volume(), 1), round(schwarz.volume(), 1))
-
 ziel = sys.argv[1]; druck = len(sys.argv) > 2
 alle = [("schwarz", schwarz), ("weiss", weiss), ("grau", grau), ("bordeaux", bord)]
 for n, k in alle:
-    if druck:   # stehend: Kiel (y=0) aufs Bett, Mitte des Betts
-        k = k.rotate((90, 0, 0)).translate((128 - 30, 128, 0))
+    k = k.translate((0, 0, BASIS))
+    if druck: k = k.translate((128 - 30, 128 - 11, 0))
     q = k.to_mesh(); t = trimesh.Trimesh(q.vert_properties[:, :3], q.tri_verts, process=False)
     t.export(f"{ziel}_{n}.stl"); print(n, t.bounds.round(1).tolist(), round(t.volume, 1))
 for i in range(4):

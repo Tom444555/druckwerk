@@ -2,8 +2,8 @@
 
 **Drucker:** Flashforge Creator 5 Pro  
 **Datei für USB:** `MS_Bullshit.gcode`  
-**Druckzeit (geschätzt):** 1h 14m 59s  
-**Filament:** 1.15, 1.65, 6.08, 0.34 g (0.39 m, 0.55 m, 2.04 m, 0.11 m)  
+**Druckzeit (geschätzt):** 29m 38s  
+**Filament:** 0.75, 0.72, 2.42, 0.39 g (0.25 m, 0.24 m, 0.81 m, 0.13 m)  
 
 
 ## Spulen / Köpfe einlegen
@@ -28,17 +28,17 @@
 - Kopf 4: Düsentemperatur von Hand auf 215 °C gesetzt (--temp).
 - Schrägnaht an der Außenkontur (Start 10 % der Schichthöhe, Rampe 8 mm, nur an runden Konturen, nicht in der ersten Schicht). Gerechnet, am Gerät nicht bestätigt.
 - Stützen: aus
-- Brim: an
+- Brim: aus
 - Düsentemperatur: 205,205,205,215 °C, Bett: 60,60,60,60 °C
 
 ## Teile
 
-- `q_grau.stl` → Slot 1 (PLA)
-- `q_weiss.stl` → Slot 2 (PLA)
-- `q_schwarz.stl` → Slot 3 (PLA)
-- `q_bordeaux.stl` → Slot 4 (PLA)
+- `r_grau.stl` → Slot 1 (PLA)
+- `r_weiss.stl` → Slot 2 (PLA)
+- `r_schwarz.stl` → Slot 3 (PLA)
+- `r_bordeaux.stl` → Slot 4 (PLA)
 
-Kopfwechsel in der .gcode: 142, benutzte Köpfe: 1, 2, 3, 4
+Kopfwechsel in der .gcode: 28, benutzte Köpfe: 1, 2, 3, 4
 
 ## Am Drucker
 
