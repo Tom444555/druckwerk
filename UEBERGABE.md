@@ -1,7 +1,23 @@
 # Übergabe druckwerk
 
-## STAND 13.12.2026, 16:00 Uhr – hier einsteigen (Brücke mit echtem Drucker verbunden · Kamera/Zeitraffer laufen · Ligier-Anhänger · Drachen-Halter 0,4)
-- 19.12.2026: Anhänger „MS Bullshit“ (Ozeandampfer-Silhouette, beidseitig gleich, Marmor-Schrift, Rettungsring-Öse) – stehend auf dem Kiel, 0,20, Brim, 1 h 23, nur gerechnet (`modelle/ms_bullshit.py`, Auftrag `2026-12-19_ms_bullshit_c5pro`). Gedruckt 19.12.: gut, nur die Wasserlinie (0,6 mm dünn, direkt auf dem Bett) wurde Fadengewirr → neu ab 1,2 mm über dem Bett und 1,0 mm tief. Lehre: dünne Farbstreifen nie in den ersten Schichten eines stehenden Drucks. Danach (Toms Wunsch) 80 %: 75 × 27 × 4,6 mm, Kern 3,0, Schrift 0,8 erhaben, schmale Buchstaben (i) mit Rand 0,3 statt 0,55 (sonst fehlte Weiß); 1 h 01, 11,4 g. Dann fein: 0,12 + `--schoen`, PLA 205 °C (Fäden), bordeaux 215: 2 h 00, 14,5 g. Danach ohne Marmor auf 60 mm (S 0,64, Schrift 6 mm ganz weiß, Öse 8/4,2 – Grenze mit 0,4er laut Strichmessung). Stehend 3 mm dick am Kiel kippte um (Toms Druck 19.12.) → liegend, 3,0 mm, alle Farben beidseitig bündig 0,6 tief.
+## STAND 19.12.2026, 18:00 Uhr – hier einsteigen (Schrift-Anhänger · App-Notbremse · Brücke läuft auf dem Mac)
+
+**Toms Drucker:** alle Köpfe 0,4-mm-Düse; Kopf 1 grau · 2 weiß · 3 schwarz PLA · 4 bordeaux 215 °C. Für Fäden jetzt **PLA 205 °C** (`--temp 1=205 --temp 2=205 --temp 3=205 --temp 4=215`) – am Gerät noch unbestätigt.
+
+**Gedruckt / Rückmeldungen 19.12.:**
+- **MS Bullshit** (Ozeandampfer, beidseitig gleich): 1. Fassung stehend 99 mm gedruckt → gut, nur bordeaux Wasserlinie (0,6 mm, direkt auf dem Bett) = Fadengewirr. 60-mm-Fassung stehend (Kiel 3 mm) **kippte um**.
+  Jetzt: **liegend**, 60 × 22 × 3 mm, alle Farben beidseitig 0,6 bündig, Schrift 6 mm ganz weiß (ohne Marmor), 0,12 `--schoen`, 30 min, 4,3 g – Projekt `ms_bullshit` (eigene Gruppe!), Modell `modelle/ms_bullshit.py`. Nicht gedruckt.
+  Tom hatte zwischendurch selbst in der App die alte Fassung geslict (`ms_bullshit_2`) → auf sein Ja gelöscht.
+- **Lehren:** dünne Teile (< ~6 mm) nie stehend; dünne Farbstreifen nie in den ersten Schichten; Marmor (Rand 0,3–0,55 + Adern) braucht Striche ≥ 1,2 mm → Schrift ≥ 8 mm mit 0,4er; ohne Marmor ab 6 mm.
+  **Neue Teile nie in eine fremde Gruppe** legen (`--gruppe anhaenger` überschrieb Schlagworte der Ligier-Karte → zurückgeholt). Brücke: „Aus dem Lager“ lädt die Liste nur beim Öffnen → nach neuem Auftrag ⌘R.
+- Werkzeuge der Namensanhänger jetzt im Lager: `modelle/namensanhaenger/` (`bau.py`, `platte.py`, Schrift Knewave OFL, LIESMICH).
+
+**App/Brücke 18.12.:** leere App bei Tom = VPN/alter Zwischenspeicher (nicht die App) → **Notbremse** in index.html (nach 8 s Kasten + „Neu starten ohne Zwischenspeicher“), `sw.js` v37. Brücke läuft auf Toms Mac (`cd ~/Downloads; caffeinate -i python3 bruecke.py --netz`, Safari `http://127.0.0.1:8787`, iPad `http://192.168.178.120:8787`), eine Seite mit Druck/Kamera/Köpfen/Kammer/Strom bestätigt. iPad mit VPN aus: Rückmeldung offen.
+
+**Wartet auf Toms Druck:** MS Bullshit liegend · Sandra Marmor · Namensanhänger Platte 1+2 (je ~7 h) · Lichtschalter Lego-Umbau (privat) / Probe-Rahmen · Drachen-Halter 0,4. Angebot offen: „Datei vom Gerät senden“ in der Brücke.
+
+## STAND 13.12.2026, 16:00 Uhr (abgelöst) (Brücke mit echtem Drucker verbunden · Kamera/Zeitraffer laufen · Ligier-Anhänger · Drachen-Halter 0,4)
+- 19.12.2026: Anhänger „MS Bullshit“ (Ozeandampfer-Silhouette, beidseitig gleich, Marmor-Schrift, Rettungsring-Öse) – stehend auf dem Kiel, 0,20, Brim, 1 h 23, nur gerechnet (`modelle/ms_bullshit.py`, Projekt `ms_bullshit`). Gedruckt 19.12.: gut, nur die Wasserlinie (0,6 mm dünn, direkt auf dem Bett) wurde Fadengewirr → neu ab 1,2 mm über dem Bett und 1,0 mm tief. Lehre: dünne Farbstreifen nie in den ersten Schichten eines stehenden Drucks. Danach (Toms Wunsch) 80 %: 75 × 27 × 4,6 mm, Kern 3,0, Schrift 0,8 erhaben, schmale Buchstaben (i) mit Rand 0,3 statt 0,55 (sonst fehlte Weiß); 1 h 01, 11,4 g. Dann fein: 0,12 + `--schoen`, PLA 205 °C (Fäden), bordeaux 215: 2 h 00, 14,5 g. Danach ohne Marmor auf 60 mm (S 0,64, Schrift 6 mm ganz weiß, Öse 8/4,2 – Grenze mit 0,4er laut Strichmessung). Stehend 3 mm dick am Kiel kippte um (Toms Druck 19.12.) → liegend, 3,0 mm, alle Farben beidseitig bündig 0,6 tief.
 
 **Toms Drucker:** alle vier Köpfe 0,4-mm-Düse; Kopf 1 grau/silber (vermutlich), 2 weiß, 3 **schwarz PLA** (PETG ist raus, alles auf PLA umgerechnet), 4 bordeaux 215 °C. Vor neuen Mehrfarb-Aufträgen kurz fragen.
 

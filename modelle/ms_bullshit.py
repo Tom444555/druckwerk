@@ -1,8 +1,8 @@
-# Hinweis: braucht /tmp/malte/bau.py (Schrift Knewave, rund, adern) – Chat-Werkzeug vom 13.12.2026; Aufruf: python3 modelle/ms_bullshit.py <ziel> druck
+# Anhänger „MS Bullshit“ (19.12.2026): liegend, beidseitig gleich (bündige Einlagen 0,6). Aufruf: python3 modelle/ms_bullshit.py <ziel> [druck]
 # Schlüsselanhänger „MS Bullshit“: schwarze Ozeandampfer-Silhouette (vier Schornsteine),
 # Wasserlinie bordeaux, Aufbauten weiß, Schornsteine grau mit schwarzem Kopf, Schrift als Marmor-Buchstaben.
 import sys, numpy as np, trimesh, manifold3d as mf
-sys.path.insert(0, '/tmp/malte')
+sys.path.insert(0, __import__('os').path.join(__import__('os').path.dirname(__file__), 'namensanhaenger'))
 from bau import text, ext, rund, adern
 from shapely.geometry import Polygon, Point, box, LineString
 from shapely.ops import unary_union
