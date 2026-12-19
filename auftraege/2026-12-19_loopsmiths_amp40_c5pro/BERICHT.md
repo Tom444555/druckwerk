@@ -2,8 +2,8 @@
 
 **Drucker:** Flashforge Creator 5 Pro  
 **Datei für USB:** `Loopsmiths_Verstaerker_40hoch_04.gcode`  
-**Druckzeit (geschätzt):** 6h 39m 31s  
-**Filament:** 11.67, 8.30, 46.17, 2.75 g (3.91 m, 2.78 m, 15.48 m, 0.92 m)  
+**Druckzeit (geschätzt):** 11h 45m 38s  
+**Filament:** 16.82, 11.46, 49.39, 3.69 g (5.64 m, 3.84 m, 16.56 m, 1.24 m)  
 
 
 ## Spulen / Köpfe einlegen
@@ -18,10 +18,11 @@
 ## Einstellungen
 
 - Düse: 0.4 mm (alle Köpfe)
-- Schichthöhe: 0.12 mm (Standard)
+- Schichthöhe: 0.08 mm (Profil 0.12 mit layer_height 0.08 – feinste Stufe für die 0,4-mm-Düse; erste Schicht 0,25)
 - Füllung: 15 %
 - Wände: 3
 - Sichtteil-Paket: 3 Wände (innen-außen-innen), Arachne, 5 Deck- und 5 Bodenschichten, Außenwand ≤ 45, Innenwand ≤ 100, erste Schicht ≤ 30, Überhänge/Brücken ≤ 30 mm/s, Fahrwege meiden Wände, Naht hinten. Gerechnet, am Gerät noch nicht bestätigt.
+- Detail-Paket: Arachne (70 %/20 %), Auflösung 0,012 (Herstellerwert), eine Wand oben, Außenwand 30 / Kleinumfang 20 / Oberfläche 40 mm/s, Außenwand-Beschleunigung 3000, 8 Deckschichten, Stützen nur ab Platte.
 - Kopf 1: Düsentemperatur von Hand auf 205 °C gesetzt (--temp).
 - Kopf 2: Düsentemperatur von Hand auf 205 °C gesetzt (--temp).
 - Kopf 3: Düsentemperatur von Hand auf 205 °C gesetzt (--temp).
@@ -38,7 +39,7 @@
 - `plek_weiss.stl` → Slot 2 (PLA)
 - `plek_gold.stl` → Slot 1 (PLA)
 
-Kopfwechsel in der .gcode: 604, benutzte Köpfe: 1, 2, 3, 4
+Kopfwechsel in der .gcode: 913, benutzte Köpfe: 1, 2, 3, 4
 
 ## Am Drucker
 
