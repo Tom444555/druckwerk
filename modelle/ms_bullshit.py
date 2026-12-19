@@ -54,7 +54,7 @@ from shapely.affinity import scale
 gs_u = [scale(g, -1, 1, origin=(xc, 0)) for g in gs]          # Unterseite: von unten lesbar
 print("Schrift im Rumpf oben/unten:", rumpf.buffer(-0.5).contains(unary_union(gs)), rumpf.buffer(-0.5).contains(unary_union(gs_u)))
 
-wl = rumpf.intersection(box(-10, -1, 200, 2.2)).difference(unary_union(gs + gs_u).buffer(0.6))
+wl = rumpf.intersection(box(-10, 1.2, 200, 3.0))   # ab 1,2 mm: darunter schwarz (haftet), 19.12. Fäden am Bett.difference(unary_union(gs + gs_u).buffer(0.6))
 weiss_auf = aufbau.intersection(box(-10, 15.6, 200, 40))
 fenster = unary_union([box(x, 16.2, x + 1.6, 17.2) for x in np.arange(19.5, 75, 3.2)] +
                       [box(x, 18.8, x + 1.6, 19.6) for x in np.arange(25, 68, 3.2)]).intersection(weiss_auf.buffer(-0.4))
@@ -100,9 +100,11 @@ basis = rund(umriss, BASIS, 0.8, 0.0)
 fuss = ext(rumpf.intersection(box(-10, -1, 200, 0.6)), 2 * BASIS, -BASIS)     # flacher Kiel zum Stehen
 koerper = ZM.batch_boolean([basis, spieg(basis), fuss, kO, kU], mf.OpType.Add)
 kern = ext(umriss.buffer(1), 2 * (BASIS - EINLAGE), -(BASIS - EINLAGE))
-def einlage(poly): return (ext(poly.buffer(0), 2 * BASIS + 2, -BASIS - 1) ^ koerper) - kern
+def einlage(poly, d=EINLAGE):
+    k = ext(umriss.buffer(1), 2 * (BASIS - d), -(BASIS - d))
+    return (ext(poly.buffer(0), 2 * BASIS + 2, -BASIS - 1) ^ koerper) - k
 
-bord = einlage(wl); weiss_a = einlage(weiss_auf); grau_a = einlage(grau_schlot)
+bord = einlage(wl, 1.0); weiss_a = einlage(weiss_auf); grau_a = einlage(grau_schlot)
 weiss = ZM.batch_boolean([wO, wU, weiss_a], mf.OpType.Add)
 grau = ZM.batch_boolean([gO, gU, grau_a], mf.OpType.Add)
 schwarz = koerper - ZM.batch_boolean([capO, capU, bord, weiss_a, grau_a], mf.OpType.Add)

@@ -1,7 +1,7 @@
 # Übergabe druckwerk
 
 ## STAND 13.12.2026, 16:00 Uhr – hier einsteigen (Brücke mit echtem Drucker verbunden · Kamera/Zeitraffer laufen · Ligier-Anhänger · Drachen-Halter 0,4)
-- 19.12.2026: Anhänger „MS Bullshit“ (Ozeandampfer-Silhouette, beidseitig gleich, Marmor-Schrift, Rettungsring-Öse) – stehend auf dem Kiel, 0,20, Brim, 1 h 23, nur gerechnet (`modelle/ms_bullshit.py`, Auftrag `2026-12-19_ms_bullshit_c5pro`).
+- 19.12.2026: Anhänger „MS Bullshit“ (Ozeandampfer-Silhouette, beidseitig gleich, Marmor-Schrift, Rettungsring-Öse) – stehend auf dem Kiel, 0,20, Brim, 1 h 23, nur gerechnet (`modelle/ms_bullshit.py`, Auftrag `2026-12-19_ms_bullshit_c5pro`). Gedruckt 19.12.: gut, nur die Wasserlinie (0,6 mm dünn, direkt auf dem Bett) wurde Fadengewirr → neu ab 1,2 mm über dem Bett und 1,0 mm tief. Lehre: dünne Farbstreifen nie in den ersten Schichten eines stehenden Drucks.
 
 **Toms Drucker:** alle vier Köpfe 0,4-mm-Düse; Kopf 1 grau/silber (vermutlich), 2 weiß, 3 **schwarz PLA** (PETG ist raus, alles auf PLA umgerechnet), 4 bordeaux 215 °C. Vor neuen Mehrfarb-Aufträgen kurz fragen.
 
