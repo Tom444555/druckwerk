@@ -1,6 +1,7 @@
 # Übergabe druckwerk
 
 ## STAND 13.12.2026, 16:00 Uhr – hier einsteigen (Brücke mit echtem Drucker verbunden · Kamera/Zeitraffer laufen · Ligier-Anhänger · Drachen-Halter 0,4)
+- 19.12.2026: Anhänger „MS Bullshit“ (Ozeandampfer-Silhouette, beidseitig gleich, Marmor-Schrift, Rettungsring-Öse) – stehend auf dem Kiel, 0,20, Brim, 1 h 23, nur gerechnet (`modelle/ms_bullshit.py`, Auftrag `2026-12-19_ms_bullshit_c5pro`).
 
 **Toms Drucker:** alle vier Köpfe 0,4-mm-Düse; Kopf 1 grau/silber (vermutlich), 2 weiß, 3 **schwarz PLA** (PETG ist raus, alles auf PLA umgerechnet), 4 bordeaux 215 °C. Vor neuen Mehrfarb-Aufträgen kurz fragen.
 

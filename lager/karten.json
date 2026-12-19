@@ -175,13 +175,13 @@
    ]
   },
   "anhaenger": {
-   "bereich": "sonstiges",
+   "bereich": "deko",
    "stand": "gerechnet",
    "herkunft": "gemischt",
    "schlagworte": [
-    "auto",
-    "ligier",
-    "anhaenger"
+    "anhaenger",
+    "schiff",
+    "marmor"
    ],
    "modell": [
     "werkzeug/anhaenger.py",
