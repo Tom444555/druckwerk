@@ -14,7 +14,7 @@ BASIS = 3.0        # Dicke des Schiffs
 SCHRIFT_Z = 5.0    # Oberkante der Buchstaben
 KAPPE, RAND = 0.6, 0.55
 H_TEXT = 10.0
-OESE_A, OESE_I = 10.0, 5.0
+OESE_A, OESE_I = 8.0, 4.2
 EINLAGE = 0.6      # Farbflächen oben auf dem Schiff
 
 def glatt(pts, n=400, s=0):
@@ -31,7 +31,7 @@ for cx in (30, 42, 54, 66):                       # vier Schornsteine, leicht na
     schlote.append(rotate(s, 9, origin=(cx, 19.5)))
 schiff = unary_union([rumpf, aufbau] + schlote).buffer(0.01)
 schiff = Polygon(schiff.exterior)
-S = 0.8   # 19.12.: ~2 cm kürzer
+S = 0.64  # 19.12.: 60 mm, ohne Marmor
 from shapely.affinity import scale as _sk
 rumpf, aufbau, schiff = [_sk(p, S, S, origin=(0, 0)) for p in (rumpf, aufbau, schiff)]
 schlote = [_sk(p, S, S, origin=(0, 0)) for p in schlote]
@@ -42,31 +42,31 @@ BASIS = 1.5        # je Seite (Kern 3,0 mm, so flach wie möglich)
 HUB = 0.8          # Buchstaben erhaben je Seite
 UEBER = 0.6        # Unterkante im Druck: 0,6 mm Rückzug je mm Höhe (~60° Überhang)
 # Öse als Rettungsring auf dem Achterdeck (steht im Druck aufrecht, keine Stütze)
-cx, cy = 7.6, 16.5
+cx, cy = 6.6, 13.5
 oese = Point(cx, cy).buffer(OESE_A / 2, 128); loch = Point(cx, cy).buffer(OESE_I / 2, 128)
-hals = unary_union([schiff, oese]).buffer(1.5, join_style=1).buffer(-1.5, join_style=1).intersection(box(-20, 10, 13.4, 40))
+hals = unary_union([schiff, oese]).buffer(1.5, join_style=1).buffer(-1.5, join_style=1).intersection(box(-20, 8, 10.6, 40))
 umriss = unary_union([schiff, oese, hals]).difference(loch)
 print("unter dem Loch", round(cy - OESE_I / 2 - 15.8 * S, 1), "mm Rumpf")
 
-ms = text("MS", H_TEXT * S, 0.2); bs = text("Bullshit", H_TEXT * S, 0.2)
-breite = unary_union(ms).bounds[2] + 3.0 + unary_union(bs).bounds[2]
-x0 = 50 * S - breite / 2 + 1.2; y0 = 3.3
-gs = [translate(g, x0, y0) for g in ms] + [translate(g, x0 + unary_union(ms).bounds[2] + 3.0, y0) for g in bs]
+ms = text("MS", 6.0, 0.2); bs = text("Bullshit", 6.0, 0.2)
+breite = unary_union(ms).bounds[2] + 2.4 + unary_union(bs).bounds[2]
+x0 = 50 * S - breite / 2 + 1.2; y0 = 2.9
+gs = [translate(g, x0, y0) for g in ms] + [translate(g, x0 + unary_union(ms).bounds[2] + 2.4, y0) for g in bs]
 gs = [g.buffer(0.25, join_style=1) for g in gs]
 xc = (unary_union(gs).bounds[0] + unary_union(gs).bounds[2]) / 2
 from shapely.affinity import scale
 gs_u = [scale(g, -1, 1, origin=(xc, 0)) for g in gs]          # Unterseite: von unten lesbar
 print("Schrift im Rumpf oben/unten:", rumpf.buffer(-0.5).contains(unary_union(gs)), rumpf.buffer(-0.5).contains(unary_union(gs_u)))
 
-wl = rumpf.intersection(box(-10, 1.2, 200, 2.6)).difference(unary_union(gs + gs_u).buffer(0.4))   # ab 1,2 mm: darunter schwarz (haftet), 19.12. Fäden am Bett
+wl = rumpf.intersection(box(-10, 1.2, 200, 2.45)).difference(unary_union(gs + gs_u).buffer(0.4))   # ab 1,2 mm: darunter schwarz (haftet), 19.12. Fäden am Bett
 weiss_auf = aufbau.intersection(box(-10, 15.6 * S, 200, 40))
-fenster = unary_union([box(x * S, 16.2 * S, x * S + 1.3, 17.2 * S) for x in np.arange(19.5, 75, 3.2)] +
-                      [box(x * S, 18.8 * S, x * S + 1.3, 19.6 * S) for x in np.arange(25, 68, 3.2)]).intersection(weiss_auf.buffer(-0.4))
+fenster = unary_union([box(x * S, 16.0 * S, x * S + 1.0, 16.0 * S + 0.7) for x in np.arange(19.5, 75, 3.2)] +
+                      [box(x * S, 18.6 * S, x * S + 1.0, 18.6 * S + 0.7) for x in np.arange(25, 68, 3.2)]).intersection(weiss_auf.buffer(-0.3))
 weiss_auf = weiss_auf.difference(fenster.buffer(0.02))
 grau_s = []
 for s in schlote:
     sb = s.intersection(box(-10, 20.4 * S, 200, 40)); b = sb.bounds
-    grau_s.append(sb.difference(box(b[0] - 2, b[3] - 2.4, b[2] + 2, b[3] + 2)))
+    grau_s.append(sb.difference(box(b[0] - 2, b[3] - 1.8, b[2] + 2, b[3] + 2)))
 grau_schlot = unary_union(grau_s)
 
 ZM = mf.Manifold  # Spiegeln an z=0
@@ -89,11 +89,11 @@ def seite(glist, saat):
     ad = adern(unary_union(glist).bounds, saat=saat)
     for (k, gtop) in oben:
         koerper.append(k); f = gtop.buffer(-RAND, join_style=1)
-        if f.is_empty or f.area < 0.45 * gtop.area: f = gtop.buffer(-0.3, join_style=1)   # schmale Buchstaben (i): schmaler Rand, sonst fehlt das Weiß
+        f = gtop   # ohne Marmor: ganze Fläche weiß, kein Rand, keine Adern
         if f.is_empty: continue
         z = BASIS + HUB - KAPPE
         kap.append(ext(f, KAPPE + 0.02, z))
-        w = f.difference(ad).buffer(-0.01); a = f.intersection(ad).buffer(-0.01)
+        w = f.buffer(-0.01); a = Polygon()
         if not w.is_empty: w_t.append(ext(w, KAPPE, z))
         if not a.is_empty and a.area > 0.05: g_t.append(ext(a, KAPPE, z))
     return [ZM.batch_boolean(x, mf.OpType.Add) for x in (koerper, kap, w_t, g_t)]
@@ -119,7 +119,7 @@ ziel = sys.argv[1]; druck = len(sys.argv) > 2
 alle = [("schwarz", schwarz), ("weiss", weiss), ("grau", grau), ("bordeaux", bord)]
 for n, k in alle:
     if druck:   # stehend: Kiel (y=0) aufs Bett, Mitte des Betts
-        k = k.rotate((90, 0, 0)).translate((128 - 38, 128, 0))
+        k = k.rotate((90, 0, 0)).translate((128 - 30, 128, 0))
     q = k.to_mesh(); t = trimesh.Trimesh(q.vert_properties[:, :3], q.tri_verts, process=False)
     t.export(f"{ziel}_{n}.stl"); print(n, t.bounds.round(1).tolist(), round(t.volume, 1))
 for i in range(4):
