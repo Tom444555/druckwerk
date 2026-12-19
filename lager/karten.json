@@ -180,8 +180,7 @@
    "herkunft": "gemischt",
    "schlagworte": [
     "anhaenger",
-    "schiff",
-    "marmor"
+    "schiff"
    ],
    "modell": [
     "werkzeug/anhaenger.py",
