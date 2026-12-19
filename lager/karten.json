@@ -175,12 +175,13 @@
    ]
   },
   "anhaenger": {
-   "bereich": "deko",
+   "bereich": "sonstiges",
    "stand": "gerechnet",
    "herkunft": "gemischt",
    "schlagworte": [
-    "anhaenger",
-    "schiff"
+    "auto",
+    "ligier",
+    "anhaenger"
    ],
    "modell": [
     "werkzeug/anhaenger.py",
@@ -311,6 +312,18 @@
    "stand": "gerechnet",
    "herkunft": "",
    "schlagworte": []
+  },
+  "ms_bullshit": {
+   "bereich": "deko",
+   "stand": "gerechnet",
+   "herkunft": "eigen",
+   "schlagworte": [
+    "anhaenger",
+    "schiff"
+   ],
+   "modell": [
+    "modelle/ms_bullshit.py"
+   ]
   }
  },
  "mikrohalter": {

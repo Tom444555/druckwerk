@@ -89,9 +89,11 @@
   "vorschau": "vorschau.png",
   "bild_im_gcode": true,
   "projekt": "MS_Bullshit.3mf",
-  "gruppe": "anhaenger",
+  "gruppe": "ms_bullshit",
   "titel": "MS Bullshit",
-  "datei": "MS_Bullshit"
+  "datei": "MS_Bullshit",
+  "gruppe_titel": "MS Bullshit",
+  "nr": 1
  },
  {
   "kopfwechsel": 174,
