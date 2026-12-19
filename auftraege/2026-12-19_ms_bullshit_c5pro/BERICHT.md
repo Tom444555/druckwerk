@@ -2,8 +2,8 @@
 
 **Drucker:** Flashforge Creator 5 Pro  
 **Datei für USB:** `MS_Bullshit.gcode`  
-**Druckzeit (geschätzt):** 1h 23m 1s  
-**Filament:** 2.87, 1.85, 12.14, 0.56 g (0.96 m, 0.62 m, 4.07 m, 0.19 m)  
+**Druckzeit (geschätzt):** 1h 1m 15s  
+**Filament:** 2.43, 1.49, 7.10, 0.38 g (0.81 m, 0.50 m, 2.38 m, 0.13 m)  
 
 
 ## Spulen / Köpfe einlegen
@@ -33,7 +33,7 @@
 - `p_schwarz.stl` → Slot 3 (PLA)
 - `p_bordeaux.stl` → Slot 4 (PLA)
 
-Kopfwechsel in der .gcode: 171, benutzte Köpfe: 1, 2, 3, 4
+Kopfwechsel in der .gcode: 144, benutzte Köpfe: 1, 2, 3, 4
 
 ## Am Drucker
 
