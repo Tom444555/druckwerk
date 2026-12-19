@@ -12,9 +12,9 @@
  "datum": "2026-12-19",
  "ordner": "2026-12-19_loopsmiths_amp40_c5pro",
  "gcode": "Loopsmiths_Verstaerker_40hoch_04.gcode",
- "zeit": "6h 49m 26s",
- "gramm": "11.67, 8.30, 48.27, 2.75",
- "meter": "3.91 m, 2.78 m, 16.18 m, 0.92 m",
+ "zeit": "6h 39m 31s",
+ "gramm": "11.67, 8.30, 46.17, 2.75",
+ "meter": "3.91 m, 2.78 m, 15.48 m, 0.92 m",
  "duese": "205,205,205,215",
  "bett": "60,60,60,60",
  "schicht": "0.12",
@@ -91,6 +91,6 @@
  "gruppe": "loopsmiths_amp",
  "gruppe_titel": "Loopsmiths-Verstärker",
  "nr": 4,
- "titel": "Verstärker 40 mm hoch, Fächer 23 mm",
+ "titel": "Verstärker 40 mm hoch, 6 Fächer",
  "datei": "Loopsmiths_Verstaerker_40hoch_04"
 }

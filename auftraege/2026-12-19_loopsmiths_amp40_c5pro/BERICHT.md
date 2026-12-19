@@ -2,8 +2,8 @@
 
 **Drucker:** Flashforge Creator 5 Pro  
 **Datei für USB:** `Loopsmiths_Verstaerker_40hoch_04.gcode`  
-**Druckzeit (geschätzt):** 6h 49m 26s  
-**Filament:** 11.67, 8.30, 48.27, 2.75 g (3.91 m, 2.78 m, 16.18 m, 0.92 m)  
+**Druckzeit (geschätzt):** 6h 39m 31s  
+**Filament:** 11.67, 8.30, 46.17, 2.75 g (3.91 m, 2.78 m, 15.48 m, 0.92 m)  
 
 
 ## Spulen / Köpfe einlegen
