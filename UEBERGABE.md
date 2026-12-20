@@ -631,3 +631,5 @@ Danach: Rastung (Sockel 3 h 29 min/174 g, Teller 6 h 3 min/168 + 7 g neu), 7 Hal
 - Fünf Helfer (opus): Recherche Modellqualität · App-Prüfung mit Umsetzung · Profi-CAD · KI-Rohling/Textur/Foto · KI-Erzeugung über Action + App · zwei Video-Auswertungen mit KI-Ablauf.
 - Vox-Plektrumhalter für c5pro neu gesliced (Einstellungen aus der Historie von b2f109f^).
 - CLAUDE.md um die Abschnitte „Qualität: technische Teile“ und „Qualität: Figuren und freie Formen über KI“ ergänzt.
+
+- 20.12. 15:25 Ligier: mehr Details (Toms „noch detaillierter“): Bremssättel bordeaux hinter den Felgenfenstern, Sicke an beiden Flanken, Lamellen in beiden Grills, Heck mit weißem Kennzeichenfeld, Chromleiste, dritter Bremsleuchte. 4 h 56, 21,3 g, 395 Kopfwechsel. Nur gerechnet.

@@ -1,5 +1,5 @@
 {
- "kopfwechsel": 368,
+ "kopfwechsel": 393,
  "koepfe_benutzt": [
   1,
   2,
@@ -12,9 +12,9 @@
  "datum": "2026-12-20",
  "ordner": "2026-12-20_ligier_js50_025_c5pro",
  "gcode": "Ligier_JS50_025.gcode",
- "zeit": "4h 45m 26s",
- "gramm": "3.28, 1.07, 9.29, 7.01",
- "meter": "1.10 m, 0.36 m, 3.12 m, 2.35 m",
+ "zeit": "4h 55m 58s",
+ "gramm": "3.27, 1.74, 9.27, 6.99",
+ "meter": "1.10 m, 0.58 m, 3.11 m, 2.34 m",
  "duese": "220,220,220,215",
  "bett": "55,55,55,55",
  "schicht": "0.08",

@@ -109,7 +109,11 @@ def rad(x, z, links=True):
         loch = seite(np.array(innen.exterior.coords[:-1]), 0.5, yy0)
         reifen = reifen - loch; schuessel = schuessel - loch          # Fenster 0,45 tief → wirken dunkel
     grau = grau ^ zyl_y(x, z, RF, -2, B + 2)
-    return reifen + schuessel, grau
+    sattel = mf.Manifold()
+    sec = Polygon([(x + r*np.cos(np.radians(w)), z + r*np.sin(np.radians(w))) for r, w in [(1.2, 105), (1.2, 165)] + [(RF - 0.45, w_) for w_ in np.linspace(170, 100, 6)]])
+    yb0 = min(yo + d*0.6, yo + d*0.8)
+    sattel = seite(np.array(sec.exterior.coords[:-1]), 0.2, yb0)
+    return reifen + schuessel - sattel, grau, sattel
 
 def bauen(det=True):
     k = karosserie() + haube()
@@ -168,6 +172,19 @@ def bauen(det=True):
         fug = fug + box(30.2, 32.8, -3, 1.2, 14.2, 14.85) + box(30.2, 32.8, B - 1.2, B + 3, 14.2, 14.85)
         fug = fug + zyl_y(37.8, 13.2, 0.85, -3, 1.2, 48) + zyl_y(37.8, 13.2, 0.85, B - 1.2, B + 3, 48)
         schwarz = schwarz + (k ^ fug)
+    if det:
+        # Sicke (Charakterlinie) an beiden Flanken: 0,4 breit, 0,25 tief – wirkt über Licht und Schatten
+        for y0, y1 in ((-3, 0.25), (B - 0.25, B + 3)):
+            k = k - box(8.6, 46.5, y0, y1, 12.9, 13.3)
+        # Lamellen im unteren und oberen Grill (Rillen 0,4 hoch, 0,4 tief)
+        for zz in np.arange(3.6, 8.2, 0.8):
+            k = k - box(-1, 0.75, 5.2, B - 5.2, zz, zz + 0.4)
+        k = k - box(-1, 0.55, 6.6, B - 6.6, 10.5, 10.9)
+        # Heck: Kennzeichenfeld weiß (bündig), Chromleiste darüber, dritte Bremsleuchte am Dachende
+        weiss = weiss + (k ^ box(L - 0.8, L + 1, 7.6, B - 7.6, 7.4, 10.2))
+        grau = grau + (k ^ box(L - 0.8, L + 1, 7.0, B - 7.0, 10.6, 11.1))
+        brems = k ^ box(L - 1.0, L + 1, 9.5, B - 9.5, 17.0, 17.45)
+        schwarz = schwarz - brems; rot_extra = brems
     # Außenspiegel: grauer Fuß + graue Kappe, Unterseite 45° (stützfrei)
     sp = mf.Manifold(); mx = 15.0; mz = belt(mx)
     for yy, d in ((halbbreite(mx) * 0 + 0.4, -1), (B - 0.4, 1)):
@@ -180,16 +197,20 @@ def bauen(det=True):
     ring = (ring - mf.Manifold.extrude(mf.CrossSection.circle(1.65, 48), 2.6)).rotate([90, 0, 0]).translate([rx, B/2 + 1.3, dz + 3.1])
     schwarz = schwarz + ring; k = k + ring
     # Räder
+    saettel = mf.Manifold()
     for x, z in RAD:
         for li in (True, False):
-            s, gr = rad(x, z, li)
-            schwarz = schwarz + s; grau = grau + gr
+            s, gr, sa = rad(x, z, li)
+            schwarz = schwarz + s; grau = grau + gr; saettel = saettel + sa
     grau = grau + sp
     weiss = weiss - grau
     schwarz = schwarz - grau - weiss
     bord = k - schwarz - grau - weiss
     for m in bord.decompose():
         if 0 < m.volume() < 1.0: schwarz = schwarz + m; bord = bord - m
+    extra = saettel - grau
+    if det: extra = extra + (rot_extra - grau - weiss)
+    bord = bord + extra; schwarz = schwarz - extra
     return {"bordeaux": bord, "schwarz": schwarz, "grau": grau, "weiss": weiss}
 
 def tm(m):
