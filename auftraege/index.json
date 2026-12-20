@@ -194,6 +194,102 @@
   "datei": "Loopsmiths_Verstaerker_40hoch_025"
  },
  {
+  "kopfwechsel": 356,
+  "koepfe_benutzt": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "name": "ligier_lilly_025",
+  "drucker": "c5pro",
+  "drucker_name": "Flashforge Creator 5 Pro",
+  "datum": "2026-12-20",
+  "ordner": "2026-12-20_ligier_lilly_025_c5pro",
+  "gcode": "Ligier_Lilly_025.gcode",
+  "zeit": "5h 57m 37s",
+  "gramm": "1.19, 2.01, 12.62, 10.83",
+  "meter": "0.40 m, 0.67 m, 4.23 m, 3.63 m",
+  "duese": "220,220,220,215",
+  "bett": "55,55,55,55",
+  "schicht": "0.08",
+  "stufe": "Standard",
+  "infill": 15,
+  "duese_mm": "0.25",
+  "waende": null,
+  "stuetzen": "aus",
+  "brim": "auto",
+  "gemischt": false,
+  "zusammen": true,
+  "detail": true,
+  "slots": [
+   {
+    "slot": 1,
+    "material": "PLA",
+    "farbe": "grau"
+   },
+   {
+    "slot": 2,
+    "material": "PLA",
+    "farbe": "weiss"
+   },
+   {
+    "slot": 3,
+    "material": "PLA",
+    "farbe": "schwarz"
+   },
+   {
+    "slot": 4,
+    "material": "PLA",
+    "farbe": "bordeaux"
+   }
+  ],
+  "teile": [
+   {
+    "datei": "ligier_grau.stl",
+    "slot": 1
+   },
+   {
+    "datei": "ligier_weiss.stl",
+    "slot": 2
+   },
+   {
+    "datei": "ligier_schwarz.stl",
+    "slot": 3
+   },
+   {
+    "datei": "ligier_bordeaux.stl",
+    "slot": 4
+   }
+  ],
+  "quelle": "",
+  "teile_app": [
+   {
+    "datei": "ligier_grau.stl",
+    "slot": 1
+   },
+   {
+    "datei": "ligier_weiss.stl",
+    "slot": 2
+   },
+   {
+    "datei": "ligier_schwarz.stl",
+    "slot": 3
+   },
+   {
+    "datei": "ligier_bordeaux.stl",
+    "slot": 4
+   }
+  ],
+  "vorschau": "vorschau.png",
+  "bild_im_gcode": true,
+  "projekt": "Ligier_Lilly_025.3mf",
+  "gruppe": "ligier",
+  "nr": 2,
+  "titel": "Ligier mit Lilly",
+  "datei": "Ligier_Lilly_025"
+ },
+ {
   "kopfwechsel": 349,
   "koepfe_benutzt": [
    1,
