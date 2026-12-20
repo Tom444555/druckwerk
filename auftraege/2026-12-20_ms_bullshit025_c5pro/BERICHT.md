@@ -2,8 +2,8 @@
 
 **Drucker:** Flashforge Creator 5 Pro  
 **Datei für USB:** `MS_Bullshit_025.gcode`  
-**Druckzeit (geschätzt):** 55m 29s  
-**Filament:** 0.51, 0.64, 1.81, 0.36 g (0.17 m, 0.21 m, 0.61 m, 0.12 m)  
+**Druckzeit (geschätzt):** 55m 6s  
+**Filament:** 0.51, 0.62, 1.84, 0.36 g (0.17 m, 0.21 m, 0.62 m, 0.12 m)  
 
 
 ## Spulen / Köpfe einlegen
