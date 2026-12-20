@@ -244,11 +244,29 @@ module stichlinie(a, b){   // a, b: Punkte auf der Oberfläche
   for(i=[0:n-1]) let(m = a + u*(i*stich_p + stich_p/2))
     hull(){ translate(m - u*stich_l/2) sphere(stich_d/2, $fn=10); translate(m + u*stich_l/2) sphere(stich_d/2, $fn=10); }
 }
+module stichlinie2(a, b, p, l, d){
+  ln = norm(b-a);  n = max(1, floor(ln/p));  u = (b-a)/ln;  pp = ln/n;
+  for(i=[0:n-1]) let(m = a + u*(i*pp + pp/2))
+    hull(){ translate(m - u*l/2) sphere(d/2, $fn=12); translate(m + u*l/2) sphere(d/2, $fn=12); }
+}
+// Nähte rund um die Fächer (weiß), vorn am Bedienfeld abgeschnitten – Toms Wunsch 20.12.2026
+f_naht = 0;  fn_ab = 0.8;  fn_p = 2.0;  fn_l = 1.2;  fn_d = 0.7;
+module f_naht(){ if (f_naht > 0) intersection(){
+  for(i=[0:f_anz-1]) let(x = -(f_anz-1)*f_teil/2 + i*f_teil, b = (i < f_n2) ? f_b2 : f_b,
+                         y2 = (i < f_n2 && f_y2b > 0) ? f_y2b : f_y2, y1 = (i < f_n2 && f_y1b > 0) ? f_y1b : f_y1,
+                         ox = b/2 + 0.9 + f_rb + fn_ab, oy0 = y1 - 0.9 - f_rb - fn_ab, oy1 = y2 + 0.9 + f_rb + fn_ab, z = zt + 0.02) {
+    stichlinie2([x-ox, oy0, z], [x-ox, oy1, z], fn_p, fn_l, fn_d);
+    stichlinie2([x+ox, oy0, z], [x+ox, oy1, z], fn_p, fn_l, fn_d);
+    stichlinie2([x-ox+0.6, oy1, z], [x+ox-0.6, oy1, z], fn_p, fn_l, fn_d);
+    stichlinie2([x-ox+0.6, oy0, z], [x+ox-0.6, oy0, z], fn_p, fn_l, fn_d);
+  }
+  translate([-B, pf_y2 + 0.5, z0 - 1]) cube([2*B, T, H + 10]);
+} }
 module naehte(){
   // vorne über dem Logo-Band
   stichlinie([-gr_x, -0.02, bd_z2+st_dz], [gr_x, -0.02, bd_z2+st_dz]);
   // oben: zwischen Bedienfeld und Fächern, seitlich an der Oberseite
-  stichlinie([-(B/2-9), (pf_y2+f_y1)/2, zt+0.02], [B/2-9, (pf_y2+f_y1)/2, zt+0.02]);
+  if (f_naht == 0) stichlinie([-(B/2-9), (pf_y2+f_y1)/2, zt+0.02], [B/2-9, (pf_y2+f_y1)/2, zt+0.02]);
   for(sx=[-1,1]) stichlinie([sx*(B/2-5.4), paspel_y+2, zt+0.02], [sx*(B/2-5.4), T-6, zt+0.02]);
   // Seiten: hinter der Paspel senkrecht
   for(sx=[-1,1]) stichlinie([sx*(B/2+0.02), paspel_y+1.9, z0+6], [sx*(B/2+0.02), paspel_y+1.9, zt-6]);
@@ -300,6 +318,7 @@ else if (teil=="schild") typenschild();
 else if (teil=="schild_text") typenschild_text();
 else if (teil=="paspel") paspel();
 else if (teil=="naehte") naehte();
+else if (teil=="f_naht") f_naht();
 else if (teil=="logo_rand") logo_rand();
 else if (teil=="f_rahmen") f_rahmen();
 else if (teil=="hinten_buchsen") hinten_buchsen();

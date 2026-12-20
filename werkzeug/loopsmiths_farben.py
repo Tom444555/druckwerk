@@ -59,7 +59,7 @@ korpus = zu_mf(lederhaut(B=B_, T=T_, H=H_, R=R_, zelle=1.35)) - M('korpus_aus') 
 if korpus.status() != mf.Error.NoError: raise SystemExit(f'Leder-Korpus: {korpus.status()}')
 einlage = U(['panel_druck', 'zeiger', 'rock', 'buchse_s', 'schalter_s', 'gitter'] + [n for n in ['logo_rand'] if os.path.exists(f"{src}/{n}.stl")])
 gold    = U(['paspel', 'naehte'] + [n for n in ['f_rahmen', 'hinten_buchsen'] if os.path.exists(f"{src}/{n}.stl")]) - einlage
-weiss   = U(['kissen', 'logo', 'ecken', 'panel', 'knopf', 'buchse_w', 'schalter_w', 'lampe_w', 'griff_kappen', 'schild_text'] + [n for n in ['hinten_text'] if os.path.exists(f"{src}/{n}.stl")]) - einlage - gold
+weiss   = U(['kissen', 'logo', 'ecken', 'panel', 'knopf', 'buchse_w', 'schalter_w', 'lampe_w', 'griff_kappen', 'schild_text'] + [n for n in ['hinten_text', 'f_naht'] if os.path.exists(f"{src}/{n}.stl")]) - einlage - gold
 rot     = U(['band', 'kappe', 'lampe_r', 'schild']) - weiss - gold - einlage
 schwarz = (korpus - weiss - rot - gold) + einlage - M('buchse_loch')
 boden = mf.Manifold.cube([400, 400, 200]).translate([-200, -200, 0])   # alles unter der Druckplatte abschneiden

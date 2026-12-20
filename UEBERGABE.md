@@ -638,3 +638,4 @@ Danach: Rastung (Sockel 3 h 29 min/174 g, Teller 6 h 3 min/168 + 7 g neu), 7 Hal
 - 20.12. 16:30 Einzelner Marmor-Namensanhänger KERSTIN (wie Platte, gleiche Saat) für 0,25/0,08 --detail: 1 h 20, 6,1 g; Auftrag 2026-12-20_kerstin_marmor_c5pro, Gruppe namensanhaenger Nr. 3. Nur gerechnet.
 - 20.12. 16:35 Ligier mit Namen: `ligier_real.py --name LILLY` → Name schwarz bündig (0,4 tief) in beiden Kennzeichen; Auftrag 2026-12-20_ligier_lilly_025_c5pro (Gruppe ligier Nr. 2). Nur gerechnet.
 - 20.12. 17:20 Verstärker 40: breite Schlitze jetzt 20 mm lang und mittig zu den langen (neuer Parameter f_y1b; Export-Satz wie vorher + f_y1b=24.673 f_y2b=52.287). Gemessen: 3 × 2,40 × 20,0, 3 × 1,60 × 23,0, gleiche Mitte. 12 h 06, 45 g. Nur gerechnet.
+- 20.12. 17:35 Verstärker 40: weiße Nähte rund um alle Schlitze (f_naht=1, Stich 0,5 × 0,9 mm, vorn am Bedienfeld abgeschnitten), Quer-Naht zwischen Bedienfeld und Fächern dafür weg. Nur gerechnet.
