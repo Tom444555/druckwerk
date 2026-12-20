@@ -2,8 +2,8 @@
 
 **Drucker:** Flashforge Creator 5 Pro  
 **Datei für USB:** `Ligier_JS50_025.gcode`  
-**Druckzeit (geschätzt):** 4h 29m 19s  
-**Filament:** 3.17, 0.36, 9.21, 7.00 g (1.06 m, 0.12 m, 3.09 m, 2.35 m)  
+**Druckzeit (geschätzt):** 4h 45m 26s  
+**Filament:** 3.28, 1.07, 9.29, 7.01 g (1.10 m, 0.36 m, 3.12 m, 2.35 m)  
 
 
 ## Spulen / Köpfe einlegen
@@ -38,7 +38,7 @@
 - `ligier_schwarz.stl` → Slot 3 (PLA)
 - `ligier_bordeaux.stl` → Slot 4 (PLA)
 
-Kopfwechsel in der .gcode: 343, benutzte Köpfe: 1, 2, 3, 4
+Kopfwechsel in der .gcode: 368, benutzte Köpfe: 1, 2, 3, 4
 
 ## Am Drucker
 

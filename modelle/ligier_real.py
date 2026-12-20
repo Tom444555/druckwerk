@@ -58,6 +58,18 @@ def karosserie(dx=0.5):
         teile.append(mf.Manifold.hull_points(np.vstack([pa, pb]).astype(np.float32)))
     return mf.Manifold.batch_boolean(teile, mf.OpType.Add)
 
+def haube():   # erhabenes Hauben-Plateau mit Stufe (Toms Foto)
+    teile = []
+    xs = np.arange(0.9, 12.6, 0.5)
+    def sec(x):
+        hp = halbbreite(x) * 0.66; zt = ztop(x); r = 0.45
+        pts = [(hp, zt - 1.6), (hp, zt + 0.42 - r)] + [(hp - r + r*np.cos(a), zt + 0.42 - r + r*np.sin(a)) for a in np.linspace(0, np.pi/2, 5)[1:]]
+        pts = pts + [(-y, z) for y, z in reversed(pts)]
+        return np.array([(x, B/2 + y, z) for y, z in pts])
+    for a_, b_ in zip(xs[:-1], xs[1:]):
+        teile.append(mf.Manifold.hull_points(np.vstack([sec(a_), sec(b_)]).astype(np.float32)))
+    return mf.Manifold.batch_boolean(teile, mf.OpType.Add)
+
 def box(x0, x1, y0, y1, z0, z1): return mf.Manifold.cube([x1-x0, y1-y0, z1-z0]).translate([x0, y0, z0])
 def zyl_y(x, z, r, y0, y1, n=96): return mf.Manifold.cylinder(y1-y0, r, r, n).rotate([-90, 0, 0]).translate([x, y0, z])
 def seite(pts, b, y0):
@@ -77,37 +89,38 @@ def rad(x, z, links=True):
     reifen = reifen - tasche
     schuessel = zyl_y(x, z, RF, min(yo + d*0.55, yo + d*0.9), max(yo + d*0.55, yo + d*0.9))   # schwarzer Felgengrund
     grau = mf.Manifold()
-    horn = zyl_y(x, z, RF, min(yo+d*0.05, yo+d*0.55), max(yo+d*0.05, yo+d*0.55)) - zyl_y(x, z, RF - 0.38, min(yo, yo+d*0.7), max(yo, yo+d*0.7))
+    horn = zyl_y(x, z, RF, min(yo+d*0.05, yo+d*0.55), max(yo+d*0.05, yo+d*0.55)) - zyl_y(x, z, RF - 0.36, min(yo, yo+d*0.7), max(yo, yo+d*0.7))
     grau = grau + horn
-    nabe = zyl_y(x, z, 0.75, min(yo+d*0.1, yo+d*0.55), max(yo+d*0.1, yo+d*0.55))
+    nabe = zyl_y(x, z, 0.6, min(yo+d*0.1, yo+d*0.55), max(yo+d*0.1, yo+d*0.55))
     grau = grau + nabe
-    # 5 gedrehte Speichen, nach außen breiter (Schaufel-Optik wie Toms Felgen)
-    for k in range(5):
-        a0 = np.radians(k * 72 + 10)
-        for off in (0.0,):
-            pts = []
-            for t in np.linspace(0, 1, 9):
-                r = 0.75 + (RF - 0.38 - 0.75) * t; a = a0 + off * 0.0 + 0.55 * t      # Drall
-                w = 0.5 + 0.45 * t
-                pts.append((r, a + off / max(r, 0.8), w))
-            links_r = [(x + p[0]*np.cos(p[1]) - p[2]*np.sin(p[1])*0.5, z + p[0]*np.sin(p[1]) + p[2]*np.cos(p[1])*0.5) for p in pts]
-            rechts_r = [(x + p[0]*np.cos(p[1]) + p[2]*np.sin(p[1])*0.5, z + p[0]*np.sin(p[1]) - p[2]*np.cos(p[1])*0.5) for p in pts]
-            poly = links_r + rechts_r[::-1]
-            yy0 = min(yo + d*0.12, yo + d*0.58);
-            grau = grau + seite(poly, 0.46, yy0)
+    # Felge wie auf Toms Foto: schwarze Y-Speichen, 5 große Fenster mit silberner Kante (glanzgedreht)
+    yy0 = min(yo + d*0.1, yo + d*0.55)
+    ro = RF - 0.5
+    for k_ in range(5):
+        c = np.radians(k_ * 72 + 54)
+        pts = [(1.05, c - np.radians(17)), (1.8, c - np.radians(25))] + [(ro, c + np.radians(t)) for t in np.linspace(-26, 26, 7)] + [(1.8, c + np.radians(25)), (1.05, c + np.radians(17))]
+        P = Polygon([(x + r*np.cos(w), z + r*np.sin(w)) for r, w in pts]).buffer(0)
+        innen = P.buffer(-0.3, join_style=1)
+        rand = P.difference(innen)
+        for g in ([rand] if rand.geom_type == 'Polygon' else list(rand.geoms)):
+            ring = seite(np.array(g.exterior.coords[:-1]), 0.45, yy0)
+            for h in g.interiors: ring = ring - seite(np.array(h.coords[:-1]), 0.45, yy0)
+            grau = grau + ring
+        loch = seite(np.array(innen.exterior.coords[:-1]), 0.5, yy0)
+        reifen = reifen - loch; schuessel = schuessel - loch          # Fenster 0,45 tief → wirken dunkel
     grau = grau ^ zyl_y(x, z, RF, -2, B + 2)
     return reifen + schuessel, grau
 
 def bauen(det=True):
-    k = karosserie()
+    k = karosserie() + haube()
     # Radhäuser ausschneiden (nur seitlich), Radlauf-Verbreiterungen schwarz
     schwarz = mf.Manifold(); grau = mf.Manifold(); weiss = mf.Manifold()
     for x, z in RAD:
         for y0, y1 in ((-2, 4.6), (B - 4.6, B + 2)):
             k = k - zyl_y(x, z, RR + 0.7, y0, y1)
     # schwarzer Unterboden bis aufs Bett (zwischen den Rädern eingerückt → Räder stehen frei)
-    boden = box(RAD[0][0] - RR + 0.5, RAD[1][0] + RR - 0.5, 4.3, B - 4.3, 0, ZB + 0.6)
-    boden = boden + box(1.5, L - 1.5, 4.3, B - 4.3, 0, ZB + 0.6)
+    h_ = ZB + 0.6
+    boden = mf.Manifold.hull(box(RAD[0][0] - 1.0, RAD[1][0] + 1.0, 4.3, B - 4.3, 0, 0.05) + box(RAD[0][0] - 1.0 - h_, RAD[1][0] + 1.0 + h_, 4.3, B - 4.3, h_ - 0.05, h_))
     k = k + boden
     flare = mf.Manifold()
     for x, z in RAD:
@@ -121,26 +134,31 @@ def bauen(det=True):
     glas = seite(poly, B + 6, -3)
     # schwarze Verkleidung unten: Schweller zwischen den Rädern + Stoßfänger-Unterkante vorn/hinten
     unten = box(-3, L + 3, -3, B + 3, -1, ZB + 0.6) + box(RAD[0][0] + RR, RAD[1][0] - RR, -3, B + 3, -1, GZ)
-    unten = unten + box(-3, 2.2, -3, B + 3, -1, 4.3) + box(L - 2.4, L + 3, -3, B + 3, -1, 4.6)
+    unten = unten + box(-3, 2.2, -3, B + 3, -1, 3.4) + box(L - 2.4, L + 3, -3, B + 3, -1, 4.6)
     innen = mf.Manifold()   # Radhaus innen schwarz (sonst sieht man über dem Reifen Rot)
     for x, z in RAD:
         innen = innen + zyl_y(x, z, RR + 1.4, -2, 5.2) + zyl_y(x, z, RR + 1.4, B - 5.2, B + 2)
     schwarz = (k ^ (glas + unten + innen)) + flare
     # Grill vorn (unten mittig, Trapez) + Lufteinlässe
-    schwarz = schwarz + (k ^ box(-1, 1.3, 5.5, B - 5.5, 4.0, 8.8))
+    schwarz = schwarz + (k ^ box(-1, 1.5, 4.6, B - 4.6, 3.0, 8.6))
     # Rückleuchten (schwarz eingefasst, weißer Streifen)
     for y0, y1 in ((-1, 3.4), (B - 3.4, B + 1)):
         schwarz = schwarz + (k ^ box(L - 1.6, L + 1, y0, y1, 11.0, 16.6))
         weiss = weiss + (k ^ box(L - 1.6, L + 1, y0, y1, 13.2, 13.7))
-    # Scheinwerfer: schwarzes Gehäuse, weißes Tagfahrlicht als Bogen um die Ecke, graue Linse
-    for yl, d in ((0, 1), (B, -1)):
-        geh = box(-1, 4.2, min(yl, yl + d*7.2), max(yl, yl + d*7.2), 9.6, 12.2)
+    # Front wie Toms Auto: schwarzer Grillstreifen unter der Haubenkante, gepfeilte Scheinwerfer um die Ecke bis über das Vorderrad
+    schwarz = schwarz + (k ^ box(-1, 1.4, 6.0, B - 6.0, 9.9, 11.5))
+    sw = [(-1, 9.3), (3.0, 9.6), (7.2, 11.0), (8.6, 11.9), (8.2, 12.4), (5.0, 12.4), (-1, 12.1)]
+    for d, y0 in ((1, -3), (-1, B - 7.0)):
+        geh = seite(sw, 10.0, y0)
         schwarz = schwarz + (k ^ geh)
-        weiss = weiss + (k ^ box(-1, 4.6, min(yl, yl + d*7.0), max(yl, yl + d*7.0), 9.6, 10.15))
-        grau = grau + (k ^ mf.Manifold.cylinder(4, 0.7, 0.7, 48).rotate([0, 90, 0]).translate([-2.5, yl + d*3.6, 11.1]))
+        drl = seite([(-1, 9.3), (3.0, 9.6), (7.2, 11.0), (8.6, 11.9), (8.3, 12.05), (7.0, 11.5), (3.0, 10.1), (-1, 9.8)], 10.0, y0)
+        weiss = weiss + (k ^ drl)
+        # Projektor-Linse (grau) an der Ecke, Achse unter 45°
+        yl = 1.9 if d == 1 else B - 1.9
+        grau = grau + (k ^ mf.Manifold.cylinder(6, 0.72, 0.72, 48).rotate([0, 90, 0]).rotate([0, 0, 45 if d == 1 else -45]).translate([2.0 - 3, yl - d*3, 11.2]))
     # Chromspangen vorn unten (L-förmig, wie Toms Auto) + Chromleiste am Schweller
-    for y0, y1, yv in ((1.2, 6.6, 6.0), (B - 6.6, B - 1.2, B - 6.6)):
-        grau = grau + (k ^ (box(-1, 1.2, y0, y1, 4.4, 5.0) + box(-1, 1.2, yv, yv + 0.6, 4.4, 8.6)))
+    for y0, y1, yv in ((1.0, 4.6, 4.0), (B - 4.6, B - 1.0, B - 4.6)):
+        grau = grau + (k ^ (box(-1, 1.6, y0, y1, 4.3, 4.9) + box(-1, 1.6, yv, yv + 0.6, 4.3, 8.4)))
     x0, x1 = RAD[0][0] + RR + 1.9, RAD[1][0] - RR - 1.9
     grau = grau + (k ^ (box(x0, x1, -3, 0.9, GZ - 0.05, GZ + 0.5) + box(x0, x1, B - 0.9, B + 3, GZ - 0.05, GZ + 0.5)))
     if det:   # Türfugen, Türgriffe (schwarz), Ladeklappe
