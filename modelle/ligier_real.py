@@ -79,8 +79,10 @@ def seite(pts, b, y0):
 
 def seite_front(poly, x0=-3, dx=3.8):
     """Fläche in der Front (y, z) als Körper in x-Richtung."""
-    P = np.array(poly.exterior.coords[:-1])
-    m = mf.Manifold.extrude(mf.CrossSection([P]), dx)       # (y,z,x)
+    from shapely.geometry.polygon import orient
+    poly = orient(poly, 1.0)
+    P = [np.array(poly.exterior.coords[:-1])] + [np.array(h.coords[:-1]) for h in poly.interiors]
+    m = mf.Manifold.extrude(mf.CrossSection(P), dx)       # (y,z,x)
     m = m.warp(lambda v: (v[2] + x0, v[0], v[1]))
     if m.volume() < 0 or m.is_empty(): pass
     return m
@@ -118,6 +120,28 @@ def rad(x, z, links=True):
     yb0 = min(yo + d*0.6, yo + d*0.8)
     sattel = seite(np.array(sec.exterior.coords[:-1]), 0.2, yb0)
     return reifen + schuessel + grau - sattel, mf.Manifold(), sattel
+
+def name_koerper(name, yc, zc, hoehe, bmax, x0, dx, spiegel):
+    """Schrift als Prisma in x-Richtung (für Kennzeichen vorn/hinten)."""
+    from matplotlib.textpath import TextPath
+    from matplotlib.font_manager import FontProperties
+    from shapely.ops import unary_union
+    from shapely import affinity
+    tp = TextPath((0, 0), name, size=10, prop=FontProperties(fname='/usr/share/fonts/truetype/freefont/FreeSansBold.ttf'))
+    t = Polygon()
+    for q in sorted([Polygon(q).buffer(0) for q in tp.to_polygons() if len(q) > 2], key=lambda q: -q.area):
+        t = t.symmetric_difference(q)
+    b = t.bounds; f = min(hoehe / (b[3] - b[1]), bmax / (b[2] - b[0]))
+    t = affinity.scale(t, -f if spiegel else f, f, origin=(0, 0)); b = t.bounds
+    t = affinity.translate(t, yc - (b[0] + b[2]) / 2, zc - (b[1] + b[3]) / 2)
+    gs = [t] if t.geom_type == 'Polygon' else list(t.geoms)
+    return mf.Manifold.batch_boolean([seite_front(orient_(g), x0, dx) for g in gs], mf.OpType.Add), t.bounds
+
+def orient_(g):
+    from shapely.geometry.polygon import orient
+    return orient(g, 1.0)
+
+NAME = None
 
 def bauen(det=True):
     k = karosserie() + haube()
@@ -242,6 +266,12 @@ def bauen(det=True):
             schwarz = schwarz + s; grau = grau + gr; saettel = saettel + sa
     weiss = weiss - grau
     schwarz = schwarz - grau - weiss
+    if NAME:   # Name auf beiden Kennzeichen, schwarz bündig in Weiß (0,4 tief)
+        tv, bv = name_koerper(NAME, B/2, 7.7, 1.45, 8.4, -0.65, 0.8, True)
+        th, bh = name_koerper(NAME, B/2, 8.8, 2.0, 8.4, L - 0.75, 2.0, False)
+        txt = (tv + th) ^ weiss
+        print("Name vorn", np.round(bv, 2), "hinten", np.round(bh, 2), "Volumen", round(txt.volume(), 3))
+        weiss = weiss - txt; schwarz = schwarz + txt
     bord = k - schwarz - grau - weiss
     for m in bord.decompose():
         if 0 < m.volume() < 1.0: schwarz = schwarz + m; bord = bord - m
@@ -253,9 +283,9 @@ def bauen(det=True):
 def tm(m):
     o = m.to_mesh(); return trimesh.Trimesh(o.vert_properties[:, :3], o.tri_verts)
 if __name__ == "__main__":
-    a = argparse.ArgumentParser(); a.add_argument("--ziel", required=True); a.add_argument("--bild"); a.add_argument("--laenge", type=float, default=60)
+    a = argparse.ArgumentParser(); a.add_argument("--ziel", required=True); a.add_argument("--bild"); a.add_argument("--laenge", type=float, default=60); a.add_argument("--name")
     a = a.parse_args(); Z = Path(a.ziel); Z.mkdir(parents=True, exist_ok=True)
-    T = bauen(); f = a.laenge / L
+    NAME = a.name; T = bauen(); f = a.laenge / L
     for n, m in T.items():
         t = tm(m.scale([f, f, f])); t.export(Z / f"ligier_{n}.stl"); print(n, round(t.volume, 1), "mm³ dicht", t.is_watertight, np.round(t.bounds, 1).tolist())
     ks = list(T); print("Schnitte:", [(p, q, round((T[p] ^ T[q]).volume(), 3)) for i, p in enumerate(ks) for q in ks[i+1:]])
