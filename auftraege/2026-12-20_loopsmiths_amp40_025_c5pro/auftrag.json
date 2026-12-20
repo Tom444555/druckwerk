@@ -1,5 +1,5 @@
 {
- "kopfwechsel": 916,
+ "kopfwechsel": 994,
  "koepfe_benutzt": [
   1,
   2,
@@ -12,9 +12,9 @@
  "datum": "2026-12-20",
  "ordner": "2026-12-20_loopsmiths_amp40_025_c5pro",
  "gcode": "Loopsmiths_Verstaerker_40hoch_025.gcode",
- "zeit": "11h 11m 35s",
- "gramm": "12.01, 7.66, 20.20, 2.56",
- "meter": "4.03 m, 2.57 m, 6.77 m, 0.86 m",
+ "zeit": "12h 0m 37s",
+ "gramm": "12.97, 8.89, 20.42, 2.46",
+ "meter": "4.35 m, 2.98 m, 6.85 m, 0.83 m",
  "duese": "220,220,220,215",
  "bett": "55,55,55,55",
  "schicht": "0.08",
@@ -78,7 +78,7 @@
    "slot": 4
   },
   {
-   "datei": "plek_weiss.app.stl",
+   "datei": "plek_weiss.stl",
    "slot": 2
   },
   {

@@ -2,8 +2,8 @@
 
 **Drucker:** Flashforge Creator 5 Pro  
 **Datei für USB:** `Loopsmiths_Verstaerker_40hoch_025.gcode`  
-**Druckzeit (geschätzt):** 11h 11m 35s  
-**Filament:** 12.01, 7.66, 20.20, 2.56 g (4.03 m, 2.57 m, 6.77 m, 0.86 m)  
+**Druckzeit (geschätzt):** 12h 0m 37s  
+**Filament:** 12.97, 8.89, 20.42, 2.46 g (4.35 m, 2.98 m, 6.85 m, 0.83 m)  
 
 
 ## Spulen / Köpfe einlegen
@@ -38,7 +38,7 @@
 - `plek_weiss.stl` → Slot 2 (PLA)
 - `plek_gold.stl` → Slot 1 (PLA)
 
-Kopfwechsel in der .gcode: 916, benutzte Köpfe: 1, 2, 3, 4
+Kopfwechsel in der .gcode: 994, benutzte Köpfe: 1, 2, 3, 4
 
 ## Am Drucker
 

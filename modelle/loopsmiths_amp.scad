@@ -53,6 +53,7 @@ module korpus_ausschnitte(){   // alles, was aus dem Korpus herausgenommen wird 
     }
     // Rückseite: Lüftungsschlitze
     for(i=[0:5]) translate([-24, T-1.6, z0+6+i*3.6]) rundschlitz(48, 1.6);
+    hinten_loecher();
     // Rückseite: Kabeldurchführung
     translate([31, T-3, z0+9]) rotate([-90,0,0]) cylinder(d=3.8, h=5);
 }
@@ -77,19 +78,31 @@ gl_r = 1.3;  gl_p = 3.15;   // Sechskant-Löcher: Umkreisradius, Raster
 gw_px = 4.0;  gw_pz = 3.0;      // Raster der Kissen (X, Z)
 gw_kb = 2.8;  gw_kh = 1.6;      // Kissengröße
 gw_front = 1.8;                 // Vorderkante der Kissen (Abstand zur Korpusfront)
+gw_web = 0;   // 1 = Korbgeflecht (20.12.2026, für die 0,25er-Düse) statt Kissen
+gw_c = 3.0;  gw_s = 0.95;  gw_g = 0.6;   // Zelle, Strangbreite, Lücke zwischen den zwei Strängen einer Zelle
 module gitter(){   // schwarz: Grund + Fadenbündel
   translate([-gr_x, gw_front+0.45, gr_z1]) cube([2*gr_x, gr_tief-gw_front-0.44, gr_z2-gr_z1]);
+  if (!gw_web)
   for(row=[0:floor((gr_z2-gr_z1)/gw_pz)], col=[-1:ceil(2*gr_x/gw_px)])
     let(x = -gr_x + col*gw_px + (row%2)*gw_px/2 + gw_px/2, z = gr_z1 + row*gw_pz + gw_pz/2)
       intersection(){
         translate([-gr_x, 0, gr_z1]) cube([2*gr_x, 10, gr_z2-gr_z1]);
-        // 3 Fäden zwischen zwei Kissen, laufen senkrecht über die Lücke
         for(dx=[-0.55,0,0.55]) translate([x+dx, gw_front+0.45, z-gw_pz/2-0.2]) rotate([-90,0,0])
           hull(){ cylinder(d=0.42, h=0.01, $fn=8); translate([0,-gw_pz-0.4,0]) cylinder(d=0.42, h=0.01, $fn=8);
                   translate([0,0,-0.35]) cylinder(d=0.3, h=0.01, $fn=8); translate([0,-gw_pz-0.4,-0.35]) cylinder(d=0.3, h=0.01, $fn=8); }
       }
 }
-module gitter_kissen(){   // weiß: gewölbte Kissen
+// ein Strang des Geflechts: liegt auf dem Grund (y = gw_front+0.45), steht 0,5 vor, Unterseite 45° (stützfrei stehend)
+module strang(x1, z1, x2, z2){ hull(){ translate([x1, gw_front+0.45, z1]) cube([x2-x1, 0.05, z2-z1]);
+                                       translate([x1, gw_front-0.05, z1+0.5]) cube([x2-x1, 0.05, max(0.05, z2-z1-0.5)]); } }
+module gitter_kissen(){   // weiß: gewölbte Kissen bzw. Korbgeflecht
+  if (gw_web) {
+    nx = floor((2*gr_x-0.6)/gw_c); nz = floor((gr_z2-gr_z1-0.6)/gw_c);
+    x0 = -nx*gw_c/2; z00 = (gr_z1+gr_z2)/2 - nz*gw_c/2; m = (gw_c - 2*gw_s - gw_g)/2;
+    for(i=[0:nx-1], j=[0:nz-1]) let(x = x0+i*gw_c, z = z00+j*gw_c)
+      if ((i+j)%2==0) for(k=[0,1]) strang(x+0.25, z+m+k*(gw_s+gw_g), x+gw_c-0.25, z+m+k*(gw_s+gw_g)+gw_s);   // waagrecht
+      else            for(k=[0,1]) strang(x+m+k*(gw_s+gw_g), z+0.25, x+m+k*(gw_s+gw_g)+gw_s, z+gw_c-0.25);   // senkrecht
+  } else
   intersection(){
     translate([-gr_x+0.3, 0, gr_z1+0.3]) cube([2*gr_x-0.6, 10, gr_z2-gr_z1-0.6]);
     for(row=[0:floor((gr_z2-gr_z1)/gw_pz)], col=[-1:ceil(2*gr_x/gw_px)])
@@ -118,7 +131,7 @@ module band(){
 // Schrift BÜNDIG im Band (Vorderseite y=0.55, 1,2 tief eingelegt): stand früher 1,1 erhaben vor – stehend gedruckt hingen
 // die Buchstaben-Unterkanten frei und wurden zu Fadengewirr (Toms Druck 20.12.2026, 40-mm-Fassung).
 logo_v = 0.53;  logo_t = 1.2;
-schild_klein = true;   // kleine Zeile auf dem Typenschild – unter ~70 mm Höhe mit 0,4er-Düse nicht druckbar (-D schild_klein=false)
+schild_klein = true;  schild_neu = 0;   // schild_neu = 1: kräftigere Schrift, kurze zweite Zeile (0,25er-Düse)   // kleine Zeile auf dem Typenschild – unter ~70 mm Höhe mit 0,4er-Düse nicht druckbar (-D schild_klein=false)
 module logo(){
   translate([0, logo_v + logo_t, (bd_z1+bd_z2)/2 - 2.0]) rotate([90,0,0]) linear_extrude(logo_t)
     text("Loopsmiths", size=6.6, font="Pacifico", halign="center", valign="baseline");
@@ -126,6 +139,12 @@ module logo(){
   translate([0, logo_v + logo_t, bd_z1+1.7]) rotate([90,0,0]) linear_extrude(logo_t)
     hull(){ translate([-21,0]) circle(0.45,$fn=12); translate([21,0.25]) circle(0.6,$fn=12); }
 }
+
+logo_rd = 0;   // > 0: schwarzer Rand dieser Breite um Schriftzug und Schwung (bündig im Band)
+module logo_2d(){ translate([0, (bd_z1+bd_z2)/2 - 2.0]) text("Loopsmiths", size=6.6, font="Pacifico", halign="center", valign="baseline");
+                  translate([0, bd_z1+1.7]) hull(){ translate([-21,0]) circle(0.45,$fn=12); translate([21,0.25]) circle(0.6,$fn=12); } }
+module logo_rand(){ if (logo_rd > 0) translate([0, logo_v + logo_t, 0]) rotate([90,0,0]) linear_extrude(logo_t)
+                      difference(){ offset(r=logo_rd) logo_2d(); offset(delta=0.01) logo_2d(); } }
 
 // ---------- Ecken-Schoner (weiß) mit Schrauben ----------
 module ecken(){
@@ -143,12 +162,13 @@ module ecken_schrauben(){
 
 // ---------- Bedienfeld (weiß) mit Beschriftung/Skalen (schwarz) ----------
 module panel(){ translate([0,(pf_y1+pf_y2)/2,zt-pf_d+0.3]) rundplatte(2*pf_x, pf_y2-pf_y1, pf_d, 1.5); }
+skala_fein = 0;   // 1 = kräftigere Teilstriche, ohne die winzigen Zahlen 0/10 (für kleine Maßstäbe)
 module panel_druck(){   // schwarze Einlagen, 0.6 mm tief, bündig mit der Oberfläche
   zz = zt+0.3-0.6;
   for(k=knoepfe){
     for(i=[0:10]) let(a = -135 + i*27) translate([k[0], kn_y, zz]) rotate([0,0,-a]) translate([-0.2, 3.9, 0])
-      linear_extrude(0.6) square([i%5==0 ? 0.5 : 0.42, i%5==0 ? 1.1 : 0.8]);
-    translate([k[0], kn_y-0.0, zz]) for(n=[0,10]) let(a=-135+n*27) rotate([0,0,-a]) translate([0,5.8,0]) rotate([0,0,a])
+      linear_extrude(0.6) square(skala_fein ? [i%5==0 ? 0.62 : 0.46, i%5==0 ? 1.45 : 0.95] : [i%5==0 ? 0.5 : 0.42, i%5==0 ? 1.1 : 0.8]);
+    if (!skala_fein) translate([k[0], kn_y-0.0, zz]) for(n=[0,10]) let(a=-135+n*27) rotate([0,0,-a]) translate([0,5.8,0]) rotate([0,0,a])
       linear_extrude(0.6) text(n==0?"0":"10", size=1.3, font="Oswald", halign="center", valign="center");
     translate([k[0], kn_y+7.0, zz]) linear_extrude(0.6) text(k[1], size=1.9, font="Oswald", halign="center", valign="center");
   }
@@ -204,8 +224,10 @@ module typenschild(){ translate([0,T-0.6,sch_z]) rotate([-90,0,0]) rundplatte(46
 module typenschild_text(){
   // Schrift BÜNDIG im Schild (Schildrücken y=T+0.8, 1,0 tief) – erhaben wurde sie stehend gedruckt zum Klumpen (Toms Druck 20.12.2026)
   translate([0,T+0.82-1.0,sch_z+1.8]) rotate([90,0,180]) linear_extrude(1.0)
-    text("LOOPSMITHS", size=3.2, font="Oswald", halign="center", valign="center", spacing=1.25);
-  if (schild_klein) translate([0,T+0.82-1.0,sch_z-2.6]) rotate([90,0,180]) linear_extrude(1.0)
+    offset(delta = schild_neu ? 0.1 : 0) text("LOOPSMITHS", size=3.2, font="Oswald", halign="center", valign="center", spacing=1.25);
+  if (schild_klein && schild_neu) translate([0,T+0.82-1.0,sch_z-2.5]) rotate([90,0,180]) linear_extrude(1.0)
+    offset(delta=0.15) text("PICK AMP  ·  HANDMADE", size=2.3, font="Oswald", halign="center", valign="center", spacing=1.1);
+  else if (schild_klein) translate([0,T+0.82-1.0,sch_z-2.6]) rotate([90,0,180]) linear_extrude(1.0)
     text("PICK AMP 8  ·  HANDMADE  ·  No. 001", size=1.6, font="Oswald", halign="center", valign="center");
   for(x=[-20.5,20.5]) translate([x, T+0.7, sch_z]) rotate([-90,0,0]) schraube(1.8);
   for(x=[-(B/2-7),B/2-7], z=[z0+6.5, zt-6.5]) translate([x, T-0.1, z]) rotate([-90,0,0]) schraube(2.0);
@@ -239,6 +261,21 @@ module naehte(){
   for(z=[sch_z-6.8, sch_z+6.8]) stichlinie([-25, T+0.02, z], [25, T+0.02, z]);
 }
 
+// ---------- Chrom-Rahmen um die Fächer (grau, bündig) ----------
+f_rb = 0;   // > 0: Rahmenbreite
+module f_rahmen(){ if (f_rb > 0)
+  for(i=[0:f_anz-1]) let(x = -(f_anz-1)*f_teil/2 + i*f_teil, b = (i < f_n2) ? f_b2 : f_b, y2 = (i < f_n2 && f_y2b > 0) ? f_y2b : f_y2)
+    translate([x, (f_y1+y2)/2, zt-0.8]) linear_extrude(0.85) difference(){
+      offset(r=0.6) square([b+1.8+2*f_rb-1.2, y2-f_y1+1.8+2*f_rb-1.2], center=true);
+      offset(r=0.3) square([b+1.8-0.6+0.02, y2-f_y1+1.8-0.6+0.02], center=true); } }
+// ---------- Anschlüsse hinten: Buchsen (grau), Beschriftung (weiß), Loch (schwarz) ----------
+hb = 0;   // 1 = Buchsen IN/OUT hinten rechts über der Kabeldurchführung
+hb_x = 31;  hb_z = [z0+16.5, z0+25];  hb_t = ["OUT", "IN"];
+module hinten_buchsen(){ if (hb) for(z=hb_z) translate([hb_x, T+0.02, z]) rotate([90,0,0]) difference(){ cylinder(d=4.0, h=0.9, $fn=40); translate([0,0,-1]) cylinder(d=2.2, h=3, $fn=32); } }
+module hinten_loecher(){ if (hb) for(z=hb_z) translate([hb_x, T+0.5, z]) rotate([90,0,0]) cylinder(d=2.2, h=1.3, $fn=32); }
+module hinten_text(){ if (hb) for(n=[0,1]) translate([hb_x, T+0.02-0.9, hb_z[n]+3.6]) rotate([90,0,180]) linear_extrude(0.9)
+    offset(delta=0.12) text(hb_t[n], size=2.2, font="Oswald", halign="center", valign="center"); }
+
 // ---------- Ausgabe ----------
 if (teil=="korpus") korpus();
 else if (teil=="korpus_aus") korpus_ausschnitte();
@@ -268,6 +305,10 @@ else if (teil=="schild") typenschild();
 else if (teil=="schild_text") typenschild_text();
 else if (teil=="paspel") paspel();
 else if (teil=="naehte") naehte();
+else if (teil=="logo_rand") logo_rand();
+else if (teil=="f_rahmen") f_rahmen();
+else if (teil=="hinten_buchsen") hinten_buchsen();
+else if (teil=="hinten_text") hinten_text();
 else {
   color([0.12,0.12,0.12]) { korpus(); gitter(); panel_druck(); regler_rock(); regler_zeiger(); buchse_schwarz(); schalter_schwarz(); }
   color([0.8,0.1,0.1]) { stoff(); band(); regler_kappe(); lampe_rot(); typenschild(); }
