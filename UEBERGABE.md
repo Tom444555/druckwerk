@@ -633,3 +633,4 @@ Danach: Rastung (Sockel 3 h 29 min/174 g, Teller 6 h 3 min/168 + 7 g neu), 7 Hal
 - CLAUDE.md um die Abschnitte „Qualität: technische Teile“ und „Qualität: Figuren und freie Formen über KI“ ergänzt.
 
 - 20.12. 15:25 Ligier: mehr Details (Toms „noch detaillierter“): Bremssättel bordeaux hinter den Felgenfenstern, Sicke an beiden Flanken, Lamellen in beiden Grills, Heck mit weißem Kennzeichenfeld, Chromleiste, dritter Bremsleuchte. 4 h 56, 21,3 g, 395 Kopfwechsel. Nur gerechnet.
+- 20.12. 15:40 Ligier jetzt 60 mm (Toms Grenze) mit Details aus den blauen Fotos: Felgen mit 5 geschwungenen Speichen, Wabengrill mit Chromrahmen und Kennzeichen, Nebelscheinwerfer, Türschutzleiste silbern, Griffe chrom, Tankdeckel-Ring, Spiegel als runde Chromkappe an der vorderen Türecke (Glas schwarz, 45° unten), Heckklappen-Fugen, Diffusor mit zwei ovalen Endrohren, Dachspoiler. 6 h 47, 30,2 g, 499 Kopfwechsel. Nur gerechnet.
