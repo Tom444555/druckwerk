@@ -291,6 +291,88 @@
   "datei": "Ligier_JS50_025"
  },
  {
+  "kopfwechsel": 29,
+  "koepfe_benutzt": [
+   1,
+   2,
+   3
+  ],
+  "name": "kerstin_marmor",
+  "drucker": "c5pro",
+  "drucker_name": "Flashforge Creator 5 Pro",
+  "datum": "2026-12-20",
+  "ordner": "2026-12-20_kerstin_marmor_c5pro",
+  "gcode": "Kerstin_Marmor_025.gcode",
+  "zeit": "1h 19m 52s",
+  "gramm": "0.42, 0.41, 5.25",
+  "meter": "0.14 m, 0.14 m, 1.76 m",
+  "duese": "220,220,220",
+  "bett": "55,55,55",
+  "schicht": "0.08",
+  "stufe": "Standard",
+  "infill": 15,
+  "duese_mm": "0.25",
+  "waende": null,
+  "stuetzen": "aus",
+  "brim": "auto",
+  "gemischt": false,
+  "zusammen": true,
+  "detail": true,
+  "slots": [
+   {
+    "slot": 1,
+    "material": "PLA",
+    "farbe": "grau"
+   },
+   {
+    "slot": 2,
+    "material": "PLA",
+    "farbe": "weiss"
+   },
+   {
+    "slot": 3,
+    "material": "PLA",
+    "farbe": "schwarz"
+   }
+  ],
+  "teile": [
+   {
+    "datei": "kerstin_grau.stl",
+    "slot": 1
+   },
+   {
+    "datei": "kerstin_weiss.stl",
+    "slot": 2
+   },
+   {
+    "datei": "kerstin_schwarz.stl",
+    "slot": 3
+   }
+  ],
+  "quelle": "",
+  "teile_app": [
+   {
+    "datei": "kerstin_grau.stl",
+    "slot": 1
+   },
+   {
+    "datei": "kerstin_weiss.stl",
+    "slot": 2
+   },
+   {
+    "datei": "kerstin_schwarz.app.stl",
+    "slot": 3
+   }
+  ],
+  "vorschau": "vorschau.png",
+  "bild_im_gcode": true,
+  "projekt": "Kerstin_Marmor_025.3mf",
+  "gruppe": "namensanhaenger",
+  "nr": 3,
+  "titel": "Kerstin",
+  "datei": "Kerstin_Marmor_025"
+ },
+ {
   "kopfwechsel": 21,
   "koepfe_benutzt": [
    1,
