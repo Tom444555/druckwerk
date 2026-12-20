@@ -2,8 +2,8 @@
 
 **Drucker:** Flashforge Creator 5 Pro  
 **Datei für USB:** `Loopsmiths_Verstaerker_40hoch_025.gcode`  
-**Druckzeit (geschätzt):** 12h 4m 24s  
-**Filament:** 12.96, 9.04, 20.42, 2.82 g (4.34 m, 3.03 m, 6.85 m, 0.94 m)  
+**Druckzeit (geschätzt):** 12h 5m 51s  
+**Filament:** 12.96, 9.05, 20.54, 2.82 g (4.34 m, 3.03 m, 6.89 m, 0.94 m)  
 
 
 ## Spulen / Köpfe einlegen
@@ -19,8 +19,8 @@
 
 - Düse: 0.25 mm (alle Köpfe)
 - Schichthöhe: 0.08 mm (Standard)
-- Füllung: 5 %
-- Wände: 2
+- Füllung: 15 %
+- Wände: Profil-Standard
 - Detail-Paket: Arachne (70 %/20 %), Auflösung 0,012 (Herstellerwert), eine Wand oben, Außenwand 30 / Kleinumfang 20 / Oberfläche 40 mm/s, Außenwand-Beschleunigung 3000, 8 Deckschichten, Stützen nur ab Platte.
 - Kopf 1: Hersteller-Filamentprofil für 0,25-mm-Düse (220 °C, höchstens 2.8 mm³/s).
 - Kopf 2: Hersteller-Filamentprofil für 0,25-mm-Düse (220 °C, höchstens 2.8 mm³/s).

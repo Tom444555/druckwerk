@@ -26,7 +26,8 @@ x_buchse = -30.5;  x_schalter = 28.6;  x_lampe = 33.6;   // Eingang, Kippschalte
 sch_z = z0 + 34;                                          // Typenschild hinten (Mitte)
 // Plektrum-Fächer
 f_anz = 8;  f_teil = 8.4;  f_b = 2.4;  f_y1 = 23.6;  f_y2 = 51.6;  f_tief = 21;   // 8 Fächer, 28 mm lang
-f_n2 = 0;  f_b2 = 3.3;  f_y2b = -1;   // f_y2b > 0: die breiten Fächer enden dort (kürzer, vorn bündig mit den anderen)   // die ersten f_n2 Fächer (von vorn gesehen links) mit Breite f_b2 – für dicke Plektren (Toms Wunsch 20.12.2026)
+f_n2 = 0;  f_b2 = 3.3;  f_y2b = -1;  f_y1b = -1;   // f_y1b > 0: Anfang der breiten Fächer (mittig zu den langen setzen)
+   // f_y2b > 0: die breiten Fächer enden dort (kürzer, vorn bündig mit den anderen)   // die ersten f_n2 Fächer (von vorn gesehen links) mit Breite f_b2 – für dicke Plektren (Toms Wunsch 20.12.2026)
 
 // ---------- Hilfsmodule ----------
 module rundbox(b,t,h,r){ hull() for(x=[-b/2+r,b/2-r], y=[r,t-r], z=[r,h-r]) translate([x,y,z]) sphere(r); }
@@ -45,7 +46,7 @@ module korpus_ausschnitte(){   // alles, was aus dem Korpus herausgenommen wird 
     // Tasche für das versenkte Logo-Band
     translate([0, 0.7, (bd_z1+bd_z2)/2]) rotate([90,0,0]) rundplatte(2*gr_x, bd_z2-bd_z1, 2, 2);
     // Plektrum-Fächer mit Einführtrichter
-    for(i=[0:f_anz-1]) let(x = -(f_anz-1)*f_teil/2 + i*f_teil, f_b = (i < f_n2) ? f_b2 : f_b, f_y2 = (i < f_n2 && f_y2b > 0) ? f_y2b : f_y2) {
+    for(i=[0:f_anz-1]) let(x = -(f_anz-1)*f_teil/2 + i*f_teil, f_b = (i < f_n2) ? f_b2 : f_b, f_y2 = (i < f_n2 && f_y2b > 0) ? f_y2b : f_y2, f_y1 = (i < f_n2 && f_y1b > 0) ? f_y1b : f_y1) {
       hull(){ translate([x-f_b/2, f_y1, zt-f_tief]) cube([f_b, f_y2-f_y1, 1]);
               translate([x-f_b/2, f_y1, zt-3]) cube([f_b, f_y2-f_y1, 0.1]); }
       hull(){ translate([x-f_b/2, f_y1, zt-3]) cube([f_b, f_y2-f_y1, 0.1]);
@@ -258,10 +259,10 @@ module naehte(){
 // ---------- Chrom-Rahmen um die Fächer (grau, bündig) ----------
 f_rb = 0;   // > 0: Rahmenbreite
 module f_rahmen(){ if (f_rb > 0)
-  for(i=[0:f_anz-1]) let(x = -(f_anz-1)*f_teil/2 + i*f_teil, b = (i < f_n2) ? f_b2 : f_b, y2 = (i < f_n2 && f_y2b > 0) ? f_y2b : f_y2)
-    translate([x, (f_y1+y2)/2, zt-0.8]) linear_extrude(0.85) difference(){
-      offset(r=0.6) square([b+1.8+2*f_rb-1.2, y2-f_y1+1.8+2*f_rb-1.2], center=true);
-      offset(r=0.3) square([b+1.8-0.6+0.02, y2-f_y1+1.8-0.6+0.02], center=true); } }
+  for(i=[0:f_anz-1]) let(x = -(f_anz-1)*f_teil/2 + i*f_teil, b = (i < f_n2) ? f_b2 : f_b, y2 = (i < f_n2 && f_y2b > 0) ? f_y2b : f_y2, y1 = (i < f_n2 && f_y1b > 0) ? f_y1b : f_y1)
+    translate([x, (y1+y2)/2, zt-0.8]) linear_extrude(0.85) difference(){
+      offset(r=0.6) square([b+1.8+2*f_rb-1.2, y2-y1+1.8+2*f_rb-1.2], center=true);
+      offset(r=0.3) square([b+1.8-0.6+0.02, y2-y1+1.8-0.6+0.02], center=true); } }
 // ---------- Anschlüsse hinten: Buchsen (grau), Beschriftung (weiß), Loch (schwarz) ----------
 hb = 0;   // 1 = Buchsen IN/OUT hinten rechts über der Kabeldurchführung
 hb_x = 31;  hb_z = [z0+16.5, z0+25];  hb_t = ["OUT", "IN"];
