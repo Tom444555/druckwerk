@@ -26,7 +26,7 @@ x_buchse = -30.5;  x_schalter = 28.6;  x_lampe = 33.6;   // Eingang, Kippschalte
 sch_z = z0 + 34;                                          // Typenschild hinten (Mitte)
 // Plektrum-Fächer
 f_anz = 8;  f_teil = 8.4;  f_b = 2.4;  f_y1 = 23.6;  f_y2 = 51.6;  f_tief = 21;   // 8 Fächer, 28 mm lang
-f_n2 = 0;  f_b2 = 3.3;   // die ersten f_n2 Fächer (von vorn gesehen links) mit Breite f_b2 – für dicke Plektren (Toms Wunsch 20.12.2026)
+f_n2 = 0;  f_b2 = 3.3;  f_y2b = -1;   // f_y2b > 0: die breiten Fächer enden dort (kürzer, vorn bündig mit den anderen)   // die ersten f_n2 Fächer (von vorn gesehen links) mit Breite f_b2 – für dicke Plektren (Toms Wunsch 20.12.2026)
 
 // ---------- Hilfsmodule ----------
 module rundbox(b,t,h,r){ hull() for(x=[-b/2+r,b/2-r], y=[r,t-r], z=[r,h-r]) translate([x,y,z]) sphere(r); }
@@ -45,7 +45,7 @@ module korpus_ausschnitte(){   // alles, was aus dem Korpus herausgenommen wird 
     // Tasche für das versenkte Logo-Band
     translate([0, 0.7, (bd_z1+bd_z2)/2]) rotate([90,0,0]) rundplatte(2*gr_x, bd_z2-bd_z1, 2, 2);
     // Plektrum-Fächer mit Einführtrichter
-    for(i=[0:f_anz-1]) let(x = -(f_anz-1)*f_teil/2 + i*f_teil, f_b = (i < f_n2) ? f_b2 : f_b) {
+    for(i=[0:f_anz-1]) let(x = -(f_anz-1)*f_teil/2 + i*f_teil, f_b = (i < f_n2) ? f_b2 : f_b, f_y2 = (i < f_n2 && f_y2b > 0) ? f_y2b : f_y2) {
       hull(){ translate([x-f_b/2, f_y1, zt-f_tief]) cube([f_b, f_y2-f_y1, 1]);
               translate([x-f_b/2, f_y1, zt-3]) cube([f_b, f_y2-f_y1, 0.1]); }
       hull(){ translate([x-f_b/2, f_y1, zt-3]) cube([f_b, f_y2-f_y1, 0.1]);
