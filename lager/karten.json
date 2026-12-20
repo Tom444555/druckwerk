@@ -318,6 +318,16 @@
    "modell": [
     "modelle/ms_bullshit.py"
    ]
+  },
+  "ligier": {
+   "bereich": "deko",
+   "stand": "gerechnet",
+   "herkunft": "",
+   "schlagworte": [
+    "Ligier",
+    "Auto",
+    "Anhänger"
+   ]
   }
  },
  "mikrohalter": {
@@ -340,5 +350,11 @@
    "modelle/loopsmiths_amp.scad"
   ],
   "bereich": "musik"
+ },
+ "ligier": {
+  "modell": [
+   "modelle/ligier_anhaenger.py",
+   "modelle/ligier_daten.json"
+  ]
  }
 }

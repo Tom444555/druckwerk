@@ -20,6 +20,7 @@ def zyl_y(x,z,r,y0=-1,y1=B+1,n=72): return mf.Manifold.cylinder(y1-y0,r,r,n).rot
 
 DATEN=json.load(open(Path(__file__).with_name("ligier_daten.json")))
 RAD=[tuple(r) for r in DATEN["rad"]]; RR=RAD[0][1]; RF=0.64*RR; H=24.45
+DET = False   # --details: Türfugen, Türgriffe, Ladeklappe, Linsen im Scheinwerfer (ab 0,25er-Düse, Striche ≥ 0,35 mm)
 def bauen():
     def rund(cs,r): return cs.offset(-r,mf.JoinType.Round).offset(r,mf.JoinType.Round)
     u=CS(DATEN["umriss"]).simplify(0.05)
@@ -58,6 +59,14 @@ def bauen():
     schwarz=k^(unten+glas+ring)
     schwarz=schwarz+(k^box(-2,1.4,6.6,18.4,5.8,9.4))           # Grill
     schwarz=schwarz+(k^(box(48.4,53,-3,3.6,11.5,17.0)+box(48.4,53,B-3.6,B+3,11.5,17.0)))  # Rückleuchten
+    if DET:   # Türfugen (schwarz, 0,35 breit, ~1 tief), Türgriff, Ladeklappe – an beiden Seiten
+        fug=mf.Manifold()
+        for xs in (15.6, 33.6):
+            fug=fug+box(xs,xs+0.35,-3,1.0+1.9,G-0.1,17.3)+box(xs,xs+0.35,B-1.0-1.9,B+3,G-0.1,17.3)
+        fug=fug+box(30.4,32.9,-3,2.6,14.3,14.95)+box(30.4,32.9,B-2.6,B+3,14.3,14.95)
+        for y,d in ((-3,1),(B+3,-1)):
+            fug=fug+zyl_y(37.6,13.0,0.85,min(y,y+d*5.2),max(y,y+d*5.2),48)
+        schwarz=schwarz+(k^fug)
     weiss=k^(box(-2,3.0,-3,5.6,10.4,11.9)+box(-2,3.0,B-5.6,B+3,10.4,11.9))   # Scheinwerfer, um die Ecke gezogen
     silber=mf.Manifold()
     for x,zr in RAD:
@@ -69,6 +78,9 @@ def bauen():
     silber=silber+box(x0,x1,-3,0.7,5.6,6.2)+box(x0,x1,B-0.7,B+3,5.6,6.2)      # Chromleiste am Schweller
     for y0,y1,yv in ((1.0,6.6,6.0),(B-6.6,B-1.0,B-6.6)):                     # Chromspangen vorn
         silber=silber+box(-2,1.0,y0,y1,4.2,4.8)+box(-2,1.0,yv,yv+0.6,4.2,8.6)
+    if DET:   # Linse im Scheinwerfer (grau)
+        for yl in (2.8, B-2.8):
+            silber=silber+mf.Manifold.cylinder(4,0.5,0.5,40).rotate([0,90,0]).translate([-2.5,yl,11.15])
     silber=(k^silber)+sp_
     weiss=weiss-silber; schwarz=schwarz-silber-weiss
     bord=k-schwarz-silber-weiss
@@ -79,7 +91,8 @@ def bauen():
 def tm(m):
     o=m.to_mesh(); return trimesh.Trimesh(o.vert_properties[:,:3],o.tri_verts)
 if __name__=="__main__":
-    a=argparse.ArgumentParser(); a.add_argument("--ziel",required=True); a.add_argument("--bild"); a=a.parse_args()
+    a=argparse.ArgumentParser(); a.add_argument("--ziel",required=True); a.add_argument("--bild"); a.add_argument("--details",type=int,default=0); a=a.parse_args()
+    DET=bool(a.details)
     Z=Path(a.ziel); Z.mkdir(parents=True,exist_ok=True); T=bauen()
     for n,m in T.items():
         t=tm(m); t.export(Z/f"ligier_{n}.stl"); print(n, round(t.volume,1),"mm³ dicht",t.is_watertight, np.round(t.bounds,1).tolist())
