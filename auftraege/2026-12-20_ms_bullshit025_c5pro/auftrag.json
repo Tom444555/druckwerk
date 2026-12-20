@@ -1,0 +1,97 @@
+{
+ "kopfwechsel": 42,
+ "koepfe_benutzt": [
+  1,
+  2,
+  3,
+  4
+ ],
+ "name": "ms_bullshit025",
+ "drucker": "c5pro",
+ "drucker_name": "Flashforge Creator 5 Pro",
+ "datum": "2026-12-20",
+ "ordner": "2026-12-20_ms_bullshit025_c5pro",
+ "gcode": "MS_Bullshit_025.gcode",
+ "zeit": "55m 29s",
+ "gramm": "0.51, 0.64, 1.81, 0.36",
+ "meter": "0.17 m, 0.21 m, 0.61 m, 0.12 m",
+ "duese": "220,220,220,215",
+ "bett": "55,55,55,55",
+ "schicht": "0.08",
+ "stufe": "Standard",
+ "infill": 15,
+ "duese_mm": "0.25",
+ "waende": null,
+ "stuetzen": "aus",
+ "brim": "auto",
+ "gemischt": false,
+ "zusammen": true,
+ "detail": true,
+ "slots": [
+  {
+   "slot": 1,
+   "material": "PLA",
+   "farbe": "grau"
+  },
+  {
+   "slot": 2,
+   "material": "PLA",
+   "farbe": "weiss"
+  },
+  {
+   "slot": 3,
+   "material": "PLA",
+   "farbe": "schwarz"
+  },
+  {
+   "slot": 4,
+   "material": "PLA",
+   "farbe": "bordeaux"
+  }
+ ],
+ "teile": [
+  {
+   "datei": "ms_schwarz.stl",
+   "slot": 3
+  },
+  {
+   "datei": "ms_weiss.stl",
+   "slot": 2
+  },
+  {
+   "datei": "ms_grau.stl",
+   "slot": 1
+  },
+  {
+   "datei": "ms_bordeaux.stl",
+   "slot": 4
+  }
+ ],
+ "quelle": "",
+ "teile_app": [
+  {
+   "datei": "ms_schwarz.app.stl",
+   "slot": 3
+  },
+  {
+   "datei": "ms_weiss.stl",
+   "slot": 2
+  },
+  {
+   "datei": "ms_grau.stl",
+   "slot": 1
+  },
+  {
+   "datei": "ms_bordeaux.stl",
+   "slot": 4
+  }
+ ],
+ "vorschau": "vorschau.png",
+ "bild_im_gcode": true,
+ "projekt": "MS_Bullshit_025.3mf",
+ "gruppe": "ms_bullshit",
+ "gruppe_titel": "MS Bullshit",
+ "nr": 2,
+ "titel": "MS Bullshit, klare Schrift (0,25er-Düse)",
+ "datei": "MS_Bullshit_025"
+}

@@ -29,7 +29,8 @@ def text(wort, hoehe, sperr):
 def ext(poly, h, z0=0):
     ps = list(poly.geoms) if isinstance(poly, MultiPolygon) else [poly]
     cs = mf.CrossSection([np.array(p.exterior.coords[:-1])[::1 if p.exterior.is_ccw else -1] for p in ps] +
-                         [np.array(i.coords[:-1])[::-1 if i.is_ccw else 1] for p in ps for i in p.interiors], mf.FillRule.Positive)
+                         [np.array(i.coords[:-1])[::-1 if i.is_ccw else 1] for p in ps for i in p.interiors]) if not hasattr(mf, 'FillRule') else mf.CrossSection([np.array(p.exterior.coords[:-1])[::1 if p.exterior.is_ccw else -1] for p in ps] +
+                         [np.array(i.coords[:-1])[::-1 if i.is_ccw else 1] for p in ps for i in p.interiors], mf.FillRule.Positive)   # manifold3d 4.x: Positive ist Standard
     return mf.Manifold.extrude(cs, h).translate((0, 0, z0))
 
 OESE_A, OESE_I, OESE_H = 10.0, 5.0, 3.6

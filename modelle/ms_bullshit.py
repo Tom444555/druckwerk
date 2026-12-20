@@ -3,7 +3,13 @@
 # Wasserlinie bordeaux, Aufbauten weiß, Schornsteine grau mit schwarzem Kopf, Schrift als Marmor-Buchstaben.
 import sys, numpy as np, trimesh, manifold3d as mf
 sys.path.insert(0, __import__('os').path.join(__import__('os').path.dirname(__file__), 'namensanhaenger'))
+import bau
 from bau import text, ext, rund, adern
+import os as _os
+from matplotlib.font_manager import FontProperties as _FP
+# Schrift wählbar (20.12.2026: Knewave mit 0,25 Verdickung lief zu – „M“ las sich wie „H“): MS_FONT=<ttf>, MS_DICK=<mm Verdickung>, MS_H=<Höhe>
+if _os.environ.get("MS_FONT"): bau.FP = _FP(fname=_os.environ["MS_FONT"])
+DICK = float(_os.environ.get("MS_DICK", "0.25")); H_SCHRIFT = float(_os.environ.get("MS_H", "6.0"))
 from shapely.geometry import Polygon, Point, box, LineString
 from shapely.ops import unary_union
 from shapely.affinity import translate, rotate
@@ -48,11 +54,11 @@ hals = unary_union([schiff, oese]).buffer(1.5, join_style=1).buffer(-1.5, join_s
 umriss = unary_union([schiff, oese, hals]).difference(loch)
 print("unter dem Loch", round(cy - OESE_I / 2 - 15.8 * S, 1), "mm Rumpf")
 
-ms = text("MS", 6.0, 0.2); bs = text("Bullshit", 6.0, 0.2)
+ms = text("MS", H_SCHRIFT, 0.35); bs = text("Bullshit", H_SCHRIFT, 0.35)
 breite = unary_union(ms).bounds[2] + 2.4 + unary_union(bs).bounds[2]
 x0 = 50 * S - breite / 2 + 1.2; y0 = 2.9
 gs = [translate(g, x0, y0) for g in ms] + [translate(g, x0 + unary_union(ms).bounds[2] + 2.4, y0) for g in bs]
-gs = [g.buffer(0.25, join_style=1) for g in gs]
+gs = [g.buffer(DICK, join_style=1) for g in gs] if DICK > 0 else gs
 xc = (unary_union(gs).bounds[0] + unary_union(gs).bounds[2]) / 2
 from shapely.affinity import scale
 gs_u = [scale(g, -1, 1, origin=(xc, 0)) for g in gs]          # Unterseite: von unten lesbar

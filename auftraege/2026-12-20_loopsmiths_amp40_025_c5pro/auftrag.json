@@ -1,0 +1,97 @@
+{
+ "kopfwechsel": 916,
+ "koepfe_benutzt": [
+  1,
+  2,
+  3,
+  4
+ ],
+ "name": "loopsmiths_amp40_025",
+ "drucker": "c5pro",
+ "drucker_name": "Flashforge Creator 5 Pro",
+ "datum": "2026-12-20",
+ "ordner": "2026-12-20_loopsmiths_amp40_025_c5pro",
+ "gcode": "Loopsmiths_Verstaerker_40hoch_025.gcode",
+ "zeit": "11h 14m 16s",
+ "gramm": "12.01, 7.66, 20.52, 2.56",
+ "meter": "4.03 m, 2.57 m, 6.88 m, 0.86 m",
+ "duese": "220,220,220,215",
+ "bett": "55,55,55,55",
+ "schicht": "0.08",
+ "stufe": "Standard",
+ "infill": 5,
+ "duese_mm": "0.25",
+ "waende": 2,
+ "stuetzen": "aus",
+ "brim": "auto",
+ "gemischt": false,
+ "zusammen": true,
+ "detail": true,
+ "slots": [
+  {
+   "slot": 1,
+   "material": "PLA",
+   "farbe": "grau"
+  },
+  {
+   "slot": 2,
+   "material": "PLA",
+   "farbe": "weiss"
+  },
+  {
+   "slot": 3,
+   "material": "PLA",
+   "farbe": "schwarz"
+  },
+  {
+   "slot": 4,
+   "material": "PLA",
+   "farbe": "bordeaux"
+  }
+ ],
+ "teile": [
+  {
+   "datei": "plek_schwarz.stl",
+   "slot": 3
+  },
+  {
+   "datei": "plek_rot.stl",
+   "slot": 4
+  },
+  {
+   "datei": "plek_weiss.stl",
+   "slot": 2
+  },
+  {
+   "datei": "plek_gold.stl",
+   "slot": 1
+  }
+ ],
+ "quelle": "",
+ "teile_app": [
+  {
+   "datei": "plek_schwarz.app.stl",
+   "slot": 3
+  },
+  {
+   "datei": "plek_rot.stl",
+   "slot": 4
+  },
+  {
+   "datei": "plek_weiss.app.stl",
+   "slot": 2
+  },
+  {
+   "datei": "plek_gold.stl",
+   "slot": 1
+  }
+ ],
+ "vorschau": "vorschau.png",
+ "bild_im_gcode": true,
+ "projekt": "Loopsmiths_Verstaerker_40hoch_025.3mf",
+ "gruppe": "loopsmiths_amp",
+ "gruppe_titel": "Loopsmiths-Verstärker",
+ "nr": 5,
+ "titel": "Verstärker 40 mm hoch, 6 Fächer (0,25er-Düse)",
+ "datei": "Loopsmiths_Verstaerker_40hoch_025"
+}
