@@ -1,5 +1,5 @@
 {
- "kopfwechsel": 335,
+ "kopfwechsel": 343,
  "koepfe_benutzt": [
   1,
   2,
@@ -12,9 +12,9 @@
  "datum": "2026-12-20",
  "ordner": "2026-12-20_ligier_js50_025_c5pro",
  "gcode": "Ligier_JS50_025.gcode",
- "zeit": "4h 5m 39s",
- "gramm": "3.55, 0.53, 8.71, 6.28",
- "meter": "1.19 m, 0.18 m, 2.92 m, 2.10 m",
+ "zeit": "4h 29m 19s",
+ "gramm": "3.17, 0.36, 9.21, 7.00",
+ "meter": "1.06 m, 0.12 m, 3.09 m, 2.35 m",
  "duese": "220,220,220,215",
  "bett": "55,55,55,55",
  "schicht": "0.08",
@@ -51,7 +51,7 @@
  ],
  "teile": [
   {
-   "datei": "ligier_silber.stl",
+   "datei": "ligier_grau.stl",
    "slot": 1
   },
   {
@@ -70,7 +70,7 @@
  "quelle": "",
  "teile_app": [
   {
-   "datei": "ligier_silber.stl",
+   "datei": "ligier_grau.stl",
    "slot": 1
   },
   {
