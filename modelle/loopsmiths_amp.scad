@@ -260,7 +260,7 @@ module f_naht(){ if (f_naht > 0) intersection(){
     stichlinie2([x-ox+0.6, oy1, z], [x+ox-0.6, oy1, z], fn_p, fn_l, fn_d);
     stichlinie2([x-ox+0.6, oy0, z], [x+ox-0.6, oy0, z], fn_p, fn_l, fn_d);
   }
-  translate([-B, pf_y2 + 0.5, z0 - 1]) cube([2*B, T, H + 10]);
+  translate([-B, pf_y2 + 0.3, z0 - 1]) cube([2*B, T, H + 10]);
 } }
 module naehte(){
   // vorne über dem Logo-Band
