@@ -16,7 +16,7 @@ zt = z0 + H;                    // Oberkante Korpus
 // Front (Y = 0 ist die Vorderseite)
 gr_x = 36;  gr_z1 = z0 + 5;  gr_z2 = z0 + 28.5; // Lautsprecher-Fenster
 gr_tief = 4.6;                                   // Tasche für die Bespannung (sitzt ca. 1,8 mm tief)
-bd_z1 = z0 + 31;  bd_z2 = z0 + 41.5;            // Logo-Band
+bd_z1 = z0 + 31;  bd_z2 = z0 + 41.5;  st_dz = 1.5;           // Logo-Band
 // Bedienfeld oben
 pf_y1 = 6.4;  pf_y2 = 21.4;  pf_x = 37;  pf_d = 1.6;
 kn_y = 12.3;
@@ -132,17 +132,11 @@ module band(){
 // die Buchstaben-Unterkanten frei und wurden zu Fadengewirr (Toms Druck 20.12.2026, 40-mm-Fassung).
 logo_v = 0.53;  logo_t = 1.2;
 schild_klein = true;  schild_neu = 0;   // schild_neu = 1: kräftigere Schrift, kurze zweite Zeile (0,25er-Düse)   // kleine Zeile auf dem Typenschild – unter ~70 mm Höhe mit 0,4er-Düse nicht druckbar (-D schild_klein=false)
-module logo(){
-  translate([0, logo_v + logo_t, (bd_z1+bd_z2)/2 - 2.0]) rotate([90,0,0]) linear_extrude(logo_t)
-    text("Loopsmiths", size=6.6, font="Pacifico", halign="center", valign="baseline");
-  // Unterstrich-Schwung (etwas kräftiger, damit er bei 40 mm Höhe noch ≥ 0,6 mm breit ist)
-  translate([0, logo_v + logo_t, bd_z1+1.7]) rotate([90,0,0]) linear_extrude(logo_t)
-    hull(){ translate([-21,0]) circle(0.45,$fn=12); translate([21,0.25]) circle(0.6,$fn=12); }
-}
+module logo(){ translate([0, logo_v + logo_t, 0]) rotate([90,0,0]) linear_extrude(logo_t) logo_2d(); }
 
-logo_rd = 0;   // > 0: schwarzer Rand dieser Breite um Schriftzug und Schwung (bündig im Band)
-module logo_2d(){ translate([0, (bd_z1+bd_z2)/2 - 2.0]) text("Loopsmiths", size=6.6, font="Pacifico", halign="center", valign="baseline");
-                  translate([0, bd_z1+1.7]) hull(){ translate([-21,0]) circle(0.45,$fn=12); translate([21,0.25]) circle(0.6,$fn=12); } }
+logo_rd = 0;  logo_s = 6.6;  logo_dz = 0;   // Schriftgröße / Höhenversatz – mit Rand muss alles im Band bleiben   // > 0: schwarzer Rand dieser Breite um Schriftzug und Schwung (bündig im Band)
+module logo_2d(){ translate([0, (bd_z1+bd_z2)/2 - 2.0*logo_s/6.6 + logo_dz]) text("Loopsmiths", size=logo_s, font="Pacifico", halign="center", valign="baseline");
+                  translate([0, bd_z1+1.7+logo_dz+(6.6-logo_s)*0.25]) hull(){ translate([-21*logo_s/6.6,0]) circle(0.45,$fn=12); translate([21*logo_s/6.6,0.25]) circle(0.6,$fn=12); } }
 module logo_rand(){ if (logo_rd > 0) translate([0, logo_v + logo_t, 0]) rotate([90,0,0]) linear_extrude(logo_t)
                       difference(){ offset(r=logo_rd) logo_2d(); offset(delta=0.01) logo_2d(); } }
 
@@ -251,7 +245,7 @@ module stichlinie(a, b){   // a, b: Punkte auf der Oberfläche
 }
 module naehte(){
   // vorne über dem Logo-Band
-  stichlinie([-gr_x, -0.02, bd_z2+1.5], [gr_x, -0.02, bd_z2+1.5]);
+  stichlinie([-gr_x, -0.02, bd_z2+st_dz], [gr_x, -0.02, bd_z2+st_dz]);
   // oben: zwischen Bedienfeld und Fächern, seitlich an der Oberseite
   stichlinie([-(B/2-9), (pf_y2+f_y1)/2, zt+0.02], [B/2-9, (pf_y2+f_y1)/2, zt+0.02]);
   for(sx=[-1,1]) stichlinie([sx*(B/2-5.4), paspel_y+2, zt+0.02], [sx*(B/2-5.4), T-6, zt+0.02]);

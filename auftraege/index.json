@@ -97,7 +97,7 @@
   "datei": "MS_Bullshit_025"
  },
  {
-  "kopfwechsel": 994,
+  "kopfwechsel": 1008,
   "koepfe_benutzt": [
    1,
    2,
@@ -110,9 +110,9 @@
   "datum": "2026-12-20",
   "ordner": "2026-12-20_loopsmiths_amp40_025_c5pro",
   "gcode": "Loopsmiths_Verstaerker_40hoch_025.gcode",
-  "zeit": "12h 0m 37s",
-  "gramm": "12.97, 8.89, 20.42, 2.46",
-  "meter": "4.35 m, 2.98 m, 6.85 m, 0.83 m",
+  "zeit": "12h 4m 24s",
+  "gramm": "12.96, 9.04, 20.42, 2.82",
+  "meter": "4.34 m, 3.03 m, 6.85 m, 0.94 m",
   "duese": "220,220,220,215",
   "bett": "55,55,55,55",
   "schicht": "0.08",
