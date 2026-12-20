@@ -117,6 +117,7 @@ module band(){
 // Schrift BÜNDIG im Band (Vorderseite y=0.55, 1,2 tief eingelegt): stand früher 1,1 erhaben vor – stehend gedruckt hingen
 // die Buchstaben-Unterkanten frei und wurden zu Fadengewirr (Toms Druck 20.12.2026, 40-mm-Fassung).
 logo_v = 0.53;  logo_t = 1.2;
+schild_klein = true;   // kleine Zeile auf dem Typenschild – unter ~70 mm Höhe mit 0,4er-Düse nicht druckbar (-D schild_klein=false)
 module logo(){
   translate([0, logo_v + logo_t, (bd_z1+bd_z2)/2 - 2.0]) rotate([90,0,0]) linear_extrude(logo_t)
     text("Loopsmiths", size=6.6, font="Pacifico", halign="center", valign="baseline");
@@ -200,9 +201,10 @@ module seitengriff_kappen(){
 // ---------- Rückseite: Typenschild (rot) + Schrift/Schrauben (weiß) ----------
 module typenschild(){ translate([0,T-0.6,sch_z]) rotate([-90,0,0]) rundplatte(46, 10, 1.4, 1.5); }
 module typenschild_text(){
-  translate([0,T+0.75,sch_z+1.8]) rotate([90,0,180]) linear_extrude(0.7)
+  // Schrift BÜNDIG im Schild (Schildrücken y=T+0.8, 1,0 tief) – erhaben wurde sie stehend gedruckt zum Klumpen (Toms Druck 20.12.2026)
+  translate([0,T+0.82-1.0,sch_z+1.8]) rotate([90,0,180]) linear_extrude(1.0)
     text("LOOPSMITHS", size=3.2, font="Oswald", halign="center", valign="center", spacing=1.25);
-  translate([0,T+0.75,sch_z-2.6]) rotate([90,0,180]) linear_extrude(0.7)
+  if (schild_klein) translate([0,T+0.82-1.0,sch_z-2.6]) rotate([90,0,180]) linear_extrude(1.0)
     text("PICK AMP 8  ·  HANDMADE  ·  No. 001", size=1.6, font="Oswald", halign="center", valign="center");
   for(x=[-20.5,20.5]) translate([x, T+0.7, sch_z]) rotate([-90,0,0]) schraube(1.8);
   for(x=[-(B/2-7),B/2-7], z=[z0+6.5, zt-6.5]) translate([x, T-0.1, z]) rotate([-90,0,0]) schraube(2.0);
