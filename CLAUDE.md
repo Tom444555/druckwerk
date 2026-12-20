@@ -542,6 +542,11 @@ So kam `modelle/gitarre_rundum.py` zustande; für ähnliche Vorhaben (Instrument
 - **Nicht übernommen:** 0,08-Stufe für 0,4-Düse aus Flash Studio (fehlt in Orca 2.5; weiter Profil 0.12 + `--extra layer_height=0.08`), gemischte Düsen in Flash Studio laut einem Tester nicht unterstützt → `--duesen` bleibt Versuch.
 - **Neu rechnen:** `python3 werkzeug/neu_rechnen.py <ordner…> [--detail-025]` rechnet Aufträge mit allen alten Einstellungen (über `--wie`) und den neuen Herstellerwerten neu; Ordner/Dateinamen/Projekt bleiben. Aufträge ohne Projekt-3MF (zu groß, `gross.py`) gehen so nicht.
 
+## Schrift an senkrechten Flächen (Lehre Loopsmiths-Verstärker 40 mm, Toms Druck 20.12.2026)
+- **Erhabene Schrift auf einer stehend gedruckten Fläche wird Fadengewirr:** jede Buchstaben-Unterkante ist ein 90°-Überhang ohne Stütze (Schriftzug stand 1,1 mm vor dem Band, weiß zerfranst, Fäden über die ganze Front).
+  Schrift an senkrechten Flächen immer **bündig einlegen** (0,02 vor, ≥ 1 mm tief, Farbe dahinter abziehen) oder höchstens mit 45°-Unterseite erhaben. Liegt die Schrift oben, darf sie erhaben sein.
+- Vor dem Slicen jeder Front mit Schrift: vorstehende Teile an senkrechten Flächen suchen (Bild von der Seite/Schnitt) – bei kleinen Teilen auch Zierlinien, Unterstriche, Schrauben.
+
 ## Faustregeln Einstellungen
 - Deko/Figur: 0.16–0.20, Infill 10–15 %, Baumstützen bei Überhängen.
 - Funktionsteil/Halter: 0.20, Infill 25–40 %, `--waende 4`.
