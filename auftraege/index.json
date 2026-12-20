@@ -194,7 +194,7 @@
   "datei": "Loopsmiths_Verstaerker_40hoch_025"
  },
  {
-  "kopfwechsel": 393,
+  "kopfwechsel": 497,
   "koepfe_benutzt": [
    1,
    2,
@@ -207,9 +207,9 @@
   "datum": "2026-12-20",
   "ordner": "2026-12-20_ligier_js50_025_c5pro",
   "gcode": "Ligier_JS50_025.gcode",
-  "zeit": "4h 55m 58s",
-  "gramm": "3.27, 1.74, 9.27, 6.99",
-  "meter": "1.10 m, 0.58 m, 3.11 m, 2.34 m",
+  "zeit": "6h 46m 37s",
+  "gramm": "4.58, 2.33, 13.10, 10.14",
+  "meter": "1.53 m, 0.78 m, 4.39 m, 3.40 m",
   "duese": "220,220,220,215",
   "bett": "55,55,55,55",
   "schicht": "0.08",
