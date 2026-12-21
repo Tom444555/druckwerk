@@ -643,3 +643,4 @@ Danach: Rastung (Sockel 3 h 29 min/174 g, Teller 6 h 3 min/168 + 7 g neu), 7 Hal
 - 21.12. MS Bullshit 12 Stück auf einer Platte (3×4, Abstand 6 mm, Einstellungen --wie vom 0,25er-Auftrag): 7 h 43, 24,8 g. Nur gerechnet.
 - 21.12. Verstärker 40: Typenschild hinten jetzt bündig (schild_bd=1, Schrauben bündig abgeschnitten) – Toms Druck: vorstehende Schild-Unterkante = rotes Fadengewirr. 12 h 13, 45 g. Nur gerechnet.
 - 21.12. MS Bullshit 12er: Tom-Druck – mehrere Anhänger lösten sich (kein Rand, auto_brim gab 0; erste Schicht 4 Farben bei 0,25/0,10). Neu gerechnet mit --brim an (outer_only, 2,5 mm) + erste Schicht 20/25 mm/s: 8 h 09, 25,5 g. Regel: viele kleine Teile je Platte immer mit Rand.
+- 21.12. abends: druck.py --bett-start <°C> (nur erste Schicht) und --start-plus <°C> (Düse erste Schicht wärmer). MS Bullshit 12er damit neu: Bett 60→55, Düse 225/220 in Schicht 1. Zeit/Gramm gleich. Nur gerechnet.

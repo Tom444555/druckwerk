@@ -256,6 +256,8 @@ def main():
     ap.add_argument("--stuetz-koerper", action="store_true", help="mit --stuetz-kopf: auch der Stützkörper aus diesem Kopf (lösliches PVA/BVOH, HIPS)")
     ap.add_argument("--temp", action="append", default=[],
                     help="Düsentemperatur je Kopf von Hand: kopf=°C (mehrfach), z. B. --temp 2=205 für ein Filament, das beim Profilwert Fäden zieht oder schmiert")
+    ap.add_argument("--bett-start", type=int, default=None, help="Betttemperatur nur für die erste Schicht (z. B. 60 für bessere Haftung kleiner Teile)")
+    ap.add_argument("--start-plus", type=int, default=0, help="Düse in der ersten Schicht um so viel °C wärmer als sonst (z. B. 5)")
     ap.add_argument("--bett", type=int, default=None, help="Betttemperatur für ALLE Filamente erzwingen (z. B. 65 bei PLA + PETG gemischt)")
     ap.add_argument("--wie", default=None, help="Auftragsordner: ALLE Slicer-Einstellungen aus dessen Projekt-3MF übernehmen (nur Material/Kopf/Farbe neu) – für „An meine Köpfe anpassen“")
     ap.add_argument("--extra", action="append", default=[], help="Slicer-Einstellung überschreiben: schluessel=wert (mehrfach)")
@@ -549,6 +551,14 @@ def main():
             for k in ("hot_plate_temp", "hot_plate_temp_initial_layer", "textured_plate_temp", "textured_plate_temp_initial_layer",
                       "cool_plate_temp", "cool_plate_temp_initial_layer", "eng_plate_temp", "eng_plate_temp_initial_layer"):
                 f[k] = [str(a.bett)]
+        if a.bett_start:                  # nur erste Schicht wärmer (Haftung)
+            for k in ("hot_plate_temp_initial_layer", "textured_plate_temp_initial_layer", "cool_plate_temp_initial_layer", "eng_plate_temp_initial_layer"):
+                f[k] = [str(a.bett_start)]
+            if f"Bett erste Schicht {a.bett_start}" not in " ".join(hinweise):
+                hinweise.append(f"Bett erste Schicht {a.bett_start} °C (--bett-start), danach Profilwert.")
+        if a.start_plus:                  # Düse erste Schicht wärmer
+            f["nozzle_temperature_initial_layer"] = [str(int(float(f["nozzle_temperature"][0])) + a.start_plus)]
+            hinweise.append(f"Kopf {s}: erste Schicht {f['nozzle_temperature_initial_layer'][0]} °C (+{a.start_plus}).")
         p = tmp / f"filament{s}.json"
         p.write_text(json.dumps(f), encoding="utf-8")
         fil_pfade.append(str(p))
