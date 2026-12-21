@@ -549,6 +549,7 @@ So kam `modelle/gitarre_rundum.py` zustande; für ähnliche Vorhaben (Instrument
 - Vor dem Slicen jeder Front mit Schrift: vorstehende Teile an senkrechten Flächen suchen (Bild von der Seite/Schnitt) – bei kleinen Teilen auch Zierlinien, Unterstriche, Schrauben.
 
 ## Faustregeln Einstellungen
+- **Viele kleine flache Teile auf einer Platte (Anhänger): immer Rand** `--brim an --extra brim_type=outer_only --extra brim_width=2.5` + erste Schicht 20 mm/s – `auto_brim` setzt bei 0,25er-Düse keinen, und am 21.12.2026 lösten sich mehrere MS-Bullshit-Anhänger (Abstand ≥ 6 mm, damit Ränder nicht verschmelzen).
 - Deko/Figur: 0.16–0.20, Infill 10–15 %, Baumstützen bei Überhängen.
 - Funktionsteil/Halter: 0.20, Infill 25–40 %, `--waende 4`.
 - Hitze/Draußen/Auto: ASA auf `c5pro`. ABS/ASA auf `kobrax` nur kleine Teile (offen → Verzug).

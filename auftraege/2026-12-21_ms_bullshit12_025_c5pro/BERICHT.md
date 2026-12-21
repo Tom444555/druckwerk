@@ -2,8 +2,8 @@
 
 **Drucker:** Flashforge Creator 5 Pro  
 **Datei für USB:** `MS_Bullshit_12x_025.gcode`  
-**Druckzeit (geschätzt):** 7h 43m 1s  
-**Filament:** 1.79, 3.48, 17.48, 2.02 g (0.60 m, 1.17 m, 5.86 m, 0.68 m)  
+**Druckzeit (geschätzt):** 8h 8m 46s  
+**Filament:** 1.79, 3.48, 17.48, 2.70 g (0.60 m, 1.17 m, 5.86 m, 0.90 m)  
 
 
 ## Spulen / Köpfe einlegen
@@ -27,7 +27,7 @@
 - Kopf 4: Hersteller-Filamentprofil für 0,25-mm-Düse (220 °C, höchstens 2.8 mm³/s).
 - Kopf 4: Düsentemperatur von Hand auf 215 °C gesetzt (--temp).
 - Stützen: aus
-- Brim: auto
+- Brim: an
 - Düsentemperatur: 220,220,220,215 °C, Bett: 55,55,55,55 °C
 
 ## Teile
