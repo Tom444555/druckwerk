@@ -215,17 +215,24 @@ module seitengriff_kappen(){
 }
 
 // ---------- Rückseite: Typenschild (rot) + Schrift/Schrauben (weiß) ----------
-module typenschild(){ translate([0,T-0.6,sch_z]) rotate([-90,0,0]) rundplatte(46, 10, 1.4, 1.5); }
+schild_bd = 0;   // 1: Typenschild bündig in der Rückwand (stehend gedruckt hing die Unterkante als Fadengewirr, Toms Druck 21.12.2026)
+sb_dy = schild_bd ? -0.78 : 0;
+module typenschild(){ translate([0,T-0.6+sb_dy,sch_z]) rotate([-90,0,0]) rundplatte(46, 10, 1.4, 1.5); }
 module typenschild_text(){
   // Schrift BÜNDIG im Schild (Schildrücken y=T+0.8, 1,0 tief) – erhaben wurde sie stehend gedruckt zum Klumpen (Toms Druck 20.12.2026)
-  translate([0,T+0.82-1.0,sch_z+1.8]) rotate([90,0,180]) linear_extrude(1.0)
+  translate([0,T+0.82-1.0+sb_dy,sch_z+1.8]) rotate([90,0,180]) linear_extrude(1.0)
     offset(delta = schild_neu ? 0.1 : 0) text("LOOPSMITHS", size=3.2, font="Oswald", halign="center", valign="center", spacing=1.25);
-  if (schild_klein && schild_neu) translate([0,T+0.82-1.0,sch_z-2.5]) rotate([90,0,180]) linear_extrude(1.0)
+  if (schild_klein && schild_neu) translate([0,T+0.82-1.0+sb_dy,sch_z-2.5]) rotate([90,0,180]) linear_extrude(1.0)
     offset(delta=0.15) text("PICK AMP  ·  HANDMADE", size=2.3, font="Oswald", halign="center", valign="center", spacing=1.1);
   else if (schild_klein) translate([0,T+0.82-1.0,sch_z-2.6]) rotate([90,0,180]) linear_extrude(1.0)
     text("PICK AMP 8  ·  HANDMADE  ·  No. 001", size=1.6, font="Oswald", halign="center", valign="center");
-  for(x=[-20.5,20.5]) translate([x, T+0.7, sch_z]) rotate([-90,0,0]) schraube(1.8);
-  for(x=[-(B/2-7),B/2-7], z=[z0+6.5, zt-6.5]) translate([x, T-0.1, z]) rotate([-90,0,0]) schraube(2.0);
+  intersection(){
+    union(){
+      for(x=[-20.5,20.5]) translate([x, T+0.7+sb_dy, sch_z]) rotate([-90,0,0]) schraube(1.8);
+      for(x=[-(B/2-7),B/2-7], z=[z0+6.5, zt-6.5]) translate([x, T-0.1+(schild_bd ? -0.5 : 0), z]) rotate([-90,0,0]) schraube(2.0);
+    }
+    translate([-B, -T, z0-5]) cube([2*B, (schild_bd ? 2*T+0.02 : 3*T), H+20]);
+  }
 }
 
 // ---------- Paspel (weiß): Ziernaht rundum hinter der Frontkante ----------

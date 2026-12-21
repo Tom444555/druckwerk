@@ -545,6 +545,7 @@ So kam `modelle/gitarre_rundum.py` zustande; für ähnliche Vorhaben (Instrument
 ## Schrift an senkrechten Flächen (Lehre Loopsmiths-Verstärker 40 mm, Toms Druck 20.12.2026)
 - **Erhabene Schrift auf einer stehend gedruckten Fläche wird Fadengewirr:** jede Buchstaben-Unterkante ist ein 90°-Überhang ohne Stütze (Schriftzug stand 1,1 mm vor dem Band, weiß zerfranst, Fäden über die ganze Front).
   Schrift an senkrechten Flächen immer **bündig einlegen** (0,02 vor, ≥ 1 mm tief, Farbe dahinter abziehen) oder höchstens mit 45°-Unterseite erhaben. Liegt die Schrift oben, darf sie erhaben sein.
+- **Gilt auch für Schilder und Platten** (Typenschild hinten am Verstärker, 0,58 mm vorstehend → Unterkante als rotes Fadengewirr, Toms Druck 21.12.2026): an senkrechten Flächen alles bündig einlegen (`schild_bd=1`).
 - Vor dem Slicen jeder Front mit Schrift: vorstehende Teile an senkrechten Flächen suchen (Bild von der Seite/Schnitt) – bei kleinen Teilen auch Zierlinien, Unterstriche, Schrauben.
 
 ## Faustregeln Einstellungen
