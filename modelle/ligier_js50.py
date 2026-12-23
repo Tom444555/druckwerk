@@ -4,14 +4,9 @@ Neuaufbau 23.12.2026: Karosserie als Abstandsfeld (glatte Rundungen), Fugen/Sick
 Farben als 1-mm-Einlagen, die der Oberfläche folgen.
   python3 modelle/ligier_js50.py --ziel /tmp/x [--name LILLY] [--oese 0] [--h 0.1]
 Koordinaten: x 0 (vorn) … 60 (hinten), y Mitte 0, z 0 = Straße. 1 mm = 50 mm am Auto (3000 x 1500 x 1467)."""
-import argparse, os, time
-import numpy as np, cv2, manifold3d as mf, trimesh
-from shapely.geometry import Polygon, LineString, Point, box as sbox
-from shapely.geometry.polygon import orient
-from shapely import affinity
-from shapely.ops import unary_union
-from scipy.interpolate import splprep, splev
-from skimage.measure import marching_cubes
+import argparse, os, sys, time
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'werkzeug'))
+from form import *
 
 RV, RH, RR, RZ = 10.07, 51.2, 5.95, 5.7          # Radmitten x vorn/hinten, Radius, Höhe (0,25 abgeflacht)
 BO = 1.0                                          # Tiefe der Farbeinlagen
@@ -28,58 +23,7 @@ PLAN_K = [(12.0, 0), (12.0, 13.2), (20, 13.45), (30, 13.5), (42, 13.3), (52, 12.
 FRONT_U = [(0, 2.0), (13.2, 2.0), (13.9, 4.0), (14.45, 7.0), (14.75, 10.5), (14.7, 14.0), (14.3, 17.0), (13.6, 19.4), (12.6, 21.3), (0, 23.0)]
 FRONT_K = [(0, 15), (13.5, 15), (13.3, 19.0), (12.75, 21.5), (11.75, 24.5), (10.75, 27.0), (9.8, 28.3), (8.0, 29.0), (4.0, 29.3), (0, 29.35)]
 
-def glatt(p, s=0.02, n=600, zu=False):
-    p = np.array(p, float); t, _ = splprep(p.T, s=s, k=3, per=zu); return np.array(splev(np.linspace(0, 1, n), t)).T
-def linie(p, n=120, s=0.0):
-    p = np.array(p, float)
-    if len(p) < 3: return p
-    t, _ = splprep(p.T, s=s, k=min(3, len(p) - 1)); return np.array(splev(np.linspace(0, 1, n), t)).T
-def rund(p, r):                                    # Polygon mit gerundeten Ecken
-    q = Polygon(p).buffer(0); return q.buffer(-r).buffer(2 * r).buffer(-r)
-def spiegel(g): return affinity.scale(g, -1, 1, origin=(0, 0))
-
-class Karte:                                       # 2D-Abstandsfeld, abtastbar
-    A = 0.025
-    def __init__(s, poly, lo, hi):
-        s.lo = np.array(lo, float); n = np.ceil((np.array(hi) - s.lo) / s.A).astype(int) + 1
-        m = np.zeros((n[1], n[0]), np.uint8)
-        cv2.fillPoly(m, [np.round((np.asarray(poly) - s.lo) / s.A * 16).astype(np.int32)], 255, shift=4)
-        d = (cv2.distanceTransform(255 - m, cv2.DIST_L2, cv2.DIST_MASK_PRECISE) - cv2.distanceTransform(m, cv2.DIST_L2, cv2.DIST_MASK_PRECISE)) * s.A
-        s.d = cv2.GaussianBlur(d, (0, 0), 3)
-    def __call__(s, u, v):
-        u, v = np.broadcast_arrays(u, v)
-        return cv2.remap(s.d, ((u - s.lo[0]) / s.A).astype(np.float32), ((v - s.lo[1]) / s.A).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
-
-def smax(a, b, r): h = np.maximum(r - np.abs(a - b), 0) / r; return np.maximum(a, b) + h * h * r * 0.25
-def smin(a, b, r): return -smax(-a, -b, r)
-def stufe(x, a, b): t = np.clip((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t)
-
-class Relief:                                      # Vertiefungskarte (mm, + = tiefer) auf dem Raster u,v
-    F = 6
-    def __init__(s, u0, v0, nu, nv, h): s.u0, s.v0, s.n, s.h = u0, v0, (nu, nv), h; s.b = np.zeros((nv, nu), np.float32)
-    def _px(s, g): return np.round(((np.asarray(g) - [s.u0, s.v0]) / s.h * s.F + (s.F - 1) / 2) * 16).astype(np.int32)
-    def _leer(s): return np.zeros((s.n[1] * s.F, s.n[0] * s.F), np.uint8)
-    def _zu(s, m, weich):
-        m = cv2.resize(m, s.n, interpolation=cv2.INTER_AREA).astype(np.float32) / 255
-        return cv2.GaussianBlur(m, (0, 0), weich / s.h) if weich else m
-    def fuge(s, p, tief=0.3, breit=0.32, weich=0.05):
-        m = s._leer(); g = LineString(p).buffer(breit / 2); cv2.fillPoly(m, [s._px(g.exterior.coords)], 255, shift=4)
-        s.b = np.maximum(s.b, tief * s._zu(m, weich)); return s
-    def flaeche(s, g, tief, weich=0.05):
-        m = s._leer()
-        for q in ([g] if g.geom_type == 'Polygon' else g.geoms):
-            if q.is_empty: continue
-            t = s._leer(); cv2.fillPoly(t, [s._px(q.exterior.coords)], 255, shift=4)
-            for i in q.interiors: cv2.fillPoly(t, [s._px(i.coords)], 0, shift=4)
-            m = np.maximum(m, t)
-        s.b = s.b + tief * s._zu(m, weich); return s
-
-def _setze(s, g, wert, weich=0.04):               # Höhe fest vorgeben (glattes Plateau statt Summe)
-    a = s.b; s.b = np.zeros_like(a); s.flaeche(g, 1.0, weich); m = s.b; s.b = a * (1 - m) + wert * m; return s
-Relief.setze = _setze
-
 # ------------------------------------------------------------------ Zeichnung der Details (2D)
-def kreis(x, z, r): return Point(x, z).buffer(r, 48)
 def radlauf(x, r0, r1, z0):                        # schwarze Verbreiterung
     return kreis(x, RZ, r1).difference(kreis(x, RZ, r0)).intersection(sbox(x - 20, z0, x + 20, 40))
 
@@ -178,27 +122,6 @@ def feld(h):
         D[i] = smin(u, c, 0.55)
     return x, y, z, D
 
-def netz(D, x, y, z, stufe_=0.0):                  # D(y>=0, z, x) → gespiegeltes, geschlossenes Netz
-    V = np.concatenate([D[:0:-1], D], 0)
-    h = x[1] - x[0]; v, f, _, _ = marching_cubes(V, stufe_, spacing=(h, h, h), allow_degenerate=False)
-    p = np.column_stack([v[:, 2] + x[0], v[:, 0] - y[-1], v[:, 1] + z[0]]).astype(np.float32)
-    m = mf.Manifold(mf.Mesh(p, f.astype(np.uint32)))
-    if m.volume() < 0 or m.is_empty(): m = mf.Manifold(mf.Mesh(p, f[:, ::-1].astype(np.uint32)))
-    print('  Netz', m.status(), m.num_tri()); return m
-
-# ------------------------------------------------------------------ Körper-Helfer
-def cs(g):
-    g = g.buffer(0); out = []
-    for q in ([g] if g.geom_type == 'Polygon' else g.geoms):
-        if q.area < 1e-4: continue
-        q = orient(q, 1.0); out += [np.array(q.exterior.coords[:-1])] + [np.array(i.coords[:-1]) for i in q.interiors]
-    return mf.CrossSection(out)
-def pr_x(g, x0, x1): return cs(g).extrude(x1 - x0).rotate([90, 0, 90]).translate([x0, 0, 0])          # (y,z) → entlang x
-def pr_y(g, y0, y1): return cs(g).extrude(y1 - y0).rotate([90, 0, 0]).translate([0, y1, 0])           # (x,z) → entlang y
-def quader(x0, x1, y0, y1, z0, z1): return mf.Manifold.cube([x1 - x0, y1 - y0, z1 - z0]).translate([x0, y0, z0])
-def spy(m): return m + m.mirror([0, 1, 0])
-def summe(l): return mf.Manifold.batch_boolean(l, mf.OpType.Add)
-
 def rad(xm):                                       # rechtes Rad (y > 0), Felge nach Toms Foto: 6 große Fenster mit Silberkante
     ya, yi = 14.45, 11.0
     pro = [(0, yi), (RR, yi), (RR, 13.55), (RR - 0.12, 13.95), (RR - 0.4, 14.28), (RR - 0.8, ya), (4.75, ya), (4.62, ya - 0.18), (4.5, ya - 0.18), (4.5, ya - 0.3), (0, ya - 0.3)]
@@ -220,16 +143,6 @@ def rad(xm):                                       # rechtes Rad (y > 0), Felge 
     grau = grau - pr_y(unary_union(fen), fl - 2, fl + 1)
     t = (t + grau + sattel) - boden; sch = lambda m: m.translate([xm, 0, RZ])
     return sch(t), sch(grau), sch(sattel - grau)
-
-def schrift(name, yc, zc, hoehe, bmax, von_vorn):
-    from matplotlib.textpath import TextPath
-    from matplotlib.font_manager import FontProperties
-    fp = '/usr/share/fonts/truetype/google-fonts/ofl/anton/Anton-Regular.ttf'
-    if not os.path.exists(fp): fp = '/usr/share/fonts/truetype/freefont/FreeSansBold.ttf'
-    t = Polygon()
-    for q in sorted([Polygon(q).buffer(0) for q in TextPath((0, 0), name, size=10, prop=FontProperties(fname=fp)).to_polygons() if len(q) > 2], key=lambda q: -q.area): t = t.symmetric_difference(q)
-    b = t.bounds; f = min(hoehe / (b[3] - b[1]), bmax / (b[2] - b[0])); t = affinity.scale(t, -f if von_vorn else f, f, origin=(0, 0)); b = t.bounds
-    return affinity.translate(t, yc - (b[0] + b[2]) / 2, zc - (b[1] + b[3]) / 2)
 
 # ------------------------------------------------------------------ Bau
 def bauen(h=0.1, oese=True, name=None):

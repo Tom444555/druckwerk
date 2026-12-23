@@ -4,6 +4,9 @@ Ziel: technische Teile sehen aus wie gekauft und passen beim ersten Druck. Werkz
 `werkzeug/pruefen.py` (Druckbarkeit), `werkzeug/ansichten.py` (Prüfbild), `werkzeug/cad.py` (bauen + STL/STEP).
 Vorzeige-Teile: `modelle/profi/gitarrenhalter.py`, `zahnradpaar.py`, `dose.py`. Quellen-Details: `wissen/recherche_modellqualitaet.md` Abschn. 5.
 
+> Einstieg für jedes Modell: `anleitung/modellbau.md`. Diese Datei = Zahlen und Helfer für technische Teile (build123d).
+> Mit 0,25-mm-Düse `pruefen.py … --duese 0.25` (feinere Grenzen).
+
 ## Regeln (Creator 5 Pro, Düse 0,4) – Konstanten in profi.py
 
 | Thema | Zahl | Konstante | Quelle |

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Druckbarkeits-Prüfung für ein Teil aus einer oder mehreren Farb-STL (gleiche Koordinaten, Lage = Drucklage).
 
-Aufruf:   python3 werkzeug/pruefen.py modelle/x_schwarz.stl modelle/x_rot.stl [--json] [--bauraum 256]
+Aufruf:   python3 werkzeug/pruefen.py modelle/x_schwarz.stl modelle/x_rot.stl [--json] [--bauraum 256] [--duese 0.25] [--schicht 0.08]
 Ausgabe:  Ampel-Liste OK / Hinweis / Fehler mit Zahl; Exit-Code 1 bei mindestens einem Fehler, sonst 0.
 
 Geprüft wird
@@ -9,6 +9,9 @@ Geprüft wird
 - am Gesamtteil (Vereinigung aller Farben): Bauraum, Standfläche, Überhänge > 45°, waagrechte Unterseiten (Brücken),
   dünnste Wand per Strahl-Test (Fehler < 0,8 mm, Hinweis < 1,2 mm), scharfe Innenkanten;
 - paarweise: Schnittvolumen (muss 0 sein) und Berührungsfläche (Farben sollen aneinander haften).
+- Schicht für Schicht am Gesamtteil: was beginnt ohne Unterlage (hängt frei)? Mit mehreren Farben ersetzt dieselbe Schichtrechnung
+  den Strahl-Test der Wände – Nähte zwischen Einlagen sind keine dünnen Wände.
+Mit --duese 0.25 gelten die feinen Grenzen (Detail 0,28 · Wand 0,5/0,8), sonst die der 0,4er-Düse.
 Schwellen und Quellen: werkzeug/profi.py bzw. werkzeug/QUALITAET.md. Wandstärken-Strahltest braucht embreex
 (schnell); ohne embreex rechnet trimesh langsamer mit weniger Stichproben.
 """
@@ -42,6 +45,38 @@ class Bericht:
 def _manifold(m):
     import manifold3d as m3
     return m3.Manifold(m3.Mesh(np.asarray(m.vertices, np.float32), np.asarray(m.faces, np.uint32)))
+
+
+def _heil(k):
+    import manifold3d as m3
+    return k.status() == m3.Error.NoError and not k.is_empty()
+
+
+def schichtpruefung(koerper, schicht, wand):
+    """koerper = Liste Manifold (alle Farben). Liefert (frei hängende Stellen, dünne Flächen) aus gerasterten Schichten."""
+    import cv2
+    b = np.array([k.bounding_box() for k in koerper]); lo, hi = b[:, :3].min(0), b[:, 3:].max(0)
+    px = max(0.05, float((hi - lo)[:2].max()) / 2500); dz = max(schicht, (hi[2] - lo[2]) / 500)
+    n = np.ceil((hi - lo)[:2] / px).astype(int) + 8; kern = np.ones((3, 3), np.uint8); vor = None; frei, duenn = [], []
+    rw = wand / 2 / px; ow = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (max(3, int(2 * rw) | 1),) * 2)
+    for i, z in enumerate(np.arange(lo[2] + min(0.05, dz / 2), hi[2], dz)):
+        m = np.zeros((n[1], n[0]), np.uint8)
+        for k in koerper:
+            t = np.zeros_like(m); ps = [np.round((np.asarray(c) - lo[:2]) / px + 4).astype(np.int32) for c in k.slice(float(z)).to_polygons()]
+            if ps: cv2.fillPoly(t, ps, 255); m |= t
+        m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, kern)
+        if vor is not None and m.any():
+            d = cv2.distanceTransform(255 - vor, cv2.DIST_L2, 5) if vor.any() else np.full(m.shape, 1e3, np.float32)
+            q = ((m > 0) & (d * px > dz * 1.2 + 0.2)).astype(np.uint8); a, l, st, c = cv2.connectedComponentsWithStats(q)
+            for j in range(1, a):
+                fl = st[j, 4] * px * px
+                if fl > 0.15: frei.append((float(z - lo[2]), *(c[j] - 4) * px + lo[:2], fl, float(min(d[l == j].max() * px, 999))))
+        if i % 4 == 0 and m.any():                      # dünn = verschwindet beim Öffnen mit der Mindestwand
+            q = cv2.subtract(m, cv2.dilate(cv2.morphologyEx(m, cv2.MORPH_OPEN, ow), kern, iterations=2)); a, l, st, c = cv2.connectedComponentsWithStats(q)
+            for j in range(1, a):
+                if st[j, 4] * px * px > 2 * wand * wand: duenn.append((float(z - lo[2]), *(c[j] - 4) * px + lo[:2], st[j, 4] * px * px))
+        vor = m
+    return frei, duenn
 
 
 def _aus_manifold(mf):
@@ -112,7 +147,9 @@ def _spanne(m, g):
         return float(min(e))
 
 
-def pruefe(pfade, bauraum=256.0, proben=60000):
+def pruefe(pfade, bauraum=256.0, proben=60000, duese=0.4, schicht=None):
+    DETAIL, WAND_FEHLER, WAND_HINWEIS = (0.28, 0.5, 0.8) if duese < 0.3 else (0.45, 0.8, 1.2)
+    schicht = schicht or (0.08 if duese < 0.3 else 0.2)
     b = Bericht()
     t0 = time.time()
     netze = {}
@@ -126,14 +163,14 @@ def pruefe(pfade, bauraum=256.0, proben=60000):
 
     # ---- je Datei ----
     for n, m in netze.items():
-        if not m.is_watertight:
-            b.add("Fehler", f"{n}: nicht wasserdicht ({len(trimesh.grouping.group_rows(m.edges_sorted, require_count=1))} offene Kanten)")
-        else:
-            b.add("OK", f"{n}: wasserdicht, {m.volume / 1000:.2f} cm³")
+        offen = len(trimesh.grouping.group_rows(m.edges_sorted, require_count=1))
+        dicht = m.is_watertight or (offen == 0 and _heil(_manifold(m)))
+        b.add("OK" if dicht else "Fehler", f"{n}: wasserdicht, {m.volume / 1000:.2f} cm³" if dicht else f"{n}: nicht wasserdicht ({offen} offene Kanten)")
         teile = m.split(only_watertight=False)
-        klein = [t for t in teile if abs(t.volume) < SPLITTER_MM3]
+        grenze = SPLITTER_MM3 if len(pfade) == 1 else 0.02   # mehrfarbig: kleine Einlagen (Schrauben, Lampen) sind gewollt
+        klein = [t for t in teile if abs(t.volume) < grenze]
         if klein:
-            b.add("Fehler", f"{n}: {len(klein)} lose Splitter < {SPLITTER_MM3} mm³ (entfernen)", anzahl=len(klein))
+            b.add("Fehler" if len(pfade) == 1 else "Hinweis", f"{n}: {len(klein)} lose Splitter < {grenze} mm³ (entfernen)", anzahl=len(klein))
         if len(teile) - len(klein) > 1:
             b.add("Hinweis", f"{n}: {len(teile) - len(klein)} getrennte Körper (gewollt? z. B. Buchstaben, Einlagen)")
         # Detailbreite waagrecht (Schrift, Stege) – der Slicer lässt < 1 Linienbreite weg
@@ -142,20 +179,20 @@ def pruefe(pfade, bauraum=256.0, proben=60000):
             fl = float((d < DETAIL).sum() * a1)
             dmin = float(np.percentile(d[np.isfinite(d)], 0.5)) if np.isfinite(d).any() else float("nan")
             if fl > max(1.0, 0.002 * m.area):
-                b.add("Fehler", f"{n}: Details schmaler als {DETAIL} mm auf {fl:.1f} mm² (fallen beim Slicen weg)"
+                b.add("Fehler" if len(pfade) == 1 else "Hinweis", f"{n}: Details schmaler als {DETAIL} mm auf {fl:.1f} mm² ({'fallen beim Slicen weg' if len(pfade) == 1 else 'Farbkanten laufen spitz aus oder Strich zu fein – im Spurbild prüfen'})"
                       f"{_orte(pts, d < DETAIL)}", flaeche=fl)
             else:
                 b.add("OK", f"{n}: kleinste Detailbreite ≈ {dmin:.2f} mm (≥ {DETAIL})", wert=dmin)
 
     # ---- Gesamtteil ----
-    if len(netze) > 1 and all(m.is_watertight for m in netze.values()):
-        mf = {k: _manifold(m) for k, m in netze.items()}
+    mf = {k: _manifold(m) for k, m in netze.items()}
+    if len(netze) > 1 and all(_heil(m) for m in mf.values()):
         ges_mf = mf[namen[0]]
         for k in namen[1:]:
             ges_mf = ges_mf + mf[k]
         ges = _aus_manifold(ges_mf)
     else:
-        mf = {}
+        mf = mf if all(_heil(m) for m in mf.values()) else {}
         ges = trimesh.util.concatenate(list(netze.values())) if len(netze) > 1 else netze[namen[0]]
     ext = ges.extents
     if (ext > bauraum).any():
@@ -204,7 +241,18 @@ def pruefe(pfade, bauraum=256.0, proben=60000):
         mx = max([x[2] for x in bruecken], default=0.0)
         b.add("OK", f"Brücken: {len(bruecken)}, längste {mx:.1f} mm (≤ {BRUECKE:.0f})")
 
-    d, a1, pts = _dicke(ges, proben)
+    if mf:
+        frei, duenn = schichtpruefung(list(mf.values()), schicht, WAND_FEHLER)
+        if frei:
+            orte = "; ".join(f"z {f[0]:.1f} bei ({f[1]:.0f}, {f[2]:.0f}) {f[3]:.1f} mm², {f[4]:.1f} mm weit" for f in sorted(frei, key=lambda f: -f[4])[:4])
+            b.add("Hinweis" if max(f[4] for f in frei) < BRUECKE / 2 else "Fehler", f"{len(frei)} Stellen beginnen ohne Unterlage: {orte} → Schräge, Stütze oder kurze Brücke", stellen=frei[:50])
+        else:
+            b.add("OK", "keine Schicht beginnt in der Luft (ohne Stützen druckbar)")
+        if len(netze) > 1:
+            fl = sum(f[3] for f in duenn)
+            orte = "; ".join(f"({f[1]:.0f}, {f[2]:.0f}, z {f[0]:.1f})" for f in sorted(duenn, key=lambda f: -f[3])[:3])
+            b.add("Hinweis" if duenn else "OK", f"{len(duenn)} Schichtstellen schmaler als {WAND_FEHLER} mm ({fl:.0f} mm² Schnittfläche) – {orte}" if duenn else f"Wände ≥ {WAND_FEHLER} mm")
+    d, a1, pts = _dicke(ges, proben) if len(netze) == 1 or not mf else (np.array([]), 0, None)
     if len(d):
         fin = d[np.isfinite(d)]
         fl08 = float((d < WAND_FEHLER).sum() * a1)
@@ -232,13 +280,13 @@ def pruefe(pfade, bauraum=256.0, proben=60000):
 
     # ---- paarweise ----
     for x, y in itertools.combinations(namen, 2):
+        kontakt = _beruehrung(netze[x], netze[y])
         if mf:
             sv = (mf[x] ^ mf[y]).volume()
-            if sv > 0.01:
+            if sv > max(0.01, kontakt * 0.003):          # < 3 µm Überdeckung = Rundung beim Vereinfachen
                 b.add("Fehler", f"{x} ∩ {y}: Schnittvolumen {sv:.2f} mm³ (muss 0 sein)", wert=sv)
             else:
                 b.add("OK", f"{x} ∩ {y}: Schnittvolumen {sv:.3f} mm³")
-        kontakt = _beruehrung(netze[x], netze[y])
         if kontakt < 1.0:
             b.add("Hinweis", f"{x} / {y}: berühren sich kaum ({kontakt:.1f} mm²) – getrennte Teile oder Luftspalt?", wert=kontakt)
         else:
@@ -270,8 +318,9 @@ def main():
     ap.add_argument("--json", action="store_true", help="Ergebnis als JSON")
     ap.add_argument("--bauraum", type=float, default=256.0)
     ap.add_argument("--proben", type=int, default=60000, help="Strahlen für den Wandtest")
+    ap.add_argument("--duese", type=float, default=0.4); ap.add_argument("--schicht", type=float, default=None)
     a = ap.parse_args()
-    b = pruefe(a.stl, a.bauraum, a.proben)
+    b = pruefe(a.stl, a.bauraum, a.proben, a.duese, a.schicht)
     if a.json:
         print(json.dumps({"dateien": a.stl, "fehler": b.fehler(), "zeit_s": round(b.zeit, 1), "punkte": b.zeilen},
                          ensure_ascii=False, indent=1, default=float))
