@@ -1,5 +1,8 @@
 # Übergabe druckwerk
 
+
+**23.12.2026 – Ligier JS50 komplett neu (`modelle/ligier_js50.py`, Auftrag `2026-12-23_ligier_js50_neu_025_c5pro`, Projekt `ligier` Nr. 3):** Karosserie als Abstandsfeld (glatte Rundungen), Fugen/Sicken/Gitter als Vertiefungskarten, Farben als 1-mm-Einlagen entlang der Oberfläche. Vorlage ist Toms Foto = Vorgänger-Facelift (NICHT das neue JS50 II von ligier.de, das ich am 20.12. falsch als „sein Auto“ genommen hatte). `--name LILLY` (Kennzeichen, noch nicht geprüft), `--oese 0`. Nr. 1/2 (alt) liegen noch da – löschen erst auf Toms Ja. Nur gerechnet, nicht gedruckt.
+
 ## STAND 19.12.2026, 18:00 Uhr – hier einsteigen (Schrift-Anhänger · App-Notbremse · Brücke läuft auf dem Mac)
 
 **Toms Drucker:** alle Köpfe 0,4-mm-Düse; Kopf 1 grau · 2 weiß · 3 schwarz PLA · 4 bordeaux 215 °C. Für Fäden jetzt **PLA 205 °C** (`--temp 1=205 --temp 2=205 --temp 3=205 --temp 4=215`) – am Gerät noch unbestätigt.

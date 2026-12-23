@@ -353,6 +353,7 @@
  },
  "ligier": {
   "modell": [
+   "modelle/ligier_js50.py",
    "modelle/ligier_real.py",
    "modelle/ligier_daten.json"
   ]

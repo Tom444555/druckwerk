@@ -1,0 +1,96 @@
+{
+ "kopfwechsel": 554,
+ "koepfe_benutzt": [
+  1,
+  2,
+  3,
+  4
+ ],
+ "name": "ligier_js50_neu_025",
+ "drucker": "c5pro",
+ "drucker_name": "Flashforge Creator 5 Pro",
+ "datum": "2026-12-23",
+ "ordner": "2026-12-23_ligier_js50_neu_025_c5pro",
+ "gcode": "Ligier_JS50_neu.gcode",
+ "zeit": "6h 51m 55s",
+ "gramm": "6.36, 2.08, 11.24, 10.48",
+ "meter": "2.13 m, 0.70 m, 3.77 m, 3.51 m",
+ "duese": "220,220,220,215",
+ "bett": "55,55,55,55",
+ "schicht": "0.08",
+ "stufe": "Standard",
+ "infill": 15,
+ "duese_mm": "0.25",
+ "waende": null,
+ "stuetzen": "aus",
+ "brim": "auto",
+ "gemischt": false,
+ "zusammen": true,
+ "detail": true,
+ "slots": [
+  {
+   "slot": 1,
+   "material": "PLA",
+   "farbe": "grau"
+  },
+  {
+   "slot": 2,
+   "material": "PLA",
+   "farbe": "weiss"
+  },
+  {
+   "slot": 3,
+   "material": "PLA",
+   "farbe": "schwarz"
+  },
+  {
+   "slot": 4,
+   "material": "PLA",
+   "farbe": "bordeaux"
+  }
+ ],
+ "teile": [
+  {
+   "datei": "ligier_bordeaux.stl",
+   "slot": 4
+  },
+  {
+   "datei": "ligier_schwarz.stl",
+   "slot": 3
+  },
+  {
+   "datei": "ligier_grau.stl",
+   "slot": 1
+  },
+  {
+   "datei": "ligier_weiss.stl",
+   "slot": 2
+  }
+ ],
+ "quelle": "",
+ "teile_app": [
+  {
+   "datei": "ligier_bordeaux.app.stl",
+   "slot": 4
+  },
+  {
+   "datei": "ligier_schwarz.app.stl",
+   "slot": 3
+  },
+  {
+   "datei": "ligier_grau.stl",
+   "slot": 1
+  },
+  {
+   "datei": "ligier_weiss.stl",
+   "slot": 2
+  }
+ ],
+ "vorschau": "vorschau.png",
+ "bild_im_gcode": true,
+ "projekt": "Ligier_JS50_neu.3mf",
+ "gruppe": "ligier",
+ "nr": 3,
+ "titel": "JS50 neu (nach deinem Foto)",
+ "datei": "Ligier_JS50_neu"
+}
