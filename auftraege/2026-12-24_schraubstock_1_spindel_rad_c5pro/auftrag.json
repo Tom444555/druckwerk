@@ -3,15 +3,15 @@
  "koepfe_benutzt": [
   1
  ],
- "name": "schraubstock_1_schiene_rad",
+ "name": "schraubstock_1_spindel_rad",
  "drucker": "c5pro",
  "drucker_name": "Flashforge Creator 5 Pro",
  "datum": "2026-12-24",
- "ordner": "2026-12-24_schraubstock_1_schiene_rad_c5pro",
- "gcode": "Schraubstock_1_grau.gcode",
- "zeit": "8h 46m 29s",
- "gramm": "78.42",
- "meter": "26.29 m",
+ "ordner": "2026-12-24_schraubstock_1_spindel_rad_c5pro",
+ "gcode": "Schraubstock_1_Spindel_Rad.gcode",
+ "zeit": "5h 0m 42s",
+ "gramm": "39.73",
+ "meter": "13.32 m",
  "duese": "220",
  "bett": "55",
  "schicht": "0.12",
@@ -45,10 +45,10 @@
  ],
  "vorschau": "vorschau.png",
  "bild_im_gcode": true,
- "projekt": "Schraubstock_1_grau.3mf",
+ "projekt": "Schraubstock_1_Spindel_Rad.3mf",
  "gruppe": "zentrier_schraubstock",
  "gruppe_titel": "Zentrier-Schraubstock",
- "nr": 2,
- "titel": "Schiene, Spindel, Schneckenrad",
- "datei": "Schraubstock_1_grau"
+ "nr": 3,
+ "titel": "Spindel, Schneckenrad, Bolzen, Lager",
+ "datei": "Schraubstock_1_Spindel_Rad"
 }

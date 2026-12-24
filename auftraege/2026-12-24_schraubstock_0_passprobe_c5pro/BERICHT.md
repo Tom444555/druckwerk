@@ -2,8 +2,8 @@
 
 **Drucker:** Flashforge Creator 5 Pro  
 **Datei für USB:** `Schraubstock_0_Passprobe.gcode`  
-**Druckzeit (geschätzt):** 1h 41m 19s  
-**Filament:** 14.28 g (4.79 m)  
+**Druckzeit (geschätzt):** 1h 52m 30s  
+**Filament:** 16.02 g (5.37 m)  
 
 
 ## Spulen / Köpfe einlegen

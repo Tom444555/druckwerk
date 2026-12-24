@@ -2,6 +2,124 @@
  {
   "kopfwechsel": 0,
   "koepfe_benutzt": [
+   3
+  ],
+  "name": "schraubstock_5_backen",
+  "drucker": "c5pro",
+  "drucker_name": "Flashforge Creator 5 Pro",
+  "datum": "2026-12-24",
+  "ordner": "2026-12-24_schraubstock_5_backen_c5pro",
+  "gcode": "Schraubstock_5_Backen.gcode",
+  "zeit": "7h 8m 1s",
+  "gramm": "0.00, 0.00, 72.71",
+  "meter": "0.00 m, 0.00 m, 24.38 m",
+  "duese": "220,220,220",
+  "bett": "55,55,55",
+  "schicht": "0.12",
+  "stufe": "Standard",
+  "infill": 100,
+  "duese_mm": "0.25",
+  "waende": 4,
+  "stuetzen": "aus",
+  "brim": "an",
+  "gemischt": false,
+  "zusammen": false,
+  "slots": [
+   {
+    "slot": 1,
+    "material": "PLA",
+    "farbe": "grau"
+   },
+   {
+    "slot": 2,
+    "material": "PLA",
+    "farbe": "weiss"
+   },
+   {
+    "slot": 3,
+    "material": "PLA",
+    "farbe": "schwarz"
+   }
+  ],
+  "teile": [
+   {
+    "datei": "p5_schwarz.stl",
+    "slot": 3
+   }
+  ],
+  "quelle": "",
+  "teile_app": [
+   {
+    "datei": "p5_schwarz.app.stl",
+    "slot": 3
+   }
+  ],
+  "vorschau": "vorschau.png",
+  "bild_im_gcode": true,
+  "projekt": "Schraubstock_5_Backen.3mf",
+  "gruppe": "zentrier_schraubstock",
+  "gruppe_titel": "Zentrier-Schraubstock",
+  "nr": 5,
+  "titel": "Backen (voll)",
+  "datei": "Schraubstock_5_Backen"
+ },
+ {
+  "kopfwechsel": 0,
+  "koepfe_benutzt": [
+   1
+  ],
+  "name": "schraubstock_4_schiene",
+  "drucker": "c5pro",
+  "drucker_name": "Flashforge Creator 5 Pro",
+  "datum": "2026-12-24",
+  "ordner": "2026-12-24_schraubstock_4_schiene_c5pro",
+  "gcode": "Schraubstock_4_Schiene.gcode",
+  "zeit": "10h 24m 7s",
+  "gramm": "101.50",
+  "meter": "34.03 m",
+  "duese": "220",
+  "bett": "55",
+  "schicht": "0.12",
+  "stufe": "Standard",
+  "infill": 100,
+  "duese_mm": "0.25",
+  "waende": 4,
+  "stuetzen": "aus",
+  "brim": "an",
+  "gemischt": false,
+  "zusammen": false,
+  "slots": [
+   {
+    "slot": 1,
+    "material": "PLA",
+    "farbe": "grau"
+   }
+  ],
+  "teile": [
+   {
+    "datei": "p4_grau.stl",
+    "slot": 1
+   }
+  ],
+  "quelle": "",
+  "teile_app": [
+   {
+    "datei": "p4_grau.stl",
+    "slot": 1
+   }
+  ],
+  "vorschau": "vorschau.png",
+  "bild_im_gcode": true,
+  "projekt": "Schraubstock_4_Schiene.3mf",
+  "gruppe": "zentrier_schraubstock",
+  "gruppe_titel": "Zentrier-Schraubstock",
+  "nr": 2,
+  "titel": "Schiene (stehend, voll)",
+  "datei": "Schraubstock_4_Schiene"
+ },
+ {
+  "kopfwechsel": 0,
+  "koepfe_benutzt": [
    4
   ],
   "name": "schraubstock_3_griffe",
@@ -67,6 +185,79 @@
   "nr": 4,
   "titel": "Schnecke, Griff, Einsätze, Stifte",
   "datei": "Schraubstock_3_bordeaux"
+ },
+ {
+  "kopfwechsel": 5,
+  "koepfe_benutzt": [
+   2,
+   3
+  ],
+  "name": "schraubstock_2_fuss",
+  "drucker": "c5pro",
+  "drucker_name": "Flashforge Creator 5 Pro",
+  "datum": "2026-12-24",
+  "ordner": "2026-12-24_schraubstock_2_fuss_c5pro",
+  "gcode": "Schraubstock_2_Fuss.gcode",
+  "zeit": "6h 10m 5s",
+  "gramm": "0.00, 0.16, 58.57",
+  "meter": "0.00 m, 0.05 m, 19.64 m",
+  "duese": "220,220,220",
+  "bett": "55,55,55",
+  "schicht": "0.12",
+  "stufe": "Standard",
+  "infill": 25,
+  "duese_mm": "0.25",
+  "waende": 4,
+  "stuetzen": "aus",
+  "brim": "an",
+  "gemischt": false,
+  "zusammen": true,
+  "slots": [
+   {
+    "slot": 1,
+    "material": "PLA",
+    "farbe": "grau"
+   },
+   {
+    "slot": 2,
+    "material": "PLA",
+    "farbe": "weiss"
+   },
+   {
+    "slot": 3,
+    "material": "PLA",
+    "farbe": "schwarz"
+   }
+  ],
+  "teile": [
+   {
+    "datei": "p2_schwarz.stl",
+    "slot": 3
+   },
+   {
+    "datei": "p2_weiss.stl",
+    "slot": 2
+   }
+  ],
+  "quelle": "",
+  "teile_app": [
+   {
+    "datei": "p2_schwarz.stl",
+    "slot": 3
+   },
+   {
+    "datei": "p2_weiss.stl",
+    "slot": 2
+   }
+  ],
+  "vorschau": "vorschau.png",
+  "bild_im_gcode": true,
+  "projekt": "Schraubstock_2_Fuss.3mf",
+  "gruppe": "zentrier_schraubstock",
+  "gruppe_titel": "Zentrier-Schraubstock",
+  "nr": 4,
+  "titel": "Fuß mit Skala",
+  "datei": "Schraubstock_2_Fuss"
  },
  {
   "kopfwechsel": 6,
@@ -146,6 +337,60 @@
   "koepfe_benutzt": [
    1
   ],
+  "name": "schraubstock_1_spindel_rad",
+  "drucker": "c5pro",
+  "drucker_name": "Flashforge Creator 5 Pro",
+  "datum": "2026-12-24",
+  "ordner": "2026-12-24_schraubstock_1_spindel_rad_c5pro",
+  "gcode": "Schraubstock_1_Spindel_Rad.gcode",
+  "zeit": "5h 0m 42s",
+  "gramm": "39.73",
+  "meter": "13.32 m",
+  "duese": "220",
+  "bett": "55",
+  "schicht": "0.12",
+  "stufe": "Standard",
+  "infill": 25,
+  "duese_mm": "0.25",
+  "waende": 4,
+  "stuetzen": "aus",
+  "brim": "an",
+  "gemischt": false,
+  "zusammen": false,
+  "slots": [
+   {
+    "slot": 1,
+    "material": "PLA",
+    "farbe": "grau"
+   }
+  ],
+  "teile": [
+   {
+    "datei": "p1_grau.stl",
+    "slot": 1
+   }
+  ],
+  "quelle": "",
+  "teile_app": [
+   {
+    "datei": "p1_grau.app.stl",
+    "slot": 1
+   }
+  ],
+  "vorschau": "vorschau.png",
+  "bild_im_gcode": true,
+  "projekt": "Schraubstock_1_Spindel_Rad.3mf",
+  "gruppe": "zentrier_schraubstock",
+  "gruppe_titel": "Zentrier-Schraubstock",
+  "nr": 3,
+  "titel": "Spindel, Schneckenrad, Bolzen, Lager",
+  "datei": "Schraubstock_1_Spindel_Rad"
+ },
+ {
+  "kopfwechsel": 0,
+  "koepfe_benutzt": [
+   1
+  ],
   "name": "schraubstock_1_schiene_rad",
   "drucker": "c5pro",
   "drucker_name": "Flashforge Creator 5 Pro",
@@ -206,9 +451,9 @@
   "datum": "2026-12-24",
   "ordner": "2026-12-24_schraubstock_0_passprobe_c5pro",
   "gcode": "Schraubstock_0_Passprobe.gcode",
-  "zeit": "1h 41m 19s",
-  "gramm": "14.28",
-  "meter": "4.79 m",
+  "zeit": "1h 52m 30s",
+  "gramm": "16.02",
+  "meter": "5.37 m",
   "duese": "220",
   "bett": "55",
   "schicht": "0.12",

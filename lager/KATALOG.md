@@ -82,10 +82,14 @@ Stand 2026-12-24 – erzeugt von `werkzeug/katalog.py`, nicht von Hand ändern. 
 ### Zentrier-Schraubstock (`zentrier_schraubstock`)
 - Stand: gerechnet · Herkunft: – · Schlagworte: schraubstock, drehtisch, schneckengetriebe, gewinde, technik
 - Modell: `modelle/zentrier_schraubstock.py`
-  - 1. Passprobe (zuerst drucken) → `auftraege/2026-12-24_schraubstock_0_passprobe_c5pro/` · 1h 41m 19s · 14.28 g · K1 PLA grau
-  - 1. Schiene, Spindel, Schneckenrad → `auftraege/2026-12-24_schraubstock_1_schiene_rad_c5pro/` · 8h 46m 29s · 78.42 g · K1 PLA grau
+  - 1. Passprobe (zuerst drucken) → `auftraege/2026-12-24_schraubstock_0_passprobe_c5pro/` · 1h 52m 30s · 16.02 g · K1 PLA grau
+  - 2. Schiene, Spindel, Schneckenrad → `auftraege/2026-12-24_schraubstock_1_schiene_rad_c5pro/` · 8h 46m 29s · 78.42 g · K1 PLA grau
+  - 2. Schiene (stehend, voll) → `auftraege/2026-12-24_schraubstock_4_schiene_c5pro/` · 10h 24m 7s · 101.50 g · K1 PLA grau
+  - 3. Spindel, Schneckenrad, Bolzen, Lager → `auftraege/2026-12-24_schraubstock_1_spindel_rad_c5pro/` · 5h 0m 42s · 39.73 g · K1 PLA grau
   - 3. Fuß mit Skala, Backen → `auftraege/2026-12-24_schraubstock_2_fuss_backen_c5pro/` · 10h 0m 32s · 0.00, 0.17, 93.78 g · K1 PLA grau, K2 PLA weiss, K3 PLA schwarz
+  - 4. Fuß mit Skala → `auftraege/2026-12-24_schraubstock_2_fuss_c5pro/` · 6h 10m 5s · 0.00, 0.16, 58.57 g · K1 PLA grau, K2 PLA weiss, K3 PLA schwarz
   - 4. Schnecke, Griff, Einsätze, Stifte → `auftraege/2026-12-24_schraubstock_3_griffe_c5pro/` · 4h 10m 26s · 0.00, 0.00, 0.00, 30.66 g · K1 PLA grau, K2 PLA weiss, K3 PLA schwarz, K4 PLA bordeaux
+  - 5. Backen (voll) → `auftraege/2026-12-24_schraubstock_5_backen_c5pro/` · 7h 8m 1s · 0.00, 0.00, 72.71 g · K1 PLA grau, K2 PLA weiss, K3 PLA schwarz
 
 ## Deko & Geschenke
 

@@ -1,9 +1,9 @@
-# Druckauftrag: schraubstock_2_fuss_backen
+# Druckauftrag: schraubstock_2_fuss
 
 **Drucker:** Flashforge Creator 5 Pro  
-**Datei für USB:** `Schraubstock_2_schwarz.gcode`  
-**Druckzeit (geschätzt):** 10h 0m 32s  
-**Filament:** 0.00, 0.17, 93.78 g (0.00 m, 0.06 m, 31.44 m)  
+**Datei für USB:** `Schraubstock_2_Fuss.gcode`  
+**Druckzeit (geschätzt):** 6h 10m 5s  
+**Filament:** 0.00, 0.16, 58.57 g (0.00 m, 0.05 m, 19.64 m)  
 
 
 ## Spulen / Köpfe einlegen
@@ -32,7 +32,7 @@
 - `p2_schwarz.stl` → Slot 3 (PLA)
 - `p2_weiss.stl` → Slot 2 (PLA)
 
-Kopfwechsel in der .gcode: 6, benutzte Köpfe: 2, 3
+Kopfwechsel in der .gcode: 5, benutzte Köpfe: 2, 3
 > ⚠ Kopf 1 wird nicht benutzt – Farbe/Slot prüfen.
 
 ## Am Drucker

@@ -1,18 +1,18 @@
 {
- "kopfwechsel": 6,
+ "kopfwechsel": 5,
  "koepfe_benutzt": [
   2,
   3
  ],
- "name": "schraubstock_2_fuss_backen",
+ "name": "schraubstock_2_fuss",
  "drucker": "c5pro",
  "drucker_name": "Flashforge Creator 5 Pro",
  "datum": "2026-12-24",
- "ordner": "2026-12-24_schraubstock_2_fuss_backen_c5pro",
- "gcode": "Schraubstock_2_schwarz.gcode",
- "zeit": "10h 0m 32s",
- "gramm": "0.00, 0.17, 93.78",
- "meter": "0.00 m, 0.06 m, 31.44 m",
+ "ordner": "2026-12-24_schraubstock_2_fuss_c5pro",
+ "gcode": "Schraubstock_2_Fuss.gcode",
+ "zeit": "6h 10m 5s",
+ "gramm": "0.00, 0.16, 58.57",
+ "meter": "0.00 m, 0.05 m, 19.64 m",
  "duese": "220,220,220",
  "bett": "55,55,55",
  "schicht": "0.12",
@@ -54,7 +54,7 @@
  "quelle": "",
  "teile_app": [
   {
-   "datei": "p2_schwarz.app.stl",
+   "datei": "p2_schwarz.stl",
    "slot": 3
   },
   {
@@ -64,10 +64,10 @@
  ],
  "vorschau": "vorschau.png",
  "bild_im_gcode": true,
- "projekt": "Schraubstock_2_schwarz.3mf",
+ "projekt": "Schraubstock_2_Fuss.3mf",
  "gruppe": "zentrier_schraubstock",
  "gruppe_titel": "Zentrier-Schraubstock",
- "nr": 3,
- "titel": "Fuß mit Skala, Backen",
- "datei": "Schraubstock_2_schwarz"
+ "nr": 4,
+ "titel": "Fuß mit Skala",
+ "datei": "Schraubstock_2_Fuss"
 }

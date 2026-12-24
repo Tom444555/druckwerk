@@ -1,0 +1,64 @@
+{
+ "kopfwechsel": 0,
+ "koepfe_benutzt": [
+  3
+ ],
+ "name": "schraubstock_5_backen",
+ "drucker": "c5pro",
+ "drucker_name": "Flashforge Creator 5 Pro",
+ "datum": "2026-12-24",
+ "ordner": "2026-12-24_schraubstock_5_backen_c5pro",
+ "gcode": "Schraubstock_5_Backen.gcode",
+ "zeit": "7h 8m 1s",
+ "gramm": "0.00, 0.00, 72.71",
+ "meter": "0.00 m, 0.00 m, 24.38 m",
+ "duese": "220,220,220",
+ "bett": "55,55,55",
+ "schicht": "0.12",
+ "stufe": "Standard",
+ "infill": 100,
+ "duese_mm": "0.25",
+ "waende": 4,
+ "stuetzen": "aus",
+ "brim": "an",
+ "gemischt": false,
+ "zusammen": false,
+ "slots": [
+  {
+   "slot": 1,
+   "material": "PLA",
+   "farbe": "grau"
+  },
+  {
+   "slot": 2,
+   "material": "PLA",
+   "farbe": "weiss"
+  },
+  {
+   "slot": 3,
+   "material": "PLA",
+   "farbe": "schwarz"
+  }
+ ],
+ "teile": [
+  {
+   "datei": "p5_schwarz.stl",
+   "slot": 3
+  }
+ ],
+ "quelle": "",
+ "teile_app": [
+  {
+   "datei": "p5_schwarz.app.stl",
+   "slot": 3
+  }
+ ],
+ "vorschau": "vorschau.png",
+ "bild_im_gcode": true,
+ "projekt": "Schraubstock_5_Backen.3mf",
+ "gruppe": "zentrier_schraubstock",
+ "gruppe_titel": "Zentrier-Schraubstock",
+ "nr": 5,
+ "titel": "Backen (voll)",
+ "datei": "Schraubstock_5_Backen"
+}

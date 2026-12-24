@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Drehbarer Zentrier-Schraubstock, komplett gedruckt (eigener Entwurf 24.12.2026), gebaut mit manifold3d.
 
-  python3 modelle/zentrier_schraubstock.py --ziel /tmp/zs            -> Druckplatten p1_*.stl … p3_*.stl (mit Farbe im Namen)
+  python3 modelle/zentrier_schraubstock.py --ziel /tmp/zs            -> Druckplatten p0_*.stl … p5_*.stl (mit Farbe im Namen)
   python3 modelle/zentrier_schraubstock.py --ziel /tmp/zs --zusammen -> zusätzlich zb_*.stl (Zusammenbau) + Kollisionsprüfung
 
 Funktion: Spindel mit Links-/Rechtsgewinde (Ø12, Steigung 3) fährt beide Backen gleichzeitig zur Mitte (6 mm Öffnung je Umdrehung, 0–52 mm).
@@ -18,7 +18,8 @@ from manifold3d import Manifold as M, CrossSection as CS
 # ---- Maße ----
 ZS = 27.6                         # Höhe Schienenunterseite über Tisch
 AX = 17.0                         # Spindelachse über Schienenunterseite
-LB, BB, HB = 120.0, 44.0, 24.0    # Schiene
+LB, BB, HB = 120.0, 44.0, 24.0    # Schiene: Länge, Breite der Backen, Höhe
+BS = 50.0                         # Breite der Schiene (Wände 10 mm, Belastungstest 24.12.: 44 mm war zu schwach)
 S = 0.25                          # Gleitspiel je Seite
 MOD, Z2, RW, AL = 1.5, 36, 7.0, math.radians(30)   # Schneckentrieb
 P = math.pi * MOD; RG = MOD * Z2 / 2; YW, ZW = -(RG + RW + 0.08), 14.0
@@ -60,12 +61,12 @@ def schrift(t, g):
 # ---- Schiene und Spindel (Schienen-Koordinaten) ----
 def fuss(z_oben, s=S):                                                      # Schwalbenschwanz, um s kleiner als die Nut
     k = 30.5 - s * math.sqrt(2); a, b = 15 - s, 9.5 - s
-    u, f = (5.2, .6) if s else (5, .01)                                      # Fase gegen Elefantenfuß
+    u, f = (5.2, 2.4) if s else (5, 2.3)                                       # Fase: Fuß gegen Elefantenfuß, Nut gegen Kerbwirkung in der Ecke
     return [(-a, u + f), (-a + f, u), (a - f, u), (a, u + f), (a, k - a), (b, k - b), (b, z_oben), (-b, z_oben), (-b, k - b), (-a, k - a)]
 def schiene():
-    h = BB / 2; f = 0.8; p = [(-h + f, 0), (h - f, 0), (h, f), (h, 7), (h - 1.8, 8.8), (h - 1.8, 13.2), (h, 15), (h, HB - 1.2), (h - 1.2, HB)]
+    h = BS / 2; f = 0.8; p = [(-h + f, 0), (h - f, 0), (h, f), (h, 9), (h - .7, 9.7), (h - .7, 12.3), (h, 13), (h, HB - 1.2), (h - 1.2, HB)]
     p = p + [(-y, z) for y, z in p[:1:-1]]
-    k = xprisma(p, -LB / 2, LB / 2) - xprisma(fuss(HB + 1, 0), -LB, LB) - zyl(7.3, -1, 6)
+    k = xprisma(p, -LB / 2, LB / 2) - xprisma(fuss(HB + 1, 0), -LB, LB) - tropfen(7.3, 8).rotate((0, -90, 0)).translate((0, 0, -1))   # Dach nach -x: Schiene wird stehend gedruckt
     for s in (-1, 1):
         k -= zyl(4.1, -1, 3.2, x=20 * s)
         k -= yprisma([(s * 60.1, HB - 1.6), (s * 60.1, HB + .1), (s * 58.4, HB + .1)], -30, 30)
@@ -197,12 +198,14 @@ def main():
         for n, k in T.items(): print(n, 'Körper', len(k.decompose()), f'{k.volume()/1000*1.24:.1f} g voll')
     # Druckplatten
     lieg = lambda k: k.rotate((0, 90, 0))                                   # +x nach unten
-    P1 = [bett(sch, 0, -30), bett(sp, 0, 4), bett(rad.rotate((180, 0, 0)), -34, 48), bett(bo, 18, 30), bett(lu, 18, 62), bett(lo.rotate((180, 0, 0)), 46, 62), bett(dueb, 42, 32), bett(dueb, 58, 32)]
+    P1 = [bett(sp, 0, 4), bett(rad.rotate((180, 0, 0)), -34, 48), bett(bo, 18, 30), bett(lu, 18, 62), bett(lo.rotate((180, 0, 0)), 46, 62), bett(dueb, 42, 32), bett(dueb, 58, 32)]
     ox, oy = 0, 25; b = fb.bounding_box(); dz = (ox - (b[0] + b[3]) / 2, oy - (b[1] + b[4]) / 2, 0)
-    P2 = [fb.translate(dz), bett(lieg(ba), -34, -60), bett(lieg(sm(ba).rotate((0, 0, 180))), 14, -60), bett(ri.rotate((0, 90, 0)), 54, -60)]
+    P2 = [fb.translate(dz), bett(ri.rotate((0, 90, 0)), 54, -45)]
+    P4 = [bett(lieg(sch))]                                                  # stehend und voll gefüllt: Schichten quer zur Wand (Belastungstest)
+    P5 = [bett(lieg(ba), -26, 0), bett(lieg(sm(ba).rotate((0, 0, 180))), 26, 0)]
     P3 = [bett(wurm.rotate((0, 90, 0)), -45, 22), bett(gr, -45, -14), bett(querstift(), -45, -38)] + [bett(p.rotate((0, 90, 0)).rotate((180, 0, 0)), x, y) for p, x, y in ((pl, -14, 0), (pl, 12, 0), (pv, 38, 0), (pv, 64, 0))] + [bett(spannstift(), -14 + 18 * i, -36) for i in range(4)]
     # Passprobe: kurzes Schienenstück, Backenfuß mit Linksgewinde, Spindelende
-    pr = [bett(sch ^ box(28, 52, -40, 40, -1, 40), 0, 0), bett(lieg(ba ^ box(9, 23, -12 - 5, 17, 0, HB)), 0, 36), bett(sp ^ box(32, 80, -20, 20, 0, 40), 4, -32)]
-    for n, l in dict(p0_grau=pr, p1_grau=P1, p2_schwarz=P2, p2_weiss=[skala.translate(dz)], p3_bordeaux=P3).items():
+    pr = [bett(lieg(sch ^ box(36, 60, -40, 40, -1, 40)), 0, 0), bett(lieg(ba ^ box(9, 23, -12 - 5, 17, 0, HB)), 0, 36), bett(sp ^ box(32, 80, -20, 20, 0, 40), 4, -32)]
+    for n, l in dict(p0_grau=pr, p1_grau=P1, p2_schwarz=P2, p2_weiss=[skala.translate(dz)], p3_bordeaux=P3, p4_grau=P4, p5_schwarz=P5).items():
         k = M.batch_boolean([q.simplify(.004) for q in l], m3.OpType.Add); tm(k).export(f'{a.ziel}/{n}.stl'); bb = k.bounding_box(); print(n, f'{k.volume()/1000*1.24:.0f} g voll', 'Größe', [round(bb[i + 3] - bb[i], 1) for i in range(3)])
 if __name__ == '__main__': main()

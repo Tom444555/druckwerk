@@ -1,9 +1,9 @@
-# Druckauftrag: schraubstock_1_schiene_rad
+# Druckauftrag: schraubstock_4_schiene
 
 **Drucker:** Flashforge Creator 5 Pro  
-**Datei für USB:** `Schraubstock_1_grau.gcode`  
-**Druckzeit (geschätzt):** 8h 46m 29s  
-**Filament:** 78.42 g (26.29 m)  
+**Datei für USB:** `Schraubstock_4_Schiene.gcode`  
+**Druckzeit (geschätzt):** 10h 24m 7s  
+**Filament:** 101.50 g (34.03 m)  
 
 
 ## Spulen / Köpfe einlegen
@@ -16,7 +16,7 @@
 
 - Düse: 0.25 mm (alle Köpfe)
 - Schichthöhe: 0.12 mm (Standard)
-- Füllung: 25 %
+- Füllung: 100 %
 - Wände: 4
 - Kopf 1: Hersteller-Filamentprofil für 0,25-mm-Düse (220 °C, höchstens 2.8 mm³/s).
 - Stützen: aus
@@ -25,7 +25,7 @@
 
 ## Teile
 
-- `p1_grau.stl` → Slot 1 (PLA)
+- `p4_grau.stl` → Slot 1 (PLA)
 
 Kopfwechsel in der .gcode: 0, benutzte Köpfe: 1
 
