@@ -1,4 +1,4 @@
-# Übergabe druckwerk – Stand 23.12.2026
+# Übergabe druckwerk – Stand 24.12.2026
 
 Nur der aktuelle Stand. Älteres: `UEBERGABE_VERLAUF.md` (mit grep suchen). Köpfe und Regeln: `CLAUDE.md`.
 
@@ -8,11 +8,16 @@ Nur der aktuelle Stand. Älteres: `UEBERGABE_VERLAUF.md` (mit grep suchen). Köp
 - `pruefen.py`: `--duese 0.25`, Schichtprüfung „beginnt in der Luft“, keine Falschmeldungen mehr an Farbeinlagen.
 
 ## Wartet auf Tom
-- **Ligier JS50 neu** (`2026-12-23_ligier_js50_neu_025_c5pro`, Projekt `ligier` Nr. 3, 6 h 52, ~30 g): nur gerechnet. Heck nach Netzbildern, Toms Heckfoto fehlt. Frage offen: alte Nr. 1 und 2 löschen und Lilly auf dem neuen Modell (`--name LILLY`, noch ungeprüft)?
+- **Ligier JS50 neu** (`2026-12-23_ligier_js50_neu_025_c5pro`, Projekt `ligier`, 6 h 52, ~30 g, Köpfe 1 grau · 2 weiß · 3 schwarz · 4 bordeaux): nur gerechnet. Vorlage ist Toms Foto (Vorgänger-Facelift, nicht das neue JS50 II). Heck nach Netzbildern, Toms Heckfoto fehlt. Die beiden alten 0,25er-Fassungen (Nr. 1 und Lilly Nr. 2) am 24.12. auf Toms Ja gelöscht.
+- **Ligier mit Lilly auf dem neuen Modell:** Toms Ja dazu fehlt noch. Bau: `python3 modelle/ligier_js50.py --ziel /tmp/lilly --h 0.1 --name LILLY` (Schrift auf dem Kennzeichen noch nie angesehen → erst `blick.py`), dann slicen mit `--wie auftraege/2026-12-23_ligier_js50_neu_025_c5pro`.
+- Ältester Ligier-Anhänger für die 0,4er-Düse (`2026-12-13_ligier_anhaenger_c5pro`, Projekt `anhaenger`) liegt noch da; dazu gehört `modelle/ligier_anhaenger.py`. `modelle/ligier_real.py` ist seit dem 24.12. ohne Auftrag. Nur auf Toms Ja löschen.
 - **Lilly + Kerstin Doppeldruck** liegt nur vorübergehend im öffentlichen Lager (`auftraege/*lilly_kerstin_025*`): sobald Tom geladen hat, wieder entfernen.
 - **MS Bullshit ×12** (`2026-12-21_ms_bullshit12_025_c5pro`): nach abgelösten Teilen mit Rand 2,5 mm, erster Schicht 20 mm/s, Bett 60, Düse +5 neu gerechnet – Druckergebnis offen.
 - **Verstärker 40 mm** (`2026-12-20_loopsmiths_amp40_025_c5pro`, 12 h 13): Schrift und Schild jetzt bündig – Druckergebnis der letzten Fassung offen.
 - Ältere offene Drucke: Sandra Marmor · Namensanhänger Platte 1+2 · Lichtschalter · Drachen-Halter 0,4 (0,4er-Düse nötig).
+
+## Einstieg im neuen Chat
+Skill `druckwerk` laden → `CLAUDE.md` → diese Datei → für ein Modell `anleitung/modellbau.md`. Zuerst nach Düse und Spulen fragen, falls der Stand in `CLAUDE.md` älter als ein paar Tage ist. Neuer Modellweg (`form.py`, `blick.py`, `gcode_pruefen.py`) ist mit Testteil und Ligier durchgerechnet, davon ist noch nichts gedruckt: Toms erster Druck daraus ist die wichtigste Rückmeldung.
 
 ## Zuletzt am Gerät bestätigt
 - Druckwerk-Brücke am Mac (LAN-Modus an, Firmware 2.0.0), Kamera, Zeitraffer, Strommessung · USB mit unserer .gcode samt Vorschaubild · `--figur` · Rückzug 1,0 mm · LED-Sichtseite und Stoßkappe.
