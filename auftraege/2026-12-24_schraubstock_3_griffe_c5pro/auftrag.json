@@ -1,0 +1,69 @@
+{
+ "kopfwechsel": 0,
+ "koepfe_benutzt": [
+  4
+ ],
+ "name": "schraubstock_3_griffe",
+ "drucker": "c5pro",
+ "drucker_name": "Flashforge Creator 5 Pro",
+ "datum": "2026-12-24",
+ "ordner": "2026-12-24_schraubstock_3_griffe_c5pro",
+ "gcode": "Schraubstock_3_bordeaux.gcode",
+ "zeit": "4h 10m 26s",
+ "gramm": "0.00, 0.00, 0.00, 30.66",
+ "meter": "0.00 m, 0.00 m, 0.00 m, 10.28 m",
+ "duese": "220,220,220,215",
+ "bett": "55,55,55,55",
+ "schicht": "0.12",
+ "stufe": "Standard",
+ "infill": 25,
+ "duese_mm": "0.25",
+ "waende": 4,
+ "stuetzen": "aus",
+ "brim": "an",
+ "gemischt": false,
+ "zusammen": false,
+ "slots": [
+  {
+   "slot": 1,
+   "material": "PLA",
+   "farbe": "grau"
+  },
+  {
+   "slot": 2,
+   "material": "PLA",
+   "farbe": "weiss"
+  },
+  {
+   "slot": 3,
+   "material": "PLA",
+   "farbe": "schwarz"
+  },
+  {
+   "slot": 4,
+   "material": "PLA",
+   "farbe": "bordeaux"
+  }
+ ],
+ "teile": [
+  {
+   "datei": "p3_bordeaux.stl",
+   "slot": 4
+  }
+ ],
+ "quelle": "",
+ "teile_app": [
+  {
+   "datei": "p3_bordeaux.app.stl",
+   "slot": 4
+  }
+ ],
+ "vorschau": "vorschau.png",
+ "bild_im_gcode": true,
+ "projekt": "Schraubstock_3_bordeaux.3mf",
+ "gruppe": "zentrier_schraubstock",
+ "gruppe_titel": "Zentrier-Schraubstock",
+ "nr": 4,
+ "titel": "Schnecke, Griff, Einsätze, Stifte",
+ "datei": "Schraubstock_3_bordeaux"
+}

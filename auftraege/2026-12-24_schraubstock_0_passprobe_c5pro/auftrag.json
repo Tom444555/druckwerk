@@ -1,0 +1,54 @@
+{
+ "kopfwechsel": 0,
+ "koepfe_benutzt": [
+  1
+ ],
+ "name": "schraubstock_0_passprobe",
+ "drucker": "c5pro",
+ "drucker_name": "Flashforge Creator 5 Pro",
+ "datum": "2026-12-24",
+ "ordner": "2026-12-24_schraubstock_0_passprobe_c5pro",
+ "gcode": "Schraubstock_0_Passprobe.gcode",
+ "zeit": "1h 41m 19s",
+ "gramm": "14.28",
+ "meter": "4.79 m",
+ "duese": "220",
+ "bett": "55",
+ "schicht": "0.12",
+ "stufe": "Standard",
+ "infill": 25,
+ "duese_mm": "0.25",
+ "waende": 4,
+ "stuetzen": "aus",
+ "brim": "an",
+ "gemischt": false,
+ "zusammen": false,
+ "slots": [
+  {
+   "slot": 1,
+   "material": "PLA",
+   "farbe": "grau"
+  }
+ ],
+ "teile": [
+  {
+   "datei": "p0_grau.stl",
+   "slot": 1
+  }
+ ],
+ "quelle": "",
+ "teile_app": [
+  {
+   "datei": "p0_grau.app.stl",
+   "slot": 1
+  }
+ ],
+ "vorschau": "vorschau.png",
+ "bild_im_gcode": true,
+ "projekt": "Schraubstock_0_Passprobe.3mf",
+ "gruppe": "zentrier_schraubstock",
+ "gruppe_titel": "Zentrier-Schraubstock",
+ "nr": 1,
+ "titel": "Passprobe (zuerst drucken)",
+ "datei": "Schraubstock_0_Passprobe"
+}

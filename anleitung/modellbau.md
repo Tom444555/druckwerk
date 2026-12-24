@@ -56,6 +56,9 @@ Das **Bahnenbild** ansehen: Fehlt eine Linie, ein Logo oder eine Felgenkante, da
 
 An Tom geht EIN Bild (Foto neben Modell) mit zwei, drei Sätzen: was neu ist, was angenommen wurde, dass es nur gerechnet ist.
 
+### Mechanik mit Gewinde und Zahnrädern (24.12.2026, nur gerechnet)
+Muster `modelle/zentrier_schraubstock.py`, ganz in manifold3d (5 s Bauzeit): Gewinde und Schnecke als **verdrehter Querschnitt** (`schraube()`, links = gespiegelt, Mutter = gleiches Teil mit Spiel `c`), Schneckenrad als verdrehte Evolvente. Zusammenbau in mehreren Stellungen auf 0 mm³ prüfen, Schnecke und Rad gemeinsam weiterdrehen – nur so fällt ein falscher Drehsinn auf. Lange Spindel liegend drucken (oben und unten auf 70 % abgeflacht). Vor dem Slicen `simplify(.004)`, sonst 8 min Rechenzeit. Bei Passungen immer eine kleine Passprobe als Nr. 1 mitliefern.
+
 ## 6. Volumen sparen
 Ein Kontaktbogen statt vieler Einzelbilder · Entwurf grob, fein nur einmal · Skript gezielt ändern statt neu schreiben · Prüfausgaben mit `grep -E "Fehler|Unterlage|Ergebnis"` kürzen · Skript mit Parametern (`--laenge`, `--name`, `--oese`), damit Varianten keinen Neubau brauchen.
 

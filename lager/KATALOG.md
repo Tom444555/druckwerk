@@ -77,6 +77,16 @@ Stand 2026-12-24 – erzeugt von `werkzeug/katalog.py`, nicht von Hand ändern. 
   - 17. Kalibrieren: Passung → `auftraege/2026-11-14_kalibrier_4_passung_c5pro/` · 18m 13s · 7.26 g · K1 PLA schwarz
   - 18. Kalibrieren: Brücken und Überhänge → `auftraege/2026-11-14_kalibrier_5_bruecke_c5pro/` · 49m 58s · 29.75 g · K1 PLA schwarz
 
+## Werkstatt & Ordnung
+
+### Zentrier-Schraubstock (`zentrier_schraubstock`)
+- Stand: gerechnet · Herkunft: – · Schlagworte: schraubstock, drehtisch, schneckengetriebe, gewinde, technik
+- Modell: `modelle/zentrier_schraubstock.py`
+  - 1. Passprobe (zuerst drucken) → `auftraege/2026-12-24_schraubstock_0_passprobe_c5pro/` · 1h 41m 19s · 14.28 g · K1 PLA grau
+  - 1. Schiene, Spindel, Schneckenrad → `auftraege/2026-12-24_schraubstock_1_schiene_rad_c5pro/` · 8h 46m 29s · 78.42 g · K1 PLA grau
+  - 3. Fuß mit Skala, Backen → `auftraege/2026-12-24_schraubstock_2_fuss_backen_c5pro/` · 10h 0m 32s · 0.00, 0.17, 93.78 g · K1 PLA grau, K2 PLA weiss, K3 PLA schwarz
+  - 4. Schnecke, Griff, Einsätze, Stifte → `auftraege/2026-12-24_schraubstock_3_griffe_c5pro/` · 4h 10m 26s · 0.00, 0.00, 0.00, 30.66 g · K1 PLA grau, K2 PLA weiss, K3 PLA schwarz, K4 PLA bordeaux
+
 ## Deko & Geschenke
 
 ### anhaenger_sandra_marmor (`anhaenger_sandra_marmor`)
@@ -108,10 +118,8 @@ Stand 2026-12-24 – erzeugt von `werkzeug/katalog.py`, nicht von Hand ändern. 
   - 15. Stoßkappe Probe (1×) → `auftraege/2026-12-07_ledleiste_stosskappe1_c5pro/` · 11m 10s · 0.00, 0.00, 2.16, 0.22 g · K1 PLA leer, K2 PLA leer, K3 PLA schwarz, K4 PLA bordeaux
   - 16. Stoßkappen (10 Stück) → `auftraege/2026-12-07_ledleiste_stosskappe10_c5pro/` · 1h 8m 56s · 0.00, 0.00, 21.02, 1.41 g · K1 PLA leer, K2 PLA leer, K3 PLA schwarz, K4 PLA bordeaux
 
-### Ligier JS50 (`ligier`)
+### ligier (`ligier`)
 - Stand: gerechnet · Herkunft: – · Schlagworte: Ligier, Auto, Anhänger
-  - 1. Ligier JS50 rot-schwarz (0,25er-Düse, Details) → `auftraege/2026-12-20_ligier_js50_025_c5pro/` · 5h 46m 31s · 0.97, 1.94, 12.42, 10.76 g · K1 PLA grau, K2 PLA weiss, K3 PLA schwarz, K4 PLA bordeaux
-  - 2. Ligier mit Lilly → `auftraege/2026-12-20_ligier_lilly_025_c5pro/` · 5h 57m 37s · 1.19, 2.01, 12.62, 10.83 g · K1 PLA grau, K2 PLA weiss, K3 PLA schwarz, K4 PLA bordeaux
   - 3. JS50 neu (nach deinem Foto) → `auftraege/2026-12-23_ligier_js50_neu_025_c5pro/` · 6h 51m 55s · 6.36, 2.08, 11.24, 10.48 g · K1 PLA grau, K2 PLA weiss, K3 PLA schwarz, K4 PLA bordeaux
 
 ### MS Bullshit (`ms_bullshit`)

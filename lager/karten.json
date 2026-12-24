@@ -328,6 +328,21 @@
     "Auto",
     "Anhänger"
    ]
+  },
+  "zentrier_schraubstock": {
+   "bereich": "werkstatt",
+   "stand": "gerechnet",
+   "herkunft": "",
+   "schlagworte": [
+    "schraubstock",
+    "drehtisch",
+    "schneckengetriebe",
+    "gewinde",
+    "technik"
+   ],
+   "modell": [
+    "modelle/zentrier_schraubstock.py"
+   ]
   }
  },
  "mikrohalter": {

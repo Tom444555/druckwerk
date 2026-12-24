@@ -1,0 +1,73 @@
+{
+ "kopfwechsel": 6,
+ "koepfe_benutzt": [
+  2,
+  3
+ ],
+ "name": "schraubstock_2_fuss_backen",
+ "drucker": "c5pro",
+ "drucker_name": "Flashforge Creator 5 Pro",
+ "datum": "2026-12-24",
+ "ordner": "2026-12-24_schraubstock_2_fuss_backen_c5pro",
+ "gcode": "Schraubstock_2_schwarz.gcode",
+ "zeit": "10h 0m 32s",
+ "gramm": "0.00, 0.17, 93.78",
+ "meter": "0.00 m, 0.06 m, 31.44 m",
+ "duese": "220,220,220",
+ "bett": "55,55,55",
+ "schicht": "0.12",
+ "stufe": "Standard",
+ "infill": 25,
+ "duese_mm": "0.25",
+ "waende": 4,
+ "stuetzen": "aus",
+ "brim": "an",
+ "gemischt": false,
+ "zusammen": true,
+ "slots": [
+  {
+   "slot": 1,
+   "material": "PLA",
+   "farbe": "grau"
+  },
+  {
+   "slot": 2,
+   "material": "PLA",
+   "farbe": "weiss"
+  },
+  {
+   "slot": 3,
+   "material": "PLA",
+   "farbe": "schwarz"
+  }
+ ],
+ "teile": [
+  {
+   "datei": "p2_schwarz.stl",
+   "slot": 3
+  },
+  {
+   "datei": "p2_weiss.stl",
+   "slot": 2
+  }
+ ],
+ "quelle": "",
+ "teile_app": [
+  {
+   "datei": "p2_schwarz.app.stl",
+   "slot": 3
+  },
+  {
+   "datei": "p2_weiss.stl",
+   "slot": 2
+  }
+ ],
+ "vorschau": "vorschau.png",
+ "bild_im_gcode": true,
+ "projekt": "Schraubstock_2_schwarz.3mf",
+ "gruppe": "zentrier_schraubstock",
+ "gruppe_titel": "Zentrier-Schraubstock",
+ "nr": 3,
+ "titel": "Fuß mit Skala, Backen",
+ "datei": "Schraubstock_2_schwarz"
+}
