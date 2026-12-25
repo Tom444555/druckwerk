@@ -8,7 +8,7 @@ Keine geglätteten Normalen: was hier kantig oder ausgefranst ist, ist es auch i
 import argparse, math, os
 os.environ.setdefault('VTK_DEFAULT_OPENGL_WINDOW', 'vtkEGLRenderWindow')
 import cv2, numpy as np, pyvista as pv
-FARBE = dict(schwarz='#26262a', braun='#8a4320', weiss='#fafafa', grau='#a3a7ae', silber='#b9bcc2', bordeaux='#b3131f', rot='#c8141e', gold='#d4a52a', creme='#efe3c2', holz='#b98a55', blau='#2f6fd0', gruen='#3a9a4a', transparent='#dfe9ee')
+FARBE = dict(schwarz='#26262a', weiss='#fafafa', grau='#a3a7ae', silber='#b9bcc2', bordeaux='#b3131f', rot='#c8141e', gold='#d4a52a', braun='#b5662c', creme='#efe3c2', holz='#b98a55', blau='#2f6fd0', gruen='#3a9a4a', transparent='#dfe9ee')
 SICHT = dict(foto=(50, 22), foto2=(-50, 22), heck=(130, 24), vorn=(0, 6), hinten=(180, 8), seite=(90, 3), rechts=(-90, 3), oben=(90, 89), unten=(90, -89))
 
 def main():
