@@ -11,9 +11,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import wackeldackel_sitz as S
 from wackeldackel_sitz import *
 from wackeldackel_sitz import _tast
-S.SCHR = SCHR = [(-27, 16.8), (-27, -16.8), (27.5, 15.2), (27.5, -15.2)]
-S.SL = SL = (-25.3, 12.7)                             # Mutter ±5 mm schiebbar
-ML, MB, MH = (-62, 41), 30.5, 5.2
+S.SCHR = SCHR = [(-27, 16.8), (-27, -16.8), (30, 17.4), (30, -17.4)]
+S.SL = SL = (-25.3, 9.7)                              # Mutter 5 mm nach hinten, 2 mm nach vorn schiebbar
+ML, MB, MH = (-62, 45), 30.5, 5.2
 # Schlanke Fassung (Tom: „immer noch unheimlich fett“): Lagerböcke bei y 8,0 bis 10,8, Achse nur 22 lang, Hohlraum innen 23,8 breit
 Y0 = 72.0; GR = 1.14; KU = 68.0; T_AB = 9.6                                 # Körper endet 9,6 mm über der Achse (entlang des Halses)
 def samt(D, x, y, z, richtung, maske):                # kurzer Flor: feine kurze Haare, 0,2 mm
@@ -23,24 +23,27 @@ def samt(D, x, y, z, richtung, maske):                # kurzer Flor: feine kurze
 def rille(s, w): return np.exp(-(s/w)**2)
 
 def koerper(h):
-    x, y, z, X, Y, Z = gitter((-64, -34, -1.4), (42, 34, 68), h); A = np.abs(Y)
+    x, y, z, X, Y, Z = gitter((-64, -34, -1.4), (46, 34, 68), h); A = np.abs(Y)
     taille = 1.12 + .30*np.exp(-((X + 13)/8.5)**2)                                    # Taille zwischen Rippen und Keule
     D = kap(X, Y*taille, Z, (-3, 0, 41), (-31, 0, 19.5), 14.8, 15.2)                       # schlanker Rumpf, Rücken fällt ab
     D = smin(D, ep(X, Y, Z, (7, 0, 37), (17.5, 14.6, 25)), 6)                          # Brust
-    breit = 10.9 + 3.4*stufe(X, -9.5, -5)*(1 - stufe(X, 13.5, 20))
-    qx, qy, qz = np.abs(X + 5.5) - 21, A - breit + 8, np.maximum(Z, 0) - 28            # gerundeter Kasten mit echtem Abstand (gleichmäßige Wand)
+    breit = 10.9 + 3.4*stufe(X, -9.5, -5) - 5.7*stufe(X, 12.5, 17.5)
+    qx, qy, qz = np.abs(X + 7) - 19.5, A - breit + 8, np.maximum(Z, 0) - 28            # gerundeter Kasten mit echtem Abstand (gleichmäßige Wand)
     kasten = np.sqrt(np.maximum(qx, 0)**2 + np.maximum(qy, 0)**2 + np.maximum(qz, 0)**2) + np.minimum(np.maximum(np.maximum(qx, qy), qz), 0) - 8
-    D = smin(D, kasten, 4)                                                    # Bauch: nur so groß wie Gewicht und Lager
-    D = smin(D, kap(X, Y, Z, (PX - 1, 0, 48), (PX + 2, 0, 62), 15.4, 15.2), 5)         # Halsansatz
+    D = smin(D, kasten, 4)
+    D = smax(D, (1.3*(X - 12.9) - Z)*.61, 2.0)                                        # Brust frei über dem Boden, offen zwischen den Vorderbeinen (braucht Stützen)
+#                                                    # Bauch: nur so groß wie Gewicht und Lager
+    D = smin(D, kap(X, Y, Z, (PX - 1, 0, 48), (PX + 2, 0, 62), 15.4, 15.2), 5)
+    D = smin(D, ep(X, Y, Z, (12.5, 0, 38.5), (13.2, 13, 13.5)), 5)                       # Vorbrust bis an den Ring         # Halsansatz
     s = (-(X + 3)*.80 + -(Z - 41)*.60)                                                 # Hautfalten quer über den Rücken
     ob = stufe((Z - 41) - .74*(X + 3), 2, 13)
     for p, w, t in ((2, 1.5, .8), (10.5, 1.7, 1.05), (19.5, 1.7, .8)): D = D + t*rille(s - p - 2.2*np.sin(A/7.5), w)*ob - .5*t*rille(s - p - 3.4 - 2.2*np.sin(A/7.5), 2.2)*ob
     D = smin(D, ep(X, A, Z, (-28, 12.8, 17), (14, 9, 16.5)), 1.7)                   # Keule, Knie hoch
-    D = smin(D, ep(X, A, Z, (9, 11.2, 34), (10, 7.4, 14.5)), 2.2)                        # Schulter
-    vb = kap(X, A, Z, (11, 14, 28), (21.5, 15.6, 9), 7.2, 5.7); vb = smin(vb, kap(X, A, Z, (21.5, 15.6, 9), (24.5, 15.8, 4), 5.7, 5.7), 2)
-    vb = smin(vb, ep(X, A, Z, (28, 15.8, 3.4), (8.8, 6.7, 5.6)), 2.4)
+    D = smin(D, ep(X, A, Z, (9.5, 11.8, 34), (10, 7.4, 14.5)), 2.2)                        # Schulter
+    vb = kap(X, A, Z, (11, 14.4, 29), (23, 17, 9), 7.4, 5.8); vb = smin(vb, kap(X, A, Z, (23, 17, 9), (27, 17.4, 4), 5.8, 5.8), 2)
+    vb = smin(vb, ep(X, A, Z, (31.5, 17.6, 3.4), (8.8, 6.8, 5.6)), 2.4)
     hb = smin(kap(X, A, Z, (-34, 19.4, 3.2), (-15, 21, 3), 4.8), ep(X, A, Z, (-10.5, 21.2, 3), (8.4, 6, 5.2)), 2.4)
-    for c, zx, f in ((15.8, 31, vb), (21.2, -7, hb)):
+    for c, zx, f in ((17.6, 34.5, vb), (21.2, -7, hb)):
         for o in (-2.5, 2.5): f += 1.0*rille(A-c-o, .6)*stufe(X, zx-1, zx+3)
     D = smin(D, vb, 2.6); D = smin(D, hb, 1.4)
     D = smin(D, kap(X, Y, Z, (-44, 0, 9), (-56, 3, 6), 5, 3.6), 3)                   # Stummelschwanz
@@ -48,13 +51,14 @@ def koerper(h):
     D = samt(D, x, y, z, lambda a, b, c: (0*a - .6, .3*np.clip(b/6,-1,1), 0*a - .75), lambda a, b, c: stufe(c, .2, 1.2))
     t = (X-PX)*DX + (Z-PZ)*DZ; r = np.sqrt(np.maximum((X-PX)**2 + Y**2 + (Z-PZ)**2 - t*t, 0))
     tv = t + .42*np.maximum(X - PX - 3, 0)                                             # Halsrand vorn tiefer, liegt hinter dem Ring
-    D = smax(D, tv - T_AB, 1.6); D = smax(D, -Z, .3)
-    u = np.maximum(A - 8.6 - 3.3*stufe(X, -8.4, -4.4)*(1 - stufe(X, 12.6, 16)), np.maximum(X - 19.4 - .3*np.clip(Z - 6, 0, 9), -33.2 - X)); dach = np.maximum((Z + A - 68.6)*.707, (r + t - 15.8)*.707)
+    D = smax(D, tv - T_AB, 2.6); D = smax(D, -Z, .3)
+    u = np.maximum(A - 8.6 - 3.3*stufe(X, -8.4, -4.4)*(1 - stufe(X, 12.6, 16)), np.maximum(X - 18.4, -33.2 - X)); dach = np.maximum((Z + A - 68.6)*.707, (r + t - 15.8)*.707)
     H = np.maximum(glatt_ + 2.2, np.maximum(dach, u)); H = np.where(Z < 1, np.maximum(u, glatt_ + 2.2), H)
     H = np.minimum(H, np.maximum(r - 10.2 - .7*np.maximum(t + .10*np.maximum(X - PX - 3, 0) - 5.5, 0), -t + 2)); del glatt_, dach, u
     K = netz_voll(np.maximum(D, -H), x, y, z)
     for sx, sy in SCHR: K = K - zyl((sx, sy, -1), (sx, sy, 7.5), 1.15)
-    return dict(braun=K)
+    K = K - summe([halsring().translate(list(v)) for v in ((0,0,0), (.2,0,0), (-.2,0,0), (0,.2,0), (0,-.2,0), (0,0,.2), (0,0,-.2))])   # flache Mulde für den Ring
+    K = max(K.decompose(), key=lambda m: m.volume()); return dict(braun=K)
 
 def kopf(h):
     x, y, z, X, Y, Z = gitter((-14, -31, 60), (62, 31, 114), h); A = np.abs(Y)
@@ -109,7 +113,7 @@ def halsring():                                       # loser Ring, vorn tief, h
 
 def matte():
     g = rund([(ML[0], -MB), (ML[1], -MB), (ML[1], MB), (ML[0], MB)], 12); m = pr_z(g.buffer(-.8), -MH, -MH+.8) + pr_z(g, -MH+.8, 0)
-    bock = Polygon([(-4, -1), (12, -1), (12, 3), (10, 24), (10, PZ+2.2), (-2, PZ+2.2), (-2, 24), (-4, 3)]).difference(Point(P[0], P[2]-1.5+4.6).buffer(4.6, 48))
+    bock = Polygon([(-4, -1), (10.5, -1), (10.5, 3), (10, 24), (10, PZ+2.2), (-2, PZ+2.2), (-2, 24), (-4, 3)]).difference(Point(P[0], P[2]-1.5+4.6).buffer(4.6, 48))
     m = m + spy(pr_y(bock, 8.0, 10.8))
     for sx, sy in SCHR: m = m - zyl((sx, sy, -MH-1), (sx, sy, 2), 1.7) - zyl((sx, sy, -MH-.01), (sx, sy, -MH+2.2), 3.4)
     for px in (-48, 6):
@@ -120,7 +124,7 @@ def matte():
 
 if __name__ == '__main__':
     a = argparse.ArgumentParser(); a.add_argument('--ziel', default='/tmp/wk'); a.add_argument('--h', type=float, default=.3); a.add_argument('--nur', default=''); a = a.parse_args()
-    KO, HD, HE, MA = koerper(max(a.h, .2)), kopf(a.h), hebel(), matte(); HU = huelse(); ges = lambda t: summe(list(t.values())); k, hd, ma = ges(KO), ges(HD), ges(MA); RI = halsring() - k
+    KO, HD, HE, MA = koerper(max(a.h, .2)), kopf(a.h), hebel(), matte(); HU = huelse(); ges = lambda t: summe(list(t.values())); k, hd, ma = ges(KO), ges(HD), ges(MA); RI = halsring() - k; print('Ring im Körper', round((halsring() ^ k).volume(), 1))
     teile = [(masse(hd), schwer(hd)), (masse(HE), schwer(HE)), (masse(HU), schwer(HU))]
     M = sum(m for m, _ in teile); S = sum(m*(c - P) for m, c in teile); xm = P[0] - S[0]/MUTTER; G = M + MUTTER + 1.3; zz = (S[2] + MUTTER*(SZ-P[2]))/G
     J = sum(m*((c-P)@(c-P) + 250) for m, c in teile) + MUTTER*((xm-P[0])**2 + (SZ-P[2])**2 + 120)
