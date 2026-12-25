@@ -1,5 +1,5 @@
 {
- "kopfwechsel": 554,
+ "kopfwechsel": 572,
  "koepfe_benutzt": [
   1,
   2,
@@ -9,12 +9,12 @@
  "name": "ligier_js50_neu_025",
  "drucker": "c5pro",
  "drucker_name": "Flashforge Creator 5 Pro",
- "datum": "2026-12-23",
+ "datum": "2026-12-25",
  "ordner": "2026-12-23_ligier_js50_neu_025_c5pro",
  "gcode": "Ligier_JS50_neu.gcode",
- "zeit": "6h 51m 55s",
- "gramm": "6.36, 2.08, 11.24, 10.48",
- "meter": "2.13 m, 0.70 m, 3.77 m, 3.51 m",
+ "zeit": "7h 1m 38s",
+ "gramm": "6.60, 2.08, 11.35, 10.58",
+ "meter": "2.21 m, 0.70 m, 3.81 m, 3.55 m",
  "duese": "220,220,220,215",
  "bett": "55,55,55,55",
  "schicht": "0.08",
@@ -26,7 +26,6 @@
  "brim": "auto",
  "gemischt": false,
  "zusammen": true,
- "detail": true,
  "slots": [
   {
    "slot": 1,
@@ -90,6 +89,7 @@
  "bild_im_gcode": true,
  "projekt": "Ligier_JS50_neu.3mf",
  "gruppe": "ligier",
+ "gruppe_titel": "Ligier JS50",
  "nr": 3,
  "titel": "JS50 neu (nach deinem Foto)",
  "datei": "Ligier_JS50_neu"

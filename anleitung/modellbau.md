@@ -56,6 +56,8 @@ Das **Bahnenbild** ansehen: Fehlt eine Linie, ein Logo oder eine Felgenkante, da
 
 An Tom geht EIN Bild (Foto neben Modell) mit zwei, drei Sätzen: was neu ist, was angenommen wurde, dass es nur gerechnet ist.
 
+**Farbgrenze auf flacher Fläche** (Ligier, 25.12.2026): Wo eine Fläche fast waagrecht liegt (Übergang Haube → Scheibe), nie den Rand aus der Vorder- oder Seitenansicht nehmen, das gibt Zacken. Dort die Draufsicht nehmen (`SCHEIBE_X`, `RAND_X`) und Vertiefungen weich auslaufen lassen. Immer eine Nahansicht der Scheibenunterkante ansehen.
+
 ### Mechanik mit Gewinde und Zahnrädern (24.12.2026, nur gerechnet)
 Muster `modelle/zentrier_schraubstock.py`, ganz in manifold3d (5 s Bauzeit): Gewinde und Schnecke als **verdrehter Querschnitt** (`schraube()`, links = gespiegelt, Mutter = gleiches Teil mit Spiel `c`), Schneckenrad als verdrehte Evolvente. Zusammenbau in mehreren Stellungen auf 0 mm³ prüfen, Schnecke und Rad gemeinsam weiterdrehen – nur so fällt ein falscher Drehsinn auf. Lange Spindel liegend drucken (oben und unten auf 70 % abgeflacht). Vor dem Slicen `simplify(.004)`, sonst 8 min Rechenzeit. Bei Passungen immer eine kleine Passprobe als Nr. 1 mitliefern.
 **Belastbare Teile vor dem Slicen testen** (Artefakt-Typ „3D Builds“): STL grob ausgeben (Gewinde 24 Schritte je Umdrehung), importieren, `made by print(walls, infill)` und `print_bed` angeben, Kräfte aus der Handkraft rechnen (0,5 N·m am Griff ≈ 200 N Spannkraft), Ziel Faktor 2 bei 100 h. Teile mit Gewinde für den Test glatt bohren, sonst rechnet er über 8 min; Netz nicht so weit vereinfachen, dass die Einspannfläche in Streifen zerfällt. Lehre: U-Profile, deren Wände nach außen gedrückt werden, **stehend** drucken (Schichten quer zur Wand), Ecken innen 2 mm anfasen, voll füllen.

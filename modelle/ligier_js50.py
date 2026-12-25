@@ -41,7 +41,10 @@ S['heckl'] = rund([(54.6, 17.4), (56.2, 18.5), (62, 18.6), (62, 13.2), (57.6, 13
 
 F = {}                                             # Front (y, z), rechte Hälfte wird gespiegelt
 def beide(g): return unary_union([g, spiegel(g)])
-F['scheibe'] = rund([(-11.1, 21.55), (-8.9, 27.55), (-6, 28.05), (0, 28.2), (6, 28.05), (8.9, 27.55), (11.1, 21.55), (6, 21.15), (0, 21.0), (-6, 21.15)], 0.5)
+_so = linie([(-11.1, 21.55), (-10.35, 24.4), (-9.35, 27.0), (-8.6, 27.7), (-7.2, 28.0), (-3.6, 28.22), (0, 28.28), (3.6, 28.22), (7.2, 28.0), (8.6, 27.7), (9.35, 27.0), (10.35, 24.4), (11.1, 21.55)])
+F['scheibe'] = rund([tuple(q) for q in _so] + [(11.6, 19.6), (-11.6, 19.6)], 0.3)      # unten offen: den unteren Rand setzt die Draufsicht (SCHEIBE_X), weil die Fläche dort fast waagrecht liegt
+SCHEIBE_X = lambda y: 16.0 + 0.0125 * y * y                                            # Vorderkante der Frontscheibe von oben
+RAND_X = lambda y: 14.75 + 0.0125 * y * y + 0.9 * np.clip((np.abs(y) - 9.5) / 3.0, 0, 1) ** 2  # Vorderkante des schwarzen Rands
 F['band'] = rund([(-6.6, 13.0), (-7.6, 14.4), (-6.0, 15.35), (0, 15.65), (6.0, 15.35), (7.6, 14.4), (6.6, 13.0), (0, 12.75)], 0.25)
 F['lampe'] = beide(rund([(6.1, 13.35), (7.9, 14.95), (10.5, 16.2), (16, 18.6), (16, 13.0), (11.4, 13.05), (10.6, 13.7), (9.6, 13.2)], 0.2))
 F['grill'] = rund([(-7.5, 11.0), (-8.6, 7.4), (-7.4, 4.6), (7.4, 4.6), (8.6, 7.4), (7.5, 11.0)], 0.4)
@@ -50,7 +53,7 @@ F['winkel'] = beide(rund([(8.7, 10.95), (12.5, 10.6), (13.6, 9.5), (12.95, 4.9),
 F['nebel'] = beide(kreis(11.4, 8.45, 0.62))
 F['lippe'] = sbox(-16, 1.5, 16, 4.6)
 F['spange'] = rund([(-8.2, 3.45), (8.2, 3.45), (7.8, 4.0), (-7.8, 4.0)], 0.1)
-F['wischer'] = unary_union([LineString([(-8.6, 21.7), (-1.2, 23.0)]).buffer(0.2), LineString([(0.2, 21.6), (7.4, 22.9)]).buffer(0.2)])
+F['wischer'] = unary_union([LineString([(-8.6, 19.6), (-8.6, 21.75), (-1.2, 23.0)]).buffer(0.2), LineString([(0.2, 19.6), (0.2, 21.65), (7.4, 22.9)]).buffer(0.2)])
 F['emblem'] = affinity.scale(Point(0, 0).buffer(1, 48), 1.5, 0.75); F['emblem'] = affinity.translate(F['emblem'], 0, 14.35)
 
 H = {}                                             # Heck (y, z)
@@ -152,7 +155,7 @@ def bauen(h=0.1, oese=True, name=None):
     ws = stufe(ny, 0.35, 0.6); wf = stufe(-nx, 0.22, 0.42); wr = stufe(nx, 0.3, 0.5); wt = stufe(nz, 0.3, 0.55)
     X3 = x[None, None, :]; Z3 = z[None, :, None]
     d = s.b[None] * ws * (y[:, None, None] > 7)
-    d = d + f.b[:, NY - 1:].T[:, :, None] * wf * np.where(Z3 > 20, X3 < 32, X3 < 8)
+    d = d + f.b[:, NY - 1:].T[:, :, None] * wf * np.where(Z3 > 20, (X3 < 32) * stufe(X3 - RAND_X(y)[:, None, None], 0.1, 0.9), X3 < 8)
     d = d + r.b[:, NY - 1:].T[:, :, None] * wr * (X3 > 50) + t.b[NY - 1:][:, None, :] * wt * np.where(X3 < 25, Z3 < 21.6, Z3 > 26)
     del nx, ny, nz
     K = netz(D + d, x, y, z); I = netz(D + d, x, y, z, -BO); del D, d
@@ -166,7 +169,8 @@ def bauen(h=0.1, oese=True, name=None):
     innen = summe([spy(mf.Manifold.cylinder(3.6, 7.3, 7.3, 96).rotate([-90, 0, 0]).translate([m, 10.4, RZ])) for m in (RV, RH)])
     seite = lambda g: spy(pr_y(g, 7, 18)); vorn = lambda g, x1=9.0: pr_x(g, -3, x1); heck = lambda g, x0=50.0: pr_x(g, x0, 64)
     dachl = Polygon([(12, 21.0), (15.0, 21.0), (17.6, 21.2), (30, 21.35), (39.4, 21.25), (54.2, 20.75), (55.0, 20.75), (64, 20.55), (64, 40), (12, 40)])
-    ob = pr_y(dachl, -20, 20) + (vorn(F['scheibe'].buffer(0.5), 30) ^ quader(12, 40, -20, 20, 20, 40)) + (heck(H['scheibe'].buffer(0.35)))
+    yy = np.linspace(-13, 13, 181); vonoben = lambda fx, yr: cs(Polygon([(fx(v), v) for v in yy if abs(v) <= yr] + [(40, yr), (40, -yr)])).extrude(22).translate([0, 0, 18.5])
+    ob = (pr_y(dachl, -20, 20) ^ quader(17.8, 70, -20, 20, 0, 50)) + (vonoben(RAND_X, 12.6) ^ quader(12, 19.5, -20, 20, 18.5, 40)) + (vorn(F['scheibe'].buffer(0.5), 30) ^ vonoben(RAND_X, 12.6)) + heck(H['scheibe'].buffer(0.35))
     lampe = vorn(F['lampe'], 14) ^ seite(S['lampe']); rl = heck(H['lampe']) ^ seite(S['heckl'])
     band, grill, tasche = vorn(F['band']), vorn(F['grill']), vorn(F['tasche'])
     weiss = [vorn(F['nebel'])]
@@ -177,7 +181,7 @@ def bauen(h=0.1, oese=True, name=None):
     hell = (dach + linse) ^ lampe; silber_l = ((lring + haken + inl) ^ lampe) - hell
     # Heckleuchten: schwarzes Gehäuse, C in Bordeaux, Mittelstrich weiß
     rot_h = heck(H['c']) ^ rl; weiss_h = heck(H['mitte']) ^ rl
-    glas = (seite(unary_union([S['tuerglas'], S['eckglas']]))) + (vorn(F['scheibe'].difference(F['wischer']), 34) ^ quader(12, 34, -20, 20, 20, 40)) + (heck(H['scheibe'].difference(H['wischer'])))
+    glas = (seite(unary_union([S['tuerglas'], S['eckglas']]))) + (vorn(F['scheibe'].difference(F['wischer']), 34) ^ vonoben(SCHEIBE_X, 12.6)) + (heck(H['scheibe'].difference(H['wischer'])))
     grau_z = glas + seite(S['chrom']) + vorn(F['winkel'].buffer(0.08), 3.3) + vorn(F['spange']) + vorn(F['emblem']) + heck(H['leiste']) + silber_l
     weiss_z = hell + weiss[0] + weiss_h + heck(H['schild'])
     schwarz_z = seite(unary_union([S['flare'], S['sill'], S['griff'], S['tank']])) + ob + band + grill + tasche + lampe + rl + vorn(F['lippe'], 5) + heck(H['diffusor'], 55) + pr_y(sbox(-3, 0, 64, 3.6), -20, 20)
@@ -193,7 +197,7 @@ def bauen(h=0.1, oese=True, name=None):
     sw = schwarz_z ^ schale
     if name: tx = txt ^ weiss; weiss = weiss - tx; sw = sw + tx
     sw = sw - grau - weiss - bord_i
-    kern_oben = (K - schale) ^ pr_y(dachl, -20, 20); sw = sw + kern_oben + (K ^ quader(-5, 65, -20, 20, 3.2, 3.5))
+    kern_oben = (K - schale) ^ pr_y(dachl, -20, 20) ^ quader(16, 70, -20, 20, 0, 50); sw = sw + kern_oben + (K ^ quader(-5, 65, -20, 20, 3.2, 3.5))
     sw = sw + unten + ((innen ^ quader(-5, 65, -20, 20, 3.2, 30)) ^ (K + haus)) - haus
     sw = sw - grau - weiss - bord_i
     bord = K - sw - grau - weiss
