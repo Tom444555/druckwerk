@@ -22,8 +22,8 @@ def ell(X, Y, Z, c, r):
     k1 = np.sqrt(((X-c[0])/r[0]**2)**2 + ((Y-c[1])/r[1]**2)**2 + ((Z-c[2])/r[2]**2)**2) + 1e-6
     return k0 * (k0 - 1) / k1
 def kap(X, Y, Z, a, b, ra, rb=None):
-    rb = ra if rb is None else rb; a, b = np.array(a, float), np.array(b, float); v = b - a
-    t = np.clip(((X-a[0])*v[0] + (Y-a[1])*v[1] + (Z-a[2])*v[2]) / (v @ v), 0, 1)
+    rb = ra if rb is None else rb; a, b = [float(q) for q in a], [float(q) for q in b]; v = [q - p for p, q in zip(a, b)]   # reine Zahlen: numpy-Zahlen machten alles zu float64 (Speicher)
+    t = np.clip(((X-a[0])*v[0] + (Y-a[1])*v[1] + (Z-a[2])*v[2]) / sum(q*q for q in v), 0, 1)
     return np.sqrt((X-a[0]-t*v[0])**2 + (Y-a[1]-t*v[1])**2 + (Z-a[2]-t*v[2])**2) - (ra + (rb-ra)*t)
 def kette(X, Y, Z, pts, k=2):
     D = None
@@ -51,14 +51,15 @@ def koerper(h):
         for o in (-2.3, 2.3): f += .75*np.exp(-((A-c-o)/.5)**2)*stufe(X, zx-2, zx+1)
     D = smin(D, smin(vb, hb, 1), 1.6)
     D = smin(D, kette(X, Y, Z, [((-50, 0, 12), 6), ((-58, 5, 6), 4.6), ((-60, 14, 3), 3.9), ((-55, 23, 2.4), 3.3), ((-44, 29.5, 2), 2.2)]), 2.5)
-    t = (X-P[0])*d[0] + (Z-P[2])*d[2]; r = np.sqrt(np.maximum((X-P[0])**2 + Y**2 + (Z-P[2])**2 - t*t, 0))
+    px, pz, dx, dz = float(P[0]), float(P[2]), float(d[0]), float(d[2])
+    t = (X-px)*dx + (Z-pz)*dz; r = np.sqrt(np.maximum((X-px)**2 + Y**2 + (Z-pz)**2 - t*t, 0))
     D = smax(D, t - 13.5, 1.2)                                                        # Halsansatz gerade abgeschnitten
     kr = np.hypot(np.maximum(np.abs(t-9.5) - 1.4, 0), r - 14.4) - 1.5                 # Halsband
     D = smin(D, kr, .3)
     aussen = D
     D = smax(D, -Z, .3)
     # Hohlraum: Dach mit 45° (ohne Stützen druckbar), oben 15 mm Brücke
-    dach = np.maximum.reduce(np.broadcast_arrays(Z - 44.6, (Z + A - 52.5)*.707, (Z - (X + 46) - 14)*.707))
+    dach = np.maximum.reduce(np.broadcast_arrays(Z - 44.6, (Z + A - 52.5)*.707, (Z - (X + 46) - 21)*.707))
     H = np.maximum(aussen + 2.4, dach); H = np.maximum(H, np.maximum(A - 14.5, np.maximum(X - 27, -43 - X)))
     H = np.where(Z < 1, np.maximum(np.maximum(A - 14.5, np.maximum(X - 27, -43 - X)), aussen + 2.4), H)
     H = np.minimum(H, np.maximum(r - 11.2, -t))                                       # Halsöffnung
@@ -120,7 +121,7 @@ def huelse():                                       # Halsstück: steckt auf dem
     m = mf.Manifold.revolve(mf.CrossSection([np.array(p, float)]), 96); n = np.array([-d[2], 0, d[0]]); T = np.column_stack([n, [0, 1, 0], d, P])
     if np.linalg.det(T[:, :3]) < 0: T[:, 1] *= -1
     return m.transform(T) - halsprofil(5.15, 8, 30, 3.75, 0)
-SL = (-19.8, 11.8); SZ = 19.5; SW = 19.3              # Schlitz für eine Mutter M12 (Schlüsselweite 19, 10 dick; ±5 mm schiebbar)
+SL = (-25.5, 11.8); SZ = 19.5; SW = 19.3              # Schlitz für eine Mutter M12 (SW 19, 10 dick). Weit nach hinten schiebbar: anderes Filament, Düse oder Füllung macht den Kopf schwerer
 def hebel():
     T = 7.2                                           # bündig mit dem Zapfen, liegt beim Druck ganz auf
     e = SW/2/np.tan(np.radians(60))                                                    # Schlitzenden wie die Mutter (Sechskant)
@@ -152,7 +153,7 @@ def matte():
     rot = rand ^ m; we = w ^ m
     return dict(grau=m - rot - we, bordeaux=rot, weiss=we)
 
-def masse(m, voll=.15, wand=.95):                    # Schätzung: Wände voll, innen 15 %
+def masse(m, voll=.15, wand=.95):                    # Schätzung; geslict (0,25er, 3 Wände, 15 %): Kopf 10,9 g · Hebel 3,8 g · Halsstück 1,9 g
     V, A = m.volume(), m.surface_area(); return RHO*(min(V, A*wand) + voll*max(V - A*wand, 0))
 def schwer(m):
     g = m.to_mesh(); q = trimesh.Trimesh(g.vert_properties[:, :3], g.tri_verts, process=False); return q.center_mass
