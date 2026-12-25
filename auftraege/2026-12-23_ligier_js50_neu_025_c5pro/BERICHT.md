@@ -22,10 +22,15 @@
 - Füllung: 15 %
 - Wände: Profil-Standard
 - Kopf 1: Hersteller-Filamentprofil für 0,25-mm-Düse (220 °C, höchstens 2.8 mm³/s).
+- Bett erste Schicht 60 °C (--bett-start), danach Profilwert.
+- Kopf 1: erste Schicht 225 °C (+5).
 - Kopf 2: Hersteller-Filamentprofil für 0,25-mm-Düse (220 °C, höchstens 2.8 mm³/s).
+- Kopf 2: erste Schicht 225 °C (+5).
 - Kopf 3: Hersteller-Filamentprofil für 0,25-mm-Düse (220 °C, höchstens 2.8 mm³/s).
+- Kopf 3: erste Schicht 225 °C (+5).
 - Kopf 4: Hersteller-Filamentprofil für 0,25-mm-Düse (220 °C, höchstens 2.8 mm³/s).
 - Kopf 4: Düsentemperatur von Hand auf 215 °C gesetzt (--temp).
+- Kopf 4: erste Schicht 220 °C (+5).
 - Stützen: aus
 - Brim: auto
 - Düsentemperatur: 220,220,220,215 °C, Bett: 55,55,55,55 °C
