@@ -26,6 +26,7 @@
   "stuetzen": "aus",
   "brim": "auto",
   "gemischt": false,
+  "detail": true,
   "zusammen": true,
   "slots": [
    {
