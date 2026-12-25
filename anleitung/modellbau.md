@@ -67,6 +67,8 @@ Muster `modelle/wackeldackel.py`: Figur aus weich verschmolzenen Ellipsoiden (`e
 
 **Fell** (`wackeldackel_sitz.py`): `fell()` verschiebt das Feld mit Rauschen, das entlang der Haarrichtung gestreckt ist (Haare 1,05 x 9 mm, Büschel 3,6 x 13 mm, zusammen rund 0,7 mm), nur nahe der Oberfläche gerechnet; `zone()` macht ausgefranste Farbränder. Augen, Nase, Pfoten per Maske glatt lassen. Vor dem Slicen `simplify(.02)`, sonst dauert ein Kopf über 4 Minuten Rechenzeit.
 
+**Tierrassen nie aus dem Kopf bauen** (25.12.2026, zwei Fehlversuche beim Dackel): zuerst mit der Bildersuche zwei, drei Typen zeigen, Tom wählen lassen, ein Foto genau ansehen, dann Profil (Stirn–Schnauze), Ohrenansatz und Körperlänge treffen, erst danach Fell.
+
 ## 6. Volumen sparen
 Ein Kontaktbogen statt vieler Einzelbilder · Entwurf grob, fein nur einmal · Skript gezielt ändern statt neu schreiben · Prüfausgaben mit `grep -E "Fehler|Unterlage|Ergebnis"` kürzen · Skript mit Parametern (`--laenge`, `--name`, `--oese`), damit Varianten keinen Neubau brauchen.
 
