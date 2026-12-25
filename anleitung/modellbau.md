@@ -65,6 +65,8 @@ Muster `modelle/zentrier_schraubstock.py`, ganz in manifold3d (5 s Bauzeit): Gew
 ### Pendelmechanik / Wackelfigur (25.12.2026, nur gerechnet)
 Muster `modelle/wackeldackel.py`: Figur aus weich verschmolzenen Ellipsoiden (`ell`, `kap`, `smin`), Hebel mit Stahlachse in zwei runden Mulden (rollt, stellt sich zurück). Im Skript mitrechnen: Lage des Gegengewichts, Schwerpunkt 2–6 mm **unter** der Achse, Freigang in Schritten von 4° samt seitlichem Verdrehen, und ob sich der Hebel überhaupt einfädeln lässt (Suche über x/z/Winkel). Spitze oder Kettenglied als Lager stellt seitlich nicht zurück. Gewicht des Kopfs aus einem Probe-Slice (`--ausgabe /tmp/…`, Bauteil ohne Turm und Stützen) nehmen und als `mass` in 3D Builds eintragen: mit den dortigen Standardwänden kippte der Kopf nach vorn. Verstellweg des Gegengewichts großzügig (±40 %).
 
+**Fell** (`wackeldackel_sitz.py`): `fell()` verschiebt das Feld mit Rauschen, das entlang der Haarrichtung gestreckt ist (Haare 1,05 x 9 mm, Büschel 3,6 x 13 mm, zusammen rund 0,7 mm), nur nahe der Oberfläche gerechnet; `zone()` macht ausgefranste Farbränder. Augen, Nase, Pfoten per Maske glatt lassen. Vor dem Slicen `simplify(.02)`, sonst dauert ein Kopf über 4 Minuten Rechenzeit.
+
 ## 6. Volumen sparen
 Ein Kontaktbogen statt vieler Einzelbilder · Entwurf grob, fein nur einmal · Skript gezielt ändern statt neu schreiben · Prüfausgaben mit `grep -E "Fehler|Unterlage|Ergebnis"` kürzen · Skript mit Parametern (`--laenge`, `--name`, `--oese`), damit Varianten keinen Neubau brauchen.
 
